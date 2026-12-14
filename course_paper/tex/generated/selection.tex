@@ -1,0 +1,13 @@
+\begin{table}[htbp]
+\centering\zihao{-5}\linespread{1}\selectfont
+\tablecaption{验证期模型选择结果}{Model selection based on validation performance}{tab:selection}
+\begin{tabular}{lr}
+\toprule
+选择目标 & 模型 \\
+\midrule
+验证期点预测最优 & VAR(2) \\
+验证期区间评分最优 & GARCH(1,1) \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.97\linewidth}\zihao{-5} 注：点预测与区间预测分别选择模型，避免把均值预测能力和波动预测能力混为一个指标。\end{minipage}
+\end{table}

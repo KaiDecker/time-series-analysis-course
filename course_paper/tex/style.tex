@@ -1,0 +1,70 @@
+% 参照北京林业大学教务处《本科毕业论文（设计）撰写与印制规范》（2025版）。
+% 适配课程论文：恢复页眉、双语摘要和图表题名；正文仍连续排版。
+\usepackage[top=30mm,bottom=25mm,left=30mm,right=25mm,
+  headheight=12pt,headsep=10.8mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,newtxmath,needspace}
+\usepackage{booktabs,array,graphicx,caption,float,placeins,fancyhdr,enumitem}
+\usepackage{etoolbox}
+\usepackage[super,square,sort&compress]{natbib}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{xurl,microtype}
+\urlstyle{same}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[AutoFakeBold=2.5,ItalicFont=KaiTi]
+\setCJKfamilyfont{zhsong}{SimSun}[AutoFakeBold=2.5]
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+% 正文使用 1.25 倍行距，图表内部另设单倍行距。
+\linespread{1.25}
+\setlist{nosep,leftmargin=2em}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.75}
+% 纯图表页从页顶紧凑排放，避免浮动体之间被拉出大块空白。
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\arraystretch}{1.1}
+\ctexset{
+  section={format=\centering\songti\bfseries\zihao{3},
+    beforeskip=.5\baselineskip,afterskip=.5\baselineskip},
+  subsection={format=\songti\bfseries\zihao{4},
+    beforeskip=.5\baselineskip,afterskip=.25\baselineskip},
+  subsubsection={format=\songti\bfseries\zihao{-4}}
+}
+% 一级标题连续排版，避免每节强制换页造成大块空白。
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\songti\zihao{-5}北京林业大学《时间序列分析》课程论文}
+\fancyfoot[C]{\rmfamily\zihao{5}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}
+  \fancyhead[C]{\songti\zihao{-5}北京林业大学《时间序列分析》课程论文}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \fancyfoot[C]{\rmfamily\zihao{5}\thepage}}
+\numberwithin{equation}{section}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\DeclareCaptionFont{bfucaption}{\songti\zihao{-5}\bfseries\linespread{1}\selectfont}
+\captionsetup{font=bfucaption,labelsep=space,skip=3pt,
+  justification=centering,singlelinecheck=false}
+% 中英文题名共用一次计数，目录条目保留中文题名。
+\newcommand{\figurecaption}[3]{\caption[#1]{#1\\Fig.~\thefigure\quad #2}\label{#3}}
+\newcommand{\tablecaption}[3]{\caption[#1]{#1\\Table~\thetable\quad #2}\label{#3}}
+\setcounter{tocdepth}{3}
+\newcommand{\figurenote}[1]{\par\vspace{3pt}%
+  {\raggedright\songti\zihao{-5}注：#1\par}}
+\renewcommand{\bibfont}{\songti\zihao{5}}
+\setlength{\bibsep}{4pt}
+\renewcommand{\bibsection}{\section*{参考文献}\phantomsection
+  \addcontentsline{toc}{section}{参考文献}}
+\graphicspath{{../results/figures/}}
+\hypersetup{pdftitle={布伦特原油价格与收益率的多模型预测比较},
+  pdfauthor={咸蛋超人迪卡},pdfsubject={时间序列分析课程论文}}

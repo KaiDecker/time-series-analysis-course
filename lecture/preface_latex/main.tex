@@ -1,0 +1,756 @@
+% !TeX program = xelatex
+% 《1-前言.pdf》逐页转写：原课件内容、公式与图表整理为可编辑 LaTeX 笔记。
+% 中文字体采用 ctex/Fandol；西文字体使用工程附带的 DejaVu Serif。
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[margin=22mm,headheight=16pt,headsep=8mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{graphicx,array,booktabs,longtable,tabularx,multirow}
+\usepackage{enumitem,xcolor,setspace,needspace,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\setmainfont[Path=fonts/,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]{DejaVuSerif.ttf}
+\xeCJKsetup{CJKmath=true}
+\definecolor{sourcegray}{HTML}{626A75}
+\hypersetup{pdftitle={时间序列分析：前言},pdfsubject={原课件逐页内容转写的LaTeX笔记},bookmarksopen=true,bookmarksopenlevel=1,bookmarksdepth=3}
+\setstretch{1.15}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=2em}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+\ctexset{section={format=\Large\bfseries,beforeskip=11pt,afterskip=8pt},subsection={format=\large\bfseries,beforeskip=8pt,afterskip=6pt},subsubsection={format=\normalsize\bfseries,beforeskip=6pt,afterskip=4pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 时间序列分析}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\SourcePage}[1]{\par\addvspace{5pt}\Needspace{4\baselineskip}\phantomsection\label{source:#1}\noindent{\color{sourcegray}\scriptsize 原课件 #1页}\par\nobreak\vspace{1pt}}
+\newcommand{\BodyHeading}[1]{\par\addvspace{5pt}\Needspace{3\baselineskip}\noindent\textbf{#1}\par\nobreak}
+\newenvironment{LectureEdit}[2]{\par\addvspace{6pt}\Needspace{4\baselineskip}\noindent{\color{blue!55!black}\small 【#1｜原课件 #2页】}\par\noindent\ignorespaces}{\par\smallskip}
+\newcommand{\LectureFigure}[3]{\begin{center}\includegraphics[width=#3]{figures/#1}\par\vspace{2pt}{\small #2}\end{center}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+
+%% PAGE 001 BEGIN
+\SourcePage{1}
+\begin{center}
+{\LARGE\bfseries 时间序列分析}\\[12pt]
+{\large 翟祥}\\[4pt]
+{\normalsize zhaixbh@126.com}
+\end{center}
+%% PAGE 001 END
+
+\pdfbookmark[1]{目录}{contents}
+{\small\setstretch{1.05}\tableofcontents}
+\clearpage
+
+%% PAGE 002 BEGIN
+\section{时间序列的基本定义}
+\SourcePage{2}
+时间序列是将某种统计指标在不同时间上的数值，按时间先后顺序排列起来，以便研究其发展变化，并以此来预测未来的一种统计方法。
+%% PAGE 002 END
+
+%% PAGE 003 BEGIN
+\SourcePage{3}
+课件以股票指数、居民消费价格定基指数和国内生产总值为例，展示按时间顺序排列的观测值。股票指数图的时间范围为2004年5月17日至2007年5月16日；下方两图分别为我国1978—2006年居民消费价格定基指数和GDP（当年价格）。
+\LectureFigure{p003_stock_index.jpg}{上证指数日线图（2004年5月17日—2007年5月16日）}{0.96\linewidth}
+\begin{center}
+\begin{minipage}{0.48\linewidth}\centering\includegraphics[width=\linewidth]{figures/p003_cpi.jpg}\\{\small 我国1978—2006年居民消费价格定基指数}\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering\includegraphics[width=\linewidth]{figures/p003_gdp.jpg}\\{\small 我国1978—2006年GDP（当年价格）}\end{minipage}
+\end{center}
+%% PAGE 003 END
+
+%% PAGE 004 BEGIN
+\SourcePage{4}
+时间序列由两个基本要素构成：
+\begin{enumerate}[label=\arabic*.]
+\item 时间，即现象所属的时间；
+\item 不同时间上的统计指标数值。
+\end{enumerate}
+%% PAGE 004 END
+
+%% PAGE 005 BEGIN
+\SourcePage{5}
+\BodyHeading{随机序列与观察值序列}
+\begin{itemize}
+\item \textbf{随机序列：}按时间顺序排列的一组随机变量
+\[
+\ldots,X_1,X_2,\ldots,X_t,\ldots.
+\]
+\item \textbf{观察值序列：}随机序列的 $n$ 个有序观察值，称为序列长度为 $n$ 的观察值序列：
+\[
+x_1,x_2,\ldots,x_t.
+\]
+\item \textbf{随机序列和观察值序列的关系：}
+  \begin{itemize}
+  \item 观察值序列是随机序列的一个实现；
+  \item 研究目的是揭示随机时序的性质；
+  \item 实现的手段是通过观察值序列的性质进行推断。
+  \end{itemize}
+\end{itemize}
+%% PAGE 005 END
+
+%% PAGE 006 BEGIN
+\SourcePage{6}
+\begin{itemize}
+\item 从概率意义上讲：时间序列是一组随机变量 $X(t)$ 在一系列时刻
+\[
+t_1,t_2,t_3,\ldots,t_N,\qquad t_1<t_2<\cdots<t_N
+\]
+的一次样本实现 $x_{t_1},x_{t_2},\ldots,x_{t_N}$。
+\item 从这个定义可看出，时间序列与通常统计分析不同。通常统计分析中，总是对一个随机变量独立地观察多次，得到这个随机变量的多个实现，然后再去分析和研究。
+\end{itemize}
+%% PAGE 006 END
+
+%% PAGE 007 BEGIN
+\SourcePage{7}
+\begin{itemize}
+\item 从系统意义上讲：时间序列是某一系统在不同时间（条件）下的响应。
+\item 这个定义强调了时间序列中顺序的重要性，并且这个顺序并不一定必须是时间顺序，也可以是代表速度、温度或其他递增取值的物理量。
+\end{itemize}
+%% PAGE 007 END
+
+%% PAGE 008 BEGIN
+\SourcePage{8}
+\BodyHeading{关于起源}
+课件列举的时间序列研究相关领域包括：
+\begin{itemize}
+\item 星相学；占卜术；天文学；地理学；
+\item 人口学；生物学；物理学；经济学。
+\end{itemize}
+%% PAGE 008 END
+
+%% PAGE 009 BEGIN
+\section{基本概念}
+\SourcePage{9}
+\begin{center}
+\vspace{8pt}
+{\large 相关的理论问题}
+\end{center}
+%% PAGE 009 END
+
+%% PAGE 010 BEGIN
+\subsection{统计推断}
+\SourcePage{10}
+\BodyHeading{1. 内容}
+\begin{itemize}
+\item 参数估计；
+\item 假设检验。
+\end{itemize}
+\BodyHeading{2. 目的}
+对总体特征作出推断。统计推断以总体为研究对象，通过样本信息推断总体的数量特征。
+\LectureFigure{p010_population_sample.jpg}{总体与样本：从总体中抽取样本，再利用样本信息对总体作出推断。}{0.74\linewidth}
+%% PAGE 010 END
+
+%% PAGE 011 BEGIN
+\subsection{描述统计与推断统计的关系}
+\SourcePage{11}
+概率论（包括分布理论、大数定律和中心极限定理等）为推断统计提供理论基础。统计学探索现象数量规律性的过程可概括为：
+\begin{itemize}
+\item 反映客观现象的数据形成总体数据或样本数据；
+\item 描述统计负责统计数据的搜集、整理、显示和分析；
+\item 推断统计利用样本信息和概率论，对总体的数量特征进行估计和检验；
+\item 最终认识总体内在的数量规律性。
+\end{itemize}
+\LectureFigure{p011_statistics_flow.jpg}{描述统计、概率论与推断统计之间的关系示意图。}{0.98\linewidth}
+%% PAGE 011 END
+
+%% PAGE 012 BEGIN
+\subsection{辛普森悖论}
+\SourcePage{12}
+总体数据如下：
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & 医院A & 医院B\\
+\midrule
+死亡 & 63 & 16\\
+康复 & 2037 & 784\\
+总数 & 2100 & 800\\
+\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{ll}
+死亡率（医院A） & $63/2100=0.03$\\
+死亡率（医院B） & $16/800=0.02$
+\end{tabular}
+\end{center}
+按病情分组后，数据为：
+\begin{center}
+\begin{minipage}{0.48\linewidth}\centering
+\textbf{良好状态病人}\\[3pt]
+\begin{tabular}{lrr}\toprule & 医院A & 医院B\\\midrule 死亡 & 6 & 8\\ 康复 & 594 & 592\\ 总数 & 600 & 600\\\bottomrule\end{tabular}\\[3pt]
+A：$6/600=0.01$；\quad B：$8/600\approx0.0133$
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+\textbf{恶劣病情病人}\\[3pt]
+\begin{tabular}{lrr}\toprule & 医院A & 医院B\\\midrule 死亡 & 57 & 8\\ 康复 & 1443 & 192\\ 总数 & 1500 & 200\\\bottomrule\end{tabular}\\[3pt]
+A：$57/1500=0.038$；\quad B：$8/200=0.04$
+\end{minipage}
+\end{center}
+总体比较时医院B的死亡率较低；分病情比较时，医院A在两组中的死亡率都较低。这说明总体比例可能受到组别构成差异的影响。
+%% PAGE 012 END
+
+%% PAGE 013 BEGIN
+\subsection{相关模型}
+\SourcePage{13}
+课件列举的相关模型与分析内容包括：
+\begin{itemize}
+\item 回归分析；
+\item 序列数据的描述性分析。
+\end{itemize}
+\begin{LectureEdit}{文字修正}{13}
+原页标题“相关模型模型”存在重复字，整理为“相关模型”，不改变本页内容。
+\end{LectureEdit}
+%% PAGE 013 END
+
+%% PAGE 014 BEGIN
+\subsection{回归分析示例：家庭收入与消费支出}
+\SourcePage{14}
+\begin{center}
+{\small 表2.1\quad 某社区每月家庭收入与消费支出统计表}
+\end{center}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.18}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+每月家庭收入 $X$（元） & 800&1000&1200&1400&1600&1800&2000&2200&2400&2600\\
+\midrule
+$Y$观测值1 &550&650&790&800&1020&1100&1200&1350&1370&1500\\
+$Y$观测值2 &600&700&840&930&1070&1150&1360&1370&1450&1520\\
+$Y$观测值3 &650&740&900&950&1100&1200&1400&1400&1550&1750\\
+$Y$观测值4 &700&800&940&1030&1160&1300&1440&1520&1650&1780\\
+$Y$观测值5 &750&850&980&1080&1180&1350&1450&1570&1750&1800\\
+$Y$观测值6 &0&880&0&1130&1250&1400&0&1600&1890&1850\\
+$Y$观测值7 &0&0&0&1150&0&0&0&1620&0&1910\\
+\midrule
+共计 &3250&4620&4450&7070&6780&7500&6850&10430&9660&12110\\
+条件概率 &1/5&1/6&1/5&1/7&1/6&1/6&1/5&1/7&1/6&1/7\\
+条件均值 &650&770&890&1010&1130&1250&1370&1490&1610&1730\\
+\bottomrule
+\end{tabular}}
+\end{center}
+%% PAGE 014 END
+
+%% PAGE 015 BEGIN
+\SourcePage{15}
+\BodyHeading{2. 分析}
+\begin{itemize}
+\item 由于不确定因素的影响，对同一收入水平 $X$，不同家庭的消费支出不完全相同。
+\item 但由于调查的完备性，给定收入水平 $X$ 的消费支出 $Y$ 的分布是确定的，即以 $X$ 的给定值为条件的 $Y$ 的条件分布（conditional distribution）是已知的。例如：
+\[
+P(Y=550\mid X=800)=\frac15.
+\]
+\item 因此，给定收入 $X$ 的值 $X_i$，可得消费支出 $Y$ 的条件均值（conditional mean）或条件期望（conditional expectation）：
+\[
+E(Y\mid X=X_i).
+\]
+该例中：$E(Y\mid X=800)=650$。
+\end{itemize}
+%% PAGE 015 END
+
+%% PAGE 016 BEGIN
+\SourcePage{16}
+从散点图发现：随着收入的增加，消费“平均地说”也在增加，且 $Y$ 的条件均值均落在一根正斜率的直线上。这条直线称为总体回归线。
+\LectureFigure{p016_population_regression_scatter.jpg}{收入与消费支出的散点图及总体回归线示意。}{0.92\linewidth}
+%% PAGE 016 END
+
+%% PAGE 017 BEGIN
+\SourcePage{17}
+\BodyHeading{3. 概念}
+在给定解释变量 $X_i$ 条件下，被解释变量 $Y_i$ 的期望轨迹称为总体回归线（population regression line），或更一般地称为总体回归曲线（population regression curve）。相应的函数（方程）
+\begin{equation}
+E(Y\mid X_i)=f(X_i)
+\tag{2.1.1}
+\end{equation}
+称为（双变量）总体回归函数（方程）（PRF，population regression function）。
+%% PAGE 017 END
+
+%% PAGE 018 BEGIN
+\SourcePage{18}
+\begin{itemize}
+\item 回归函数（PRF）说明被解释变量 $Y$ 的平均状态（总体条件期望）随解释变量 $X$ 变化的规律。
+\item 函数形式可以是线性或非线性的。
+\end{itemize}
+例2.1中：
+\[
+E(Y\mid X_i)=\beta_0+\beta_1X_i
+\]
+为一线性函数。其中，$\beta_0$ 与 $\beta_1$ 为未知然而固定的参数，称为回归系数（regression coefficients）。
+\begin{LectureEdit}{符号修正}{18}
+原页在公式 $E(Y\mid X_i)=\beta_0+\beta_1X_i$ 后，将未知参数写成“$\beta_1$ 与 $\beta_2$”。按公式中的截距和斜率参数，应为 $\beta_0$ 与 $\beta_1$。
+\end{LectureEdit}
+%% PAGE 018 END
+
+%% PAGE 019 BEGIN
+\subsection{随机扰动项}
+\SourcePage{19}
+%% PAGE 019 END
+
+%% PAGE 020 BEGIN
+\SourcePage{20}
+\BodyHeading{1. 随机扰动项的引入}
+总体回归函数说明在给定收入水平 $X_i$ 下，该社区家庭平均的消费支出水平。但对某一个别的家庭，其消费支出可能与该平均水平有偏差。记
+\begin{align}
+\mu_i&=Y_i-E(Y\mid X_i)\notag\\
+&=Y_i-(\beta_0+\beta_1X_i).
+\tag{2.1.2}
+\end{align}
+称 $\mu_i$ 为观察值 $Y_i$ 围绕它的期望值 $E(Y\mid X_i)$ 的离差（deviation）。它是一个不可观测的随机变量，又称为随机干扰项（stochastic disturbance）或随机误差项（stochastic error）。
+%% PAGE 020 END
+
+%% PAGE 021 BEGIN
+\SourcePage{21}
+由式（2.1.2），个别家庭的消费支出为
+\begin{align}
+Y_i&=E(Y\mid X_i)+\mu_i\notag\\
+&=\beta_0+\beta_1X_i+\mu_i.
+\tag{2.1.3}
+\end{align}
+即，给定收入水平 $X_i$，个别家庭的支出可表示为两部分之和：
+\begin{enumerate}[label=（\arabic*）]
+\item 该收入水平下所有家庭的平均消费支出 $E(Y\mid X_i)$，称为系统性（systematic）或确定性（deterministic）部分；
+\item 其他随机或非确定性（nonsystematic）部分 $\mu_i$。
+\end{enumerate}
+%% PAGE 021 END
+
+%% PAGE 022 BEGIN
+\SourcePage{22}
+\begin{itemize}
+\item 式（2.1.3）称为总体回归函数（方程）PRF的随机设定形式，表明被解释变量除了受解释变量的系统性影响外，还受其他因素的随机性影响。
+\item 由于方程中引入了随机项，成为回归模型，因此也称为总体回归模型。
+\end{itemize}
+%% PAGE 022 END
+
+%% PAGE 023 BEGIN
+\SourcePage{23}
+\BodyHeading{2. 随机误差项的影响因素}
+\begin{itemize}
+\item 在解释变量中被忽略的因素的影响；
+\item 变量观测值的观测误差的影响；
+\item 模型关系的设定误差的影响；
+\item 其他随机因素的影响。
+\end{itemize}
+%% PAGE 023 END
+
+%% PAGE 024 BEGIN
+\SourcePage{24}
+\BodyHeading{3. 产生并设计随机误差项的主要原因}
+\begin{itemize}
+\item 理论的含糊性；
+\item 数据的欠缺；
+\item 节省原则。
+\end{itemize}
+%% PAGE 024 END
+
+%% PAGE 025 BEGIN
+\subsection{样本回归函数（SRF）}
+\SourcePage{25}
+%% PAGE 025 END
+
+%% PAGE 026 BEGIN
+\SourcePage{26}
+\BodyHeading{1. 问题的提出}
+由于总体的信息往往无法掌握，现实的情况只能是在一次观测中得到总体的一组样本。问题是：能从一次抽样中获得总体的近似信息吗？如果可以，如何从抽样中获得总体的近似信息？
+\BodyHeading{例2.2}
+在例2.1的总体中有如下一个样本，问：能否从该样本估计总体回归函数PRF？
+\begin{center}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$Y$ &700&650&900&950&1100&1150&1200&1400&1550&1500\\
+$X$ &800&1000&1200&1400&1600&1800&2000&2200&2400&2600\\
+\bottomrule
+\end{tabular}
+\end{center}
+%% PAGE 026 END
+
+%% PAGE 027 BEGIN
+\SourcePage{27}
+该样本的散点图（scatter diagram）近似于一条直线。画一条直线以尽可能好地拟合该散点图；由于样本取自总体，可以认为该线近似地代表总体回归线。该线称为样本回归线（sample regression line），其函数形式记为
+\begin{equation}
+\widehat Y_i=f(X_i)=\widehat\beta_0+\widehat\beta_1X_i.
+\tag{2.1.4}
+\end{equation}
+称为样本回归函数（sample regression function，SRF）。
+\LectureFigure{p027_sample_regression_scatter.jpg}{例2.2样本散点图与拟合直线。}{0.86\linewidth}
+%% PAGE 027 END
+
+%% PAGE 028 BEGIN
+\SourcePage{28}
+\BodyHeading{注意}
+这里 $\widehat Y_i$ 为 $E(Y\mid X_i)$ 的估计量；$\widehat\beta_i$ 为 $\beta_i$ 的估计量，$i=0,1$。将式（2.1.4）看成式（2.1.1）的近似替代。
+%% PAGE 028 END
+
+%% PAGE 029 BEGIN
+\SourcePage{29}
+\BodyHeading{2. 样本回归函数的随机形式／样本回归模型}
+同样地，对某一个体 $Y_i$，有
+\begin{equation}
+Y_i=\widehat Y_i+e_i=\widehat\beta_0+\widehat\beta_1X_i+e_i.
+\tag{2.1.5}
+\end{equation}
+式中，$e_i$ 称为（样本）残差（或剩余）项（residual），代表了其他影响 $Y_i$ 的随机因素的集合体，可看成为 $\mu_i$ 的估计量。由于方程中引入了随机项，成为回归模型，因此也称为样本回归模型。
+%% PAGE 029 END
+
+%% PAGE 030 BEGIN
+\SourcePage{30}
+\BodyHeading{3. 回归分析的主要目的}
+根据样本回归函数SRF，估计总体回归函数PRF。即，根据
+\[
+Y_i=\widehat Y_i+e_i=\widehat\beta_0+\widehat\beta_1X_i+e_i
+\]
+估计
+\[
+Y_i=E(Y\mid X_i)+\mu_i=\beta_0+\beta_1X_i+\mu_i.
+\]
+%% PAGE 030 END
+
+%% PAGE 031 BEGIN
+\SourcePage{31}
+这就要求设计一种方法构造SRF，使SRF尽可能“接近”PRF，或者说使 $\widehat\beta_i\ (i=0,1)$ 尽可能接近 $\beta_i\ (i=0,1)$。这里真实的PRF可能永远无从知道。
+\LectureFigure{p031_regression_lines.jpg}{样本回归线与总体回归线示意：样本残差 $e_i$ 与总体扰动项 $\mu_i$ 的区别。}{0.78\linewidth}
+%% PAGE 031 END
+
+%% PAGE 032 BEGIN
+\subsection{分布滞后模型}
+\SourcePage{32}
+分布滞后模型（Distributed Lagged Model，DL模型）分为：
+\begin{enumerate}[label=（\arabic*）]
+\item 无限分布滞后模型；
+\item 有限分布滞后模型。
+\end{enumerate}
+%% PAGE 032 END
+
+%% PAGE 033 BEGIN
+\SourcePage{33}
+\BodyHeading{无限分布滞后模型}
+有无限多个滞后项：
+\[
+Y_t=\alpha+\beta_0X_t+\beta_1X_{t-1}+\beta_2X_{t-2}+\cdots+\varepsilon_t.
+\]
+\BodyHeading{有限分布滞后模型}
+有有限个滞后项：
+\[
+Y_t=\alpha+\beta_0X_t+\beta_1X_{t-1}+\cdots+\beta_KX_{t-K}+\varepsilon_t.
+\]
+\begin{LectureEdit}{公式整理}{33}
+原页有限分布滞后模型末项与随机扰动项之间缺少明显的连接符号。按模型结构整理为 $+\varepsilon_t$，与无限分布滞后模型的写法保持一致。
+\end{LectureEdit}
+%% PAGE 033 END
+
+%% PAGE 034 BEGIN
+\subsection{自回归效应和自回归模型}
+\SourcePage{34}
+特定经济变量自身的跨期影响称为“自回归效应”。考虑这种影响，把被解释变量的滞后变量作为解释变量的回归模型，通常称为“自回归模型”。
+带 $S$ 期滞后被解释变量和 $K$ 个其他解释变量的自回归模型为
+\[
+Y_t=\beta_0+\beta_1Y_{t-1}+\cdots+\beta_SY_{t-S}
++\alpha_1X_{1t}+\cdots+\alpha_KX_{Kt}+\varepsilon_t.
+\]
+%% PAGE 034 END
+
+%% PAGE 035 BEGIN
+\SourcePage{35}
+\BodyHeading{适应性预期}
+适应性预期可用以下公式表示：
+\[
+X_t^*-X_{t-1}^*=\gamma(X_t-X_{t-1}^*).
+\]
+该预期模型的意义是：人们形成新预期的方式，是在前期预期的基础上，根据前期预期的偏差作适当修正。经过调整可得
+\[
+Y_t=\gamma\beta_0+\gamma\beta_1X_t+(1-\gamma)Y_{t-1}+\varepsilon_t'.
+\]
+这个模型中不包含任何预期变量，是一个带一阶自回归项的自回归模型。
+\begin{LectureEdit}{推导补充}{35}
+若原结构关系为 $Y_t=\beta_0+\beta_1X_t^*+\varepsilon_t$，则适应性预期式可写为 $X_t^*=\gamma X_t+(1-\gamma)X_{t-1}^*$。将上一期结构关系代入并消去 $X_{t-1}^*$，得到上式，其中 $\varepsilon_t'=\varepsilon_t-(1-\gamma)\varepsilon_{t-1}$。
+\end{LectureEdit}
+%% PAGE 035 END
+
+%% PAGE 036 BEGIN
+\SourcePage{36}
+\subsection{模型的假设}
+课件列出的多元线性回归模型假设为：
+\begin{enumerate}[label=\arabic*.]
+\item 变量 $Y$ 和 $X_1,\ldots,X_K$ 之间存在多元线性随机函数关系：
+\[
+Y=\beta_0+\beta_1X_1+\cdots+\beta_KX_K+\varepsilon.
+\]
+\item 对任意 $i$，$E(\varepsilon_i)=0$。
+\item $\operatorname{Var}(\varepsilon_i)=\sigma^2$，与 $i$ 无关。
+\item 当 $i\ne j$ 时，$E(\varepsilon_i\varepsilon_j)=0$。
+\item 解释变量都是确定性的而非随机变量，而且解释变量之间不存在线性关系。
+\item $\varepsilon_i$ 服从正态分布。
+\end{enumerate}
+%% PAGE 036 END
+
+%% PAGE 037 BEGIN
+\section{时间序列分析概论}
+\SourcePage{37}
+时间序列分析依赖于不同的应用背景，有着不同的目的。分析的基本任务是揭示支配观测到的时间序列的随机规律。通过所了解的随机规律，可以理解所考虑的动态系统、预报未来事件，并且通过干预来控制将来事件。上述即为时间序列分析的三个目的。
+%% PAGE 037 END
+
+%% PAGE 038 BEGIN
+\subsection{序列数据的描述性分析}
+\SourcePage{38}
+时间序列通常由以下构成要素组成：
+\begin{enumerate}[label=（\arabic*）]
+\item 长期趋势（$T$）；
+\item 季节变动（$S$）；
+\item 循环变动（$C$）；
+\item 随机变动（$I$）——不规则的、不可解释的变动。
+\end{enumerate}
+其中，长期趋势、季节变动和循环变动属于课件所称的可解释变动。
+\BodyHeading{经典模式}
+\begin{enumerate}[label=（\arabic*）]
+\item 加法模型：
+\[
+Y=T+S+C+I.
+\]
+各项与原序列具有相同计量单位；季节、循环和不规则项表示相对于长期趋势的偏差，可以为正或负。
+\item 乘法模型：
+\[
+Y=T\cdot S\cdot C\cdot I.
+\]
+各因子为相对量；季节、循环和不规则因素表示对原序列指标增加或减少的比例。
+\end{enumerate}
+%% PAGE 038 END
+
+%% PAGE 039 BEGIN
+\SourcePage{39}
+\BodyHeading{时间序列的构成要素与分析方法}
+\LectureFigure{p039_decomposition_tree.jpg}{时间序列构成要素及相应描述方法的原课件结构图。}{0.98\linewidth}
+为便于查阅，图中的方法可整理如下：
+\begin{itemize}
+\item 长期趋势：线性趋势（移动平均法、移动中位数法、线性模型法）；非线性趋势（二次曲线、指数曲线、修正指数曲线、Gompertz曲线、Logistic曲线）。
+\item 季节变动：按月（季）平均法、趋势剔出法。
+\item 循环波动：剩余法。
+\item 不规则波动：作为分解后未被前述因素解释的部分。
+\end{itemize}
+%% PAGE 039 END
+
+%% PAGE 040 BEGIN
+\SourcePage{40}
+\BodyHeading{1950—1998年中国水灾受灾面积}
+单位：千公顷。课件图中标示了长期趋势 $T$、循环变动 $C$、季节变动 $S$ 和不规则变动 $I$，用于说明时间序列分解时各构成要素的不同表现。
+\LectureFigure{p040_flood_components.jpg}{1950—1998年中国水灾受灾面积及趋势、循环、季节与不规则变动示意。}{0.98\linewidth}
+%% PAGE 040 END
+
+%% PAGE 041 BEGIN
+\SourcePage{41}
+\BodyHeading{美国意外死亡人数（DEATHS.TSM）}
+月度总量：1973年1月至1978年12月。课件指出序列具有较强的季节模式：7月较高，2月较低。
+\LectureFigure{p041_accidental_deaths.jpg}{美国意外死亡人数月度序列。}{0.92\linewidth}
+%% PAGE 041 END
+
+%% PAGE 042 BEGIN
+\SourcePage{42}
+\BodyHeading{美国人口（USPOP.TSM）}
+十年间隔数据：1790年至1990年。课件指出该序列呈指数趋势，随机变异很小或几乎没有。
+\LectureFigure{p042_us_population.jpg}{美国人口十年间隔时间序列。}{0.92\linewidth}
+%% PAGE 042 END
+
+%% PAGE 043 BEGIN
+\SourcePage{43}
+\BodyHeading{道琼斯指数（DJAO2.TSM）}
+连续251个交易日的收盘价，截止日期为1994年8月26日。课件以“A Random Walk?”提出该序列是否可视为随机游走的问题。
+\LectureFigure{p043_dow_jones.jpg}{道琼斯指数连续交易日收盘价序列。}{0.92\linewidth}
+%% PAGE 043 END
+
+%% PAGE 044 BEGIN
+\SourcePage{44}
+1820—1869年的太阳黑子数依时间绘制。图中横轴是时间指标 $t$（以年为单位），纵轴表示时间 $t$ 内太阳黑子个数的观测值，这种图称为时间序列图。
+\LectureFigure{p044_sunspots.jpg}{1820—1869年太阳黑子数时间序列图。}{0.58\linewidth}
+%% PAGE 044 END
+
+%% PAGE 045 BEGIN
+\SourcePage{45}
+居民消费价格指数（Consumer Price Index，CPI）是反映与居民生活有关的产品及劳务价格变动的指标，通常作为观察通货膨胀水平的重要指标。本例给出我国1985—2007年的CPI年度数据时间序列图。
+\LectureFigure{p045_cpi.jpg}{我国1985—2007年CPI年度数据时间序列图。}{0.56\linewidth}
+%% PAGE 045 END
+
+%% PAGE 046 BEGIN
+\SourcePage{46}
+GDP即国内生产总值，是对一国（地区）经济在核算期内所有常住单位生产的最终产品总量的度量，常被看成反映一个国家（地区）经济状况的重要指标。本例给出我国1978—2007年GDP数据（单位：亿元）的时间序列图。
+\LectureFigure{p046_gdp.jpg}{我国1978—2007年GDP年度数据时间序列图。}{0.58\linewidth}
+%% PAGE 046 END
+
+%% PAGE 047 BEGIN
+\SourcePage{47}
+北京在历史上也是自然灾害频发的地区。在各种自然灾害中，水旱灾害发生的次数最多、危害最大。本例给出北京地区1949—1964年的洪涝灾害面积数据（单位：万亩）的时序图。
+\LectureFigure{p047_beijing_flood.jpg}{北京地区1949—1964年洪涝灾害面积时间序列图。}{0.60\linewidth}
+%% PAGE 047 END
+
+%% PAGE 048 BEGIN
+\SourcePage{48}
+本例给出1992年第一季度至2008年第三季度我国GDP季度数据（单位：亿元）。
+\LectureFigure{p048_quarterly_gdp.jpg}{我国GDP季度数据时间序列图。}{0.62\linewidth}
+%% PAGE 048 END
+
+%% PAGE 049 BEGIN
+\SourcePage{49}
+2005年7月21日中国启动人民币汇率改革以来，不断完善汇率形成机制。课件给出1997年1月至2008年9月美元对人民币汇率的月度数据（单位：元）时序图。
+\LectureFigure{p049_usd_cny.jpg}{美元对人民币汇率月度数据时间序列图。}{0.58\linewidth}
+%% PAGE 049 END
+
+%% PAGE 050 BEGIN
+\SourcePage{50}
+本例给出1990年12月19日至2008年11月6日上证A股指数日数据（除去节假日，共4386个数据）的时序图。
+\LectureFigure{p050_shanghai_index.jpg}{上证A股指数日数据时间序列图。}{0.64\linewidth}
+%% PAGE 050 END
+
+%% PAGE 051 BEGIN
+\SourcePage{51}
+本例给出1980年1月至1991年10月澳大利亚红酒的月度销量（单位：公升）时序图。
+\LectureFigure{p051_australian_wine.jpg}{澳大利亚红酒月度销量时间序列图。}{0.64\linewidth}
+%% PAGE 051 END
+
+%% PAGE 052 BEGIN
+\SourcePage{52}
+本例描述1951—1980年美国每年发生的罢工次数序列，该图显示这些数据存在不规则的上下波动。
+\LectureFigure{p052_us_strikes.jpg}{美国1951—1980年年度罢工次数时间序列图。}{0.62\linewidth}
+%% PAGE 052 END
+
+%% PAGE 053 BEGIN
+\SourcePage{53}
+本例描述1994年1月1日至1995年12月31日香港环境数据序列：
+\begin{enumerate}[label=（\alph*）]
+\item 因循环和呼吸问题前往医院就诊的人数；
+\item 二氧化硫的日平均水平；
+\item 二氧化氮的日平均水平；
+\item 可吸入悬浮颗粒物的日平均水平。
+\end{enumerate}
+\LectureFigure{p053_hk_environment.jpg}{香港环境数据的四组日度时间序列。}{0.98\linewidth}
+%% PAGE 053 END
+
+%% PAGE 054 BEGIN
+\subsection{随机时间序列分析}
+\SourcePage{54}
+\BodyHeading{E. P. Box}
+E. P. Box 曾于1960年创立威斯康星大学统计系并任该系主任，后为该校名誉教授。课件介绍其发表过200多篇论文，出版过多部重要著作，其中《Time Series Analysis: Forecasting and Control》和《Statistics for Experiments》为代表作。
+\BodyHeading{Gwilym M. Jenkins}
+Gwilym M. Jenkins 曾于1966年创立英国兰开斯特大学系统工程系。Jenkins与Box合作的成果对时间序列分析方法的研究和应用产生了推动作用。
+\BodyHeading{Gregory C. Reinsel}
+Gregory C. Reinsel 于1995—1997年任威斯康星大学统计系主任，因在统计领域的突出贡献而被推举为美国统计协会会士。
+%% PAGE 054 END
+
+%% PAGE 055 BEGIN
+\SourcePage{55}
+\BodyHeading{重要的人物}
+\begin{itemize}
+\item 魏武维（William Wei）早年就读清华大学，后留学威斯康星大学，师从Box，课件记载其后在该校任教。
+\item 蔡瑞胸（Ruey S. Tsay）毕业于国立清华大学，获学士学位（1974）；后留学美国威斯康星大学麦迪逊分校，获博士学位（1982）；曾在卡内基美隆大学任助理教授（1982—1986），在芝加哥大学商学院做访问教授，课件记载其后任职于台湾中央研究院。
+\end{itemize}
+%% PAGE 055 END
+
+%% PAGE 056 BEGIN
+\SourcePage{56}
+刁锦寰（George C. Tiao）教授为美国芝加哥大学商学院经济计量学与统计学W. Allen Wallis讲席教授，是国际著名统计学家。课件介绍其早年毕业于台湾大学，后留学美国，先后获得纽约大学MBA学位和威斯康星大学博士学位；其研究涉及贝叶斯统计推断、时间序列分析、干预分析和环境统计学等领域。2001年获得美国统计学会颁发的Wilks纪念奖。
+%% PAGE 056 END
+
+%% PAGE 057 BEGIN
+\SourcePage{57}
+\BodyHeading{时域模型}
+积分自回归滑动平均模型（ARIMA）。
+\BodyHeading{频域模型}
+傅里叶（Fourier）分析、小波（Wavelets）分析。
+%% PAGE 057 END
+
+%% PAGE 058 BEGIN
+\subsection{时域分析方法}
+\SourcePage{58}
+\BodyHeading{原理}
+事件的发展通常都具有一定的惯性。这种惯性用统计语言描述，就是序列值之间存在一定的相关关系，而且这种相关关系通常具有某种统计规律。
+\BodyHeading{目的}
+寻找序列值之间相关关系的统计规律，并拟合适当的数学模型来描述这种规律，进而利用拟合模型预测序列未来的走势。
+\BodyHeading{特点}
+理论基础扎实，操作步骤规范，分析结果易于解释，是时间序列分析的主流方法。
+%% PAGE 058 END
+
+%% PAGE 059 BEGIN
+\subsection{频域分析方法}
+\SourcePage{59}
+\BodyHeading{原理}
+假设任何一种无趋势的时间序列都可以分解成若干不同频率的周期波动。
+\BodyHeading{发展过程}
+\begin{itemize}
+\item 早期的频域分析方法借助富里埃分析，从频率的角度揭示时间序列的规律；
+\item 后来借助傅里叶变换，用正弦、余弦项之和来逼近某个函数；
+\item 20世纪60年代，引入最大熵谱估计理论，进入现代谱分析阶段。
+\end{itemize}
+\BodyHeading{特点}
+频域分析是有用的动态数据分析方法，但由于分析方法复杂、结果抽象，有一定的使用局限性。
+%% PAGE 059 END
+
+%% PAGE 060 BEGIN
+\subsection{时域分析方法的发展过程}
+\SourcePage{60}
+课件将时域分析方法的发展过程分为三个阶段：
+\begin{itemize}
+\item 基础阶段；
+\item 核心阶段；
+\item 完善阶段。
+\end{itemize}
+%% PAGE 060 END
+
+%% PAGE 061 BEGIN
+\SourcePage{61}
+\BodyHeading{基础阶段}
+\begin{itemize}
+\item G. U. Yule：1927年，AR模型；
+\item G. T. Walker：1931年，MA模型、ARMA模型。
+\end{itemize}
+%% PAGE 061 END
+
+%% PAGE 062 BEGIN
+\SourcePage{62}
+\BodyHeading{核心阶段}
+\begin{itemize}
+\item G. E. P. Box和G. M. Jenkins：1970年出版《Time Series Analysis: Forecasting and Control》；
+\item 提出ARIMA模型（Box—Jenkins模型）；
+\item Box—Jenkins模型主要运用于单变量、同方差场合的线性模型。
+\end{itemize}
+%% PAGE 062 END
+
+%% PAGE 063 BEGIN
+\SourcePage{63}
+\BodyHeading{完善阶段}
+\begin{itemize}
+\item 异方差场合：Robert F. Engle于1982年提出ARCH模型；Bollerslev于1985年提出GARCH模型。
+\item 多变量场合：C. Granger于1987年提出协整（cointegration）理论。
+\item 非线性场合：课件列出汤家豪等于1980年提出门限自回归模型。
+\end{itemize}
+%% PAGE 063 END
+
+%% PAGE 064 BEGIN
+\subsection{教材}
+\SourcePage{64}
+\BodyHeading{教材}
+王燕：《应用时间序列分析》，中国人民大学出版社。
+\BodyHeading{参考书}
+\begin{itemize}
+\item E. P. Box、Gwilym M. Jenkins：《Time Series Analysis: Forecasting and Control》（时间序列分析预测与控制），中国统计出版社；
+\item 顾岚：《时间序列分析》，中国统计出版社；
+\item William Wei：《时间序列分析》，Springer；
+\item 何书元：《应用时间序列分析》，北京大学出版社；
+\item 张波：《应用随机过程》，中国人民大学出版社。
+\end{itemize}
+%% PAGE 064 END
+
+%% PAGE 065 BEGIN
+\SourcePage{65}
+\BodyHeading{目录}
+\begin{enumerate}
+\item 时间序列分析概论；
+\item 平稳时间序列；
+\item ARMA模型的特性；
+\item 平稳时间序列模型的建立；
+\item 平稳时间序列预测；
+\item 非平稳时间序列分析方法；
+\item ARCH模型族及其应用；
+\item 非线性时间序列及其应用。
+\end{enumerate}
+%% PAGE 065 END
+
+\end{document}

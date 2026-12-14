@@ -1,0 +1,322 @@
+\section{遍历性定理}
+\SourcePage{35}
+介绍从一次试验所获得的一个样本函数来决定随机过程的均值和自相关函数，从而就可以得到该过程的全部信息，即遍历性问题。
+
+\subsection{基本概念}
+\BodyHeading{定义1}
+设 $\{X(t),-\infty<t<+\infty\}$ 为随机过程，
+\[
+\timemean{X(t)}=\operatorname*{l.i.m}_{T\to+\infty}\frac1{2T}\int_{-T}^T X(t)\,dt,
+\]
+称 $X(t)$ 为沿整个时间数轴上的时间均值；
+\[
+\timemean{X(t+\tau)X(t)}=\operatorname*{l.i.m}_{T\to+\infty}\frac1{2T}\int_{-T}^T X(t+\tau)X(t)\,dt,
+\]
+称 $X(t)$ 为沿整个时间数轴上的时间相关函数。
+%% PAGE 035 END
+
+% REVISION S-06: 说明 l.i.m 的确切含义。
+\begin{LectureEdit}{补充说明}{35}
+符号 $\operatorname{l.i.m}$ 表示\emph{均方极限}，即随机变量序列
+$Z_T$ 收敛到 $Z$ 时满足
+$\lim_{T\to\infty}E|Z_T-Z|^2=0$。
+在此定义下，时间平均本身先是随机变量；
+只有证明其均方极限等于总体均值或总体相关函数，才能得出遍历性结论。
+\end{LectureEdit}
+
+%% PAGE 036 BEGIN
+\SourcePage{36}
+\BodyHeading{定义2}
+设 $X(t)$ 是一个均方连续平稳过程，若
+\[
+\timemean{X(t)}=E[X(t)]=m_X,
+\]
+则称 $X(t)$ 的均值具有遍历性；
+
+若
+\[
+\timemean{X(t+\tau)X(t)}=E[X(t+\tau)X(t)]=R_X(\tau),
+\]
+则称 $X(t)$ 的自相关函数具有遍历性。
+
+如果 $X(t)$ 均值、相关函数都具有遍历性，则称 $X(t)$ 具有遍历性，或者说 $X(t)$ 是遍历的。
+%% PAGE 036 END
+
+%% PAGE 037 BEGIN
+\SourcePage{37}
+\LectureExample[例1]{}
+试讨论 $X(t)=a\cos(\omega t+U)$，$-\infty<t<+\infty$ 是否具有遍历性。其中 $a$、$\omega$ 是常数，$U$ 是在 $[0,2\pi]$ 上服从均匀的随机变量。
+
+\BodyHeading{解}
+\begin{align*}
+E[X(t)]&=E[a\cos(\omega t+U)]\\
+&=\int_0^{2\pi}a\cos(\omega t+x)\frac1{2\pi}\,dx=0,\\
+E[X(t+\tau)X(t)]
+&=\int_0^{2\pi}a^2\cos[\omega(t+\tau)+x]\cos(\omega t+x)\frac1{2\pi}\,dx\\
+&=\frac{a^2}{2}\cos\omega\tau.
+\end{align*}
+%% PAGE 037 END
+
+%% PAGE 038 BEGIN
+\SourcePage{38}
+\begin{align*}
+\timemean{X(t)}
+&=\operatorname*{l.i.m}_{T\to+\infty}\frac1{2T}\int_{-T}^T a\cos(\omega t+U)\,dt\\
+&=\operatorname*{l.i.m}_{T\to+\infty}\frac{a\cos U\sin\omega T}{\omega T}=0.
+\end{align*}
+\begin{align*}
+\timemean{X(t+\tau)X(t)}
+&=\operatorname*{l.i.m}_{T\to+\infty}\frac1{2T}\int_{-T}^T a^2\cos[\omega(t+\tau)+U]\cos(\omega t+U)\,dt\\
+&=\frac{a^2}{2}\cos\omega\tau.
+\end{align*}
+故有 $\timemean{X(t)}=E[X(t)]$，
+\[
+\timemean{X(t+\tau)X(t)}=E[X(t+\tau)X(t)].
+\]
+即此过程是遍历的。
+%% PAGE 038 END
+
+%% PAGE 039 BEGIN
+\SourcePage{39}
+\LectureExample[例2]{}
+研究随机过程 $X(t)=Y$，$-\infty<t<+\infty$ 的遍历性，其中 $Y$ 为随机变量，且 $D(Y)\ne0$，$D(Y)<+\infty$。
+
+\BodyHeading{解}
+因为 $Y$ 为随机变量，且存在有限的二阶矩，所以
+\[
+E[X(t)]=E(Y)=\text{常数},
+\]
+\begin{align*}
+E[X(t+\tau)X(t)]&=E[Y^2]\\
+&=D(Y)+[E(Y)]^2<+\infty.
+\end{align*}
+由此知 $X(t)$ 是平稳过程，由于
+\[
+\timemean{X(t)}=\operatorname*{l.i.m}_{T\to+\infty}\frac1{2T}\int_{-T}^T Y\,dt=Y\quad\text{不是常数}.
+\]
+故 $\timemean{X(t)}
+e E[X(t)]$，即 $X(t)$ 不是遍历的。
+%% PAGE 039 END
+
+%% PAGE 040 BEGIN
+\SourcePage{40}
+\BodyHeading{注}
+遍历性随机过程一定是平稳过程，但平稳过程不一定具备遍历性。
+
+\subsection{遍历性定理}
+\BodyHeading{引理}
+设 $\{X(t),-\infty<t<+\infty\}$ 为均方连续平稳过程，且
+\[
+E[X(t)]=m,\qquad Y=\frac1{2T}\int_{-T}^T X(t)\,dt,
+\]
+则
+\[
+E[Y]=E[X(t)]=m,
+\]
+\[
+D(Y)=\frac1{4T^2}\int_{-T}^T\int_{-T}^T K(t_1-t_2)\,dt_1dt_2,
+\]
+其中 $K(\tau)=B(\tau)-m^2$，$\tau=t_1-t_2$。
+%% PAGE 040 END
+
+%% PAGE 041 BEGIN
+\SourcePage{41}
+\BodyHeading{证}
+由均方可积条件得
+\[
+E(Y)=\frac1{2T}E\left[\int_{-T}^T X(t)\,dt\right]
+=\frac1{2T}\int_{-T}^T E[X(t)]\,dt=m.
+\]
+\begin{align*}
+E(Y^2)
+&=\frac1{4T^2}E\left[\int_{-T}^T X(t_1)\,dt_1\cdot\int_{-T}^T X(t_2)\,dt_2\right]\\
+&=\frac1{4T^2}\int_{-T}^T\int_{-T}^T E[X(t_1)X(t_2)]\,dt_1dt_2\\
+&=\frac1{4T^2}\int_{-T}^T\int_{-T}^T B(t_1-t_2)\,dt_1dt_2.
+\end{align*}
+所以
+\begin{align*}
+D(Y)&=E(Y^2)-[E(Y)]^2\\
+&=\frac1{4T^2}\int_{-T}^T\int_{-T}^T B(t_1-t_2)\,dt_1dt_2-m^2.
+\end{align*}
+%% PAGE 041 END
+
+%% PAGE 042 BEGIN
+\SourcePage{42}
+\begin{align*}
+&=\frac1{4T^2}\int_{-T}^T\int_{-T}^T[B(t_1-t_2)-m^2],dt_1dt_2\\
+&=\frac1{4T^2}\int_{-T}^T\int_{-T}^T K(t_1-t_2)\,dt_1dt_2.
+\end{align*}
+为应用方便，化简上式。令 $\tau=t_1-t_2$，$t_2=t_2$，则
+\[
+\frac{\partial(t_1,t_2)}{\partial(\tau,t_2)}=1.
+\]
+于是
+\begin{align*}
+D(Y)=\frac1{4T^2}\Bigg\{&\int_{-2T}^{0}\left[K(\tau)\int_{-T-\tau}^{T}\,dt_2\right]d\tau\\
+&+\int_0^{2T}\left[K(\tau)\int_{-T}^{T-\tau}\,dt_2\right]d\tau\Bigg\}.
+\end{align*}
+%% PAGE 042 END
+
+%% PAGE 043 BEGIN
+\SourcePage{43}
+\begin{align*}
+D(Y)&=\frac1{4T^2}\left\{\int_{-2T}^0(2T+\tau)K(\tau)\,d\tau
++\int_0^{2T}(2T-\tau)K(\tau)\,d\tau\right\}\\
+&=\frac1{4T^2}\int_{-2T}^{2T}(2T-|\tau|)K(\tau)\,d\tau\\
+&=\frac1{2T}\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)(B(\tau)-m^2)\,d\tau.
+\end{align*}
+\BodyHeading{定理1\quad 均值遍历性定理}
+设 $\{X(t),-\infty<t<+\infty\}$ 是均方连续平稳过程，则 $X(t)$ 有均值遍历性的充要条件为
+\[
+\lim_{T\to+\infty}\frac1{2T}\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)(B(\tau)-m^2)\,d\tau=0.
+\]
+其中 $E[X(t)]=m$，$B(\tau)$ 是相关函数，$\tau=t_1-t_2$。
+%% PAGE 043 END
+
+%% PAGE 044 BEGIN
+\SourcePage{44}
+\BodyHeading{证}
+由引理得
+\begin{align*}
+D(Y)&=E(Y^2)-[E(Y)]^2\\
+&=E\left\{\frac1{2T}\int_{-T}^T X(t)\,dt-E[X(t)]\right\}^2\\
+&=\frac1{2T}\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)(B(\tau)-m^2)\,d\tau.
+\end{align*}
+从而
+\[
+\lim_{T\to+\infty}E\left\{\frac1{2T}\int_{-T}^T X(t)\,dt-E[X(t)]\right\}^2=0
+\]
+\[
+\Longleftrightarrow\quad
+\lim_{T\to+\infty}\frac1{2T}\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)(B(\tau)-m^2)\,d\tau=0.
+\]
+故
+\[
+\timemean{X(t)}=\operatorname*{l.i.m}_{T\to+\infty}\frac1{2T}\int_{-T}^T X(t)\,dt=E[X(t)]
+\]
+\[
+\Longleftrightarrow\quad
+\lim_{T\to+\infty}\frac1{2T}\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)(B(\tau)-m^2)\,d\tau=0.
+\]
+%% PAGE 044 END
+
+%% PAGE 045 BEGIN
+\SourcePage{45}
+\BodyHeading{注}
+若 $0\le t<+\infty$，则
+\[
+\lim_{T\to+\infty}\frac1{2T}\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)(B(\tau)-m^2)\,d\tau=0
+\]
+可表示为
+\[
+\lim_{T\to+\infty}\frac1T\int_0^T\left(1-\frac\tau T\right)(B(\tau)-m^2)\,d\tau=0.
+\]
+\BodyHeading{定理2\quad 自相关函数遍历性定理}
+设 $\{X(t),-\infty<t<+\infty\}$ 是均方连续平稳过程，
+\[
+Z=X(t+\lambda)X(t),
+\]
+则相关函数 $B_Z(\tau)$ 具有遍历性的充要条件为
+\[
+\lim_{T\to+\infty}\frac1{2T}\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)(B_Z(\tau)-m_Z^2)\,d\tau=0.
+\]
+%% PAGE 045 END
+
+% REVISION S-07: 修正相关函数遍历性定理缺少的四阶矩与平稳性前提。
+\begin{LectureEdit}{补充条件}{45}
+对每个固定的 $\lambda$，定义 $Z_\lambda(t)=X(t+\lambda)X(t)$。
+要将均值遍历性定理直接用于 $Z_\lambda$，必须另外保证它是
+均方连续的二阶矩宽平稳过程；仅由 $X$ 的\emph{宽平稳性}不能推出这一点。
+例如，可增加 $X$ 的严平稳性、有限四阶矩及相应均方连续性等充分条件。
+在这些条件下
+\[
+E[Z_\lambda(t)]=R_X(\lambda),
+\]
+并且第45页的积分判据恰好是 $Z_\lambda$ 的\emph{均值遍历性}判据，
+因而可用于证明 $X$ 的时间自相关估计收敛到 $R_X(\lambda)$。
+\end{LectureEdit}
+
+%% PAGE 046 BEGIN
+\SourcePage{46}
+其中
+\[
+B_Z(\tau)=E[X(t+\lambda+\tau)X(t+\tau)\cdot X(t+\lambda)X(t)],
+\]
+\[
+m_Z=E[X(t+\lambda)X(t)].
+\]
+\BodyHeading{证}
+将定理1中的 $X(t)$ 换成 $X(t+\lambda)X(t)$ 即可证明。
+
+\BodyHeading{注}
+若 $0\le t<+\infty$，则
+\[
+\lim_{T\to+\infty}\frac1T\int_0^T\left(1-\frac\tau T\right)(B_Z(\tau)-m_Z^2)\,d\tau=0.
+\]
+%% PAGE 046 END
+
+%% PAGE 047 BEGIN
+\SourcePage{47}
+\subsection{均值函数与自相关函数的估计式}
+求相关函数常用的两种方法：
+
+1\quad 已知 $X(t)$ 表达式，用 $B(\tau)=\timemean{X(t+\lambda)X(t)}$ 求 $B(\tau)$。
+
+2\quad 未知 $X(t)$ 的表达形式时，用统计试验的数据求相关函数的近似值。
+
+在实际应用中，$X(t)$ 的表达形式常常不能给出，因此下面介绍第二种方法。
+
+如果试验只在时间 $[0,T]$ 上给出了 $X(t)$ 的一个样本函数，则均值和相关函数有以下近似估计式：
+%% PAGE 047 END
+
+% REVISION S-08: 修正时间差形参混用并说明估计的条件。
+\begin{LectureEdit}{修正}{47}
+原课件中用 $B(\tau)$ 表示相关函数，但括号内写成了 $\lambda$。
+按统一的时间差记号，应该写为
+\[
+B(\tau)=R_X(\tau)=E[X(t+\tau)X(t)]
+=\langle X(t+\tau)X(t)\rangle,
+\]
+最后一个等号还须以自相关函数具有遍历性为前提；
+否则不能仅凭单条样本路径的时间平均代表总体期望。
+\end{LectureEdit}
+
+%% PAGE 048 BEGIN
+\SourcePage{48}
+\[
+m\approx\widehat m=\frac1T\int_0^T X(t)\,dt,
+\]
+\[
+B(\tau)\approx\widehat B(\tau)=\frac1{T-\tau}\int_0^{T-\tau}X(t+\tau)X(t)\,dt.
+\]
+用上式估计 $m$ 与 $B(\tau)$ 的方法，通常称为数字方法，或称均值与相关函数的测量。其具体做法如下：
+
+1\quad 把 $[0,T]$ 等分为 $N$ 个长 $\Delta t=\dfrac TN$ 的小区间，
+
+2\quad 在时刻 $t_k=(k-\dfrac12)\Delta t$（$k=1,2,\cdots,N$）对 $X(t)$ 取样，得样本函数的 $N$ 个值
+\[
+X_k=X(t_k),\quad k=1,2,\cdots,N.
+\]
+3\quad 将上面的积分表示为和式
+%% PAGE 048 END
+
+% REVISION S-09: 说明有限观测窗与分母 T-tau 的依据。
+\begin{LectureEdit}{补证}{48}
+这里要求 $0\le\tau<T$。因为只观察到 $[0,T]$ 内的轨道，
+乘积 $X(t+\tau)X(t)$ 只有在 $0\le t\le T-\tau$ 时才可由观测值计算。
+有效积分区间长度为 $T-\tau$，这正是估计式分母的来源。
+\end{LectureEdit}
+
+%% PAGE 049 BEGIN
+\SourcePage{49}
+\[
+\widehat m=\frac1T\sum_{k=1}^N X_k\Delta t=\frac1N\sum_{k=1}^N X_k,
+\]
+\begin{align*}
+\widehat B(\tau)&=\frac1{T-\tau_r}\sum_{k=1}^{N-r}X_kX_{k+r}\Delta t\\
+&=\frac1{N-r}\sum_{k=1}^{N-r}X_kX_{k+r}.
+\end{align*}
+其中 $\tau_r=r\Delta t$，$r=0,1,2,\cdots,m$，$m<N$。
+
+根据这两个估计式，可以算出 $r=0,1,2,\cdots$ 各不同数值时相关函数的一系列近似值，从而可以作出相关函数的近似曲线。
+%% PAGE 049 END

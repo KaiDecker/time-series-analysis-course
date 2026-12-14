@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\zihao{-5}\linespread{1}\selectfont
+\tablecaption{2026年最终检验期模型比较}{Model comparison for the 2026 final test period}{tab:test}
+\begin{tabular}{lrrrrrr}
+\toprule
+模型 & RMSE & MAE & QLIKE & 覆盖率 & 平均宽度 & 区间评分 \\
+\midrule
+GARCH(1,1) & 4.4172 & 3.2830 & 3.9740 & 92.23\% & 16.300 & 24.348 \\
+指数平滑 & 4.4173 & 3.2830 & 4.6849 & 80.58\% & 10.516 & 32.619 \\
+TAR(2) & 4.4250 & 3.2716 & 4.6987 & 79.61\% & 10.503 & 32.771 \\
+ARIMA(2,0,1) & 4.4290 & 3.2814 & 4.7029 & 80.10\% & 10.505 & 32.805 \\
+VAR(2) & 4.4300 & 3.3094 & 4.7942 & 81.55\% & 10.246 & 33.284 \\
+频域谐波+ARIMA & 4.4376 & 3.2936 & 4.7151 & 79.13\% & 10.500 & 32.860 \\
+MLP & 4.5222 & 3.4087 & 4.9096 & 77.18\% & 10.260 & 34.689 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.97\linewidth}\zihao{-5} 注：最终检验期未参与选模；RMSE、MAE 衡量点预测，区间评分越小越好。\end{minipage}
+\end{table}

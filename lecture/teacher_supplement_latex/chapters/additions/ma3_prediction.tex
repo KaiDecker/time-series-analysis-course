@@ -1,0 +1,48 @@
+\subsection{MA(3)多步预测和预测区间：人口预测例3.15}
+\SourcePage{6.4《平稳时序预测》第59--63页}
+\InsertAt{书本第3章MA模型多步预测及预测区间之后，适时修正预测之前。}
+\TeacherOriginal{6.4 第59页}{预测未来5年该地区常住人口的95％置信区间。}
+\TeacherText 已知某地区每年常驻人口数量近似服从MA(3)模型，单位为万。最近三年的统计人数及一步预测人数见表：
+\begin{center}\begin{tabular}{crr}\toprule
+年份&统计人数&一步预测人数\\\midrule
+2002&104&110\\2003&108&100\\2004&105&109\\\bottomrule\end{tabular}\end{center}
+\ReviewText 第59页模型末项印为 $-0.2\varepsilon_{t-1}$，但第60--62页解答按三阶扰动计算。按其解答的模型是
+\[
+x_t=100+\varepsilon_t-0.8\varepsilon_{t-1}+0.6\varepsilon_{t-2}-0.2\varepsilon_{t-3}.
+\]
+第62页直接采用 $\sigma_\varepsilon^2=25$，题面未单独给出方差；本题按该值计算。若实际考试题未给创新方差或估计结果，则无法唯一给出数值区间。
+
+\TeacherText \textbf{第一步：计算已知扰动。} 取 $t=2004$，用实际值减当时的一步预测值：
+\begin{align*}
+\varepsilon_{t-2}&=104-110=-6,\\
+\varepsilon_{t-1}&=108-100=8,\\
+\varepsilon_t&=105-109=-4.
+\end{align*}
+\TeacherText \textbf{第二步：计算预测值。} 将未来的随机扰动在预测中置零，保留已知的扰动值：
+\begin{align*}
+\widehat x_t(1)&=100-0.8\varepsilon_t+0.6\varepsilon_{t-1}-0.2\varepsilon_{t-2}=109.2,\\
+\widehat x_t(2)&=100+0.6\varepsilon_t-0.2\varepsilon_{t-1}=96,\\
+\widehat x_t(3)&=100-0.2\varepsilon_t=100.8,\\
+\widehat x_t(4)&=100,\qquad \widehat x_t(5)=100.
+\end{align*}
+\TeacherText \textbf{第三步：计算预测误差方差。} 此题 $G_0=1,G_1=-0.8,G_2=0.6,G_3=-0.2$，$G_j=0$（$j>3$）。
+\begin{align*}
+\Var[e_t(1)]&=25,\\
+\Var[e_t(2)]&=(1+0.8^2)25=41,\\
+\Var[e_t(3)]&=(1+0.8^2+0.6^2)25=50,\\
+\Var[e_t(4)]&=(1+0.8^2+0.6^2+0.2^2)25=51,\\
+\Var[e_t(5)]&=51.
+\end{align*}
+\EditorText \textbf{第四步：构造区间。} 在正态创新（或正态近似）且参数已知的口径下，95\%预测区间是
+\[
+\widehat x_t(l)\pm1.96\sqrt{\Var[e_t(l)]}.
+\]
+课件第63页称为“置信区间”，实际是未来观测值的预测区间。保留课件给出的整数端点，并列出复算的两位小数值：
+\begin{center}\small\begin{tabular}{crrll}\toprule
+年份&点预测&方差&复算预测区间&课件区间\\\midrule
+2005&109.2&25&$(99.40,119.00)$&$(99,119)$\\
+2006&96&41&$(83.45,108.55)$&$(83,109)$\\
+2007&100.8&50&$(86.94,114.66)$&$(87,115)$\\
+2008&100&51&$(86.00,114.00)$&$(86,114)$\\
+2009&100&51&$(86.00,114.00)$&$(86,114)$\\\bottomrule\end{tabular}\end{center}
+\EditorText 对MA$(q)$，预测步长超过 $q$ 后点预测回到总体均值，误差方差达到总体方差，不再随步长增加；这里恰好从第4步开始。正态区间未计入参数估计的不确定性。

@@ -1,0 +1,327 @@
+\section{随机过程的定义及其分类}
+\subsection{直观背景及例}
+
+%% PAGE 002 BEGIN
+\SourcePage{2}
+\BodyHeading{实际背景}
+\noindent 在许多实际问题中,不仅需要对随机现象做特定%
+时间点上的一次观察,且需要做多次的连续不断%
+的观察,以观察研究对象随时间推移的演变过程.\par
+%% PAGE 002 END
+
+
+%% PAGE 003 BEGIN
+\SourcePage{3}
+\LectureExample[例1]{}
+电话站在时刻\(t\)时以前接到的呼叫次数\par
+\noindent 一般情况下它是一个随机变数\(X\)，并且依赖%
+时间\(t\)，即随机变数\(X\)（\(t\)），\(t\in{}[0\)，\(24]\)。\par
+\LectureExample[例2]{}
+研究某一商品的销售量\par
+\noindent 一般情况下它是一个随机变数\(X\)，并且依赖%
+时间\(t\)，即随机变数\(X\)（\(t\)），\(t=1\)，\(2\)，\(\cdots{}\)\par
+%% PAGE 003 END
+
+
+%% PAGE 004 BEGIN
+\SourcePage{4}
+\LectureExample[例3]{}
+国民收入问题\par
+\noindent 随着各种随机因素的影响而随机变化，\par
+\noindent 一般地有\quad{}\(Y(t)=C(t)+I(t)\)\par
+\noindent 其中\(C\)（\(t\)）、\(I\)（\(t\)）分别表示\(t\)年的消费和积累\par
+\BodyHeading{随机过程}
+\noindent 表示依赖于一个变动参量的一族随机变量。它%
+虽然不能用一个确定的函数来描述，但也是有%
+规律的。\par
+%% PAGE 004 END
+
+
+%% PAGE 005 BEGIN
+\SourcePage{5}
+\noindent \(Ex.1\) 对某城市的气温进行\(n\)年的连续观察,\par
+\noindent 记录得\par
+\[\displaystyle \{X(t),a\leq{}t\leq{}b\},\]
+\noindent 研究该城市气温有无以年为周期的变化规律?\par
+\TermLabel{随机过程的谱分析问题}
+\noindent \(Ex.2\,\)从杂乱电讯号的一段观察\(\{Y(t),0<t<T\}\) 中,\par
+\noindent 研究是否存在某种随机信号\(S\)(\(t\))?\par
+\TermLabel{过程检测}
+%% PAGE 005 END
+
+
+%% PAGE 006 BEGIN
+\SourcePage{6}
+\noindent \(Ex.3\)监听器上收到某人的话音记录\(\{Z(t),\alpha{}<t<\beta{}\}\)\par
+\noindent 试问他是否确实是追踪对象？\par
+\TermLabel{过程识别}
+\noindent \(Ex.4\,\)设某种细菌群体的个数在时段\((t,t+\Delta{}t)\)%
+内只能增加,增加的数量与\(t\)时刻的细菌数成正比,\par
+\noindent 且\(x_{0}=x(0)>0\).\par
+%% PAGE 006 END
+
+
+%% PAGE 007 BEGIN
+\SourcePage{7}
+\noindent \(1)\)确定性方法\par
+\noindent 设\(t\)时刻的细菌数为\(x(t),\)有\par
+\[\displaystyle \Delta{}x(t)=\lambda{}x(t)\Delta{}t,\,(\lambda{}>0).\]
+\noindent 令\quad{}\(\Delta{}t\to{}0\)得微分方程\par
+\noindent \(\displaystyle\frac{dx(t)}{dt}\)%
+\(=\lambda{}x(t)\)\par
+\noindent 解得实值连续函数\par
+\[\displaystyle x(t)=x_{0}e^{\lambda{}t},t\geq{}0.\]
+%% PAGE 007 END
+
+
+%% PAGE 008 BEGIN
+\SourcePage{8}
+\noindent \(2\)）随机性方法\par
+\noindent 设时刻\(t\)细菌数为随机变量\(X(t)\),设\((t,\,t+\Delta{}t)\)内\par
+\noindent 增加的细菌数与\(\Delta{}t\) 有关而与\(t\)无关,\par
+\noindent 在\(X(t)=x\)条件下,\(X(t+\Delta{}t)\)变为\(x+1\)个的概率为\par
+\[P\{X(t+\Delta t)=x+1\mid X(t)=x\}=\lambda x\Delta t+o(\Delta t)\]
+\noindent 又设\((t,t+\Delta{}t)\)内增加不少于两个细菌的概率为\quad{}\(o(\Delta{}t)\)\par
+%% PAGE 008 END
+
+
+%% PAGE 009 BEGIN
+\SourcePage{9}
+
+\noindent 根据全概率公式
+\begin{align*}
+P\{X(t+\Delta t)=x\}
+&=(1-\lambda x\Delta t)P\{X(t)=x\}\\
+&\quad+\lambda(x-1)\Delta tP\{X(t)=x-1\}+o(\Delta t),
+\end{align*}
+令 $\Delta t\to0$，得
+\[
+\frac{d}{dt}P\{X(t)=x\}
+=-\lambda xP\{X(t)=x\}+\lambda(x-1)P\{X(t)=x-1\}.
+\]
+初始条件为
+\[
+P\{X(0)=x\}=\begin{cases}1,&x=x_0,\\0,&x\ne x_0.\end{cases}
+\]
+
+%% PAGE 009 END
+
+
+%% PAGE 010 BEGIN
+\SourcePage{10}
+\noindent 解得\par
+\[
+P\{X(t)=x\}=C_{x-1}^{x-x_0}e^{-\lambda x_0t}
+\bigl(1-e^{-\lambda t}\bigr)^{x-x_0},\qquad x\ge x_0.
+\]
+\noindent 注\quad 与确定性结果不同处\par
+\begin{enumerate}[label=\arabic*)]
+\item 在固定时刻\(t\)未给出确定的细菌数,给定\(t\)时刻的概率分布：
+\(P\{X(t)=x\}\)。
+\item 细菌个数\(X(t)\)随时间\(t\)的推移而改变,是一族随机变量.
+\end{enumerate}
+%% PAGE 010 END
+
+\subsection{随机过程的定义}
+
+%% PAGE 011 BEGIN
+\SourcePage{11}
+\TopicItem{1．随机过程}
+设\(E\)是随机试验，\(\Omega=\{\omega\}\)是它的的样本空间，
+\(T\)是一个参数集，若对于每一个\(t\in T\)都有随机变量
+\(X(t,\omega)\)，与之对应，则称依赖于\(t\)的随机变量
+\(X(t,\omega)\)为随机过程，或称为随机函数，通常记作
+\(\{X(t),\ t\in T\}\)或\(X(t)\)。\par
+\noindent 说明\(1\,\)参数集\(T\)在实际问题中，常常指的是时\par
+\noindent 间参数，但有时也用其它物理量作为参%
+数集。\par
+%% PAGE 011 END
+
+
+%% PAGE 012 BEGIN
+\SourcePage{12}
+\noindent 说明\(2\,\)随机过程\(\{X(t)\)，\(t\in{}T\}\)是一个二元函数\par
+\noindent 因为\quad{}对于每一个固定的时刻\(t_{0}\in{}T\)，\par
+\noindent \(X(t_{0})\)是一个随机变量，\par
+\noindent 并称作随机过程\(X(t)\)在\(t=t_{0}\)时的一个状态，\par
+\noindent 它反映了\(X(t)\)的“ 随机”性；%
+对于每一个\(\omega{}_{0}\in{}\Omega{}\)，%
+\(X(t)\)是一个确定的样本函数，%
+它反映了\(X(t)\)的变化“过程”。\par
+%% PAGE 012 END
+
+
+%% PAGE 013 BEGIN
+\SourcePage{13}
+
+\noindent 随机过程 $X(t,\omega)$ 可看成定义在积集 $T\times\Omega$
+上的二元函数。\par
+\medskip
+1)当固定 $t\in T$，$X_t(\omega)=X(t,\omega)$ 是一个随机变量；\par
+2)当固定 $\omega\in\Omega$，作为 $t\in T$ 的函数，
+$X(t,\omega)$ 是一个定义在T上的普通函数.\par
+\begin{center}
+\begin{tikzpicture}[scale=.75]
+ \draw[->] (0,0) -- (5.3,0) node[right] {$T$};
+ \draw[->] (0,0) -- (0,2.8) node[above] {$\Omega$};
+ \draw[dotted,gray] (2.5,0) -- (2.5,2.45);
+ \draw[dotted,gray] (0,1.3) -- (4.9,1.3);
+ \node at (2.5,-.25) {$T$};
+ \node at (-.25,1.3) {$\omega$};
+ \node[above right] at (2.5,1.3) {$(t,\omega)$};
+\end{tikzpicture}
+\end{center}
+
+%% PAGE 013 END
+
+
+%% PAGE 014 BEGIN
+\SourcePage{14}
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.8cm,>=stealth]
+ \draw[->] (0,0)--(8,0) node[right] {$t$};
+ \draw[->] (0,-.9)--(0,3.7) node[above] {$X(t,\omega)$};
+ \draw[dashed,gray] (1.9,0)--(1.9,3.3);
+ \draw[dashed,gray] (4.0,0)--(4.0,3.3);
+ \draw[dashed,gray] (7.3,0)--(7.3,3.3);
+ \node[below] at (1.9,0) {$t_1$};\node[below] at (4,0) {$t_2$};
+ \node[below] at (7.3,0) {$t_n$};
+ \draw[red!75!black,thick,smooth] plot coordinates
+ {(0,1.9)(1,2.4)(1.9,2.05)(3,2.75)(4,2.35)(5.3,3.05)(6.5,2.6)(7.7,3.2)};
+ \draw[blue!75!black,thick,smooth] plot coordinates
+ {(0,1.3)(1,.75)(1.9,1.6)(3,1.2)(4,1.8)(5.3,1.2)(6.5,1.8)(7.7,1.5)};
+ \draw[green!55!black,thick,smooth] plot coordinates
+ {(0,.4)(1,.75)(1.9,.25)(3,.45)(4,.22)(5.3,.7)(6.5,.2)(7.7,.4)};
+ \node[right,red!75!black] at (7.7,3.2) {$X(t,\omega_1)$};
+ \node[right,blue!75!black] at (7.7,1.5) {$X(t,\omega_2)$};
+ \node[right,green!55!black] at (7.7,.4) {$X(t,\omega_3)$};
+ \node[above] at (1.9,2.7) {$X(t_1,\omega)$};
+ \node[above] at (4,2.85) {$X(t_2,\omega)$};
+\end{tikzpicture}
+\end{center}
+\noindent 定义\quad 对每一固定 $\omega\in\Omega$，
+称 $X(t,\omega)$ 是随机过程 $\{X(t,\omega),t\in T\}$
+的一个样本函数.也称轨道,路径,现实.
+
+%% PAGE 014 END
+
+
+%% PAGE 015 BEGIN
+\SourcePage{15}
+
+\noindent 利用抛硬币的试验定义一个随机过程，
+\[
+X(t)=\begin{cases}
+\cos\pi t,&\text{出现正面；}\\
+2t,&\text{出现反面.}
+\end{cases}\quad t\in R.
+\]
+设出现正反面的概率相同,写出X(t) 的所有样本函数.\par
+解\quad 记$\omega_1=\{\text{出现正面}\}$,
+$\omega_2=\{\text{出现反面}\}$,\par
+则X(t)的所有现实为
+\[
+x(\omega_1,t)=\cos\pi t,\qquad\text{和}\quad x(\omega_2,t)=2t.
+\]
+
+%% PAGE 015 END
+
+\subsection{随机过程的分类}
+
+%% PAGE 016 BEGIN
+\SourcePage{16}
+\TopicItem{1、按参数集和状态分类}
+\TermLabel{参数分类}
+\begin{description}
+  \item[离散参数] 参数集\(T\)的是一个可列集\(T=\{0,1,2,\cdots\}\)
+  \item[连续参数] 参数集\(T\)的是一个不可列集\(T=\{t\mid t\geq 0\}\)
+\end{description}
+\TermLabel{状态分类}
+\begin{description}
+  \item[离散状态] \(X(t)\)取值是离散的
+  \item[连续状态] \(X(t)\)取值是连续的
+\end{description}
+%% PAGE 016 END
+
+
+%% PAGE 017 BEGIN
+\SourcePage{17}
+\noindent 参数\(T\)\qquad 状态\(I\)\qquad 分类\par
+\begin{itemize}
+  \item \(T\)离散、\(I\)离散
+  \item \(T\)离散、\(I\)非离散（连续）
+  \item \(T\)非离散（连续）、\(I\)离散
+  \item \(T\)非离散（连续）、\(I\)非离散（连续）
+\end{itemize}
+\noindent 如果参数\(T\)为时间，那么由状态集的一%
+个轨迹或者现实称为时间序列。\par
+%% PAGE 017 END
+
+
+%% PAGE 018 BEGIN
+\SourcePage{18}
+\TopicItem{2．按过程的概率结构分类}
+\TermLabel{概率结构分类}
+\begin{itemize}
+  \item 独立随机过程
+  \item 独立增量随机过程
+  \item 马尔可夫过程
+  \item 平稳随机过程
+\end{itemize}
+%% PAGE 018 END
+
+
+%% PAGE 019 BEGIN
+\SourcePage{19}
+\noindent （\(1\)）独立随机过程\par
+\noindent 设\(\{X(t)\)，\(t\in{}T\}\)对任意\(n\) 个不同的\(t_{1}\) ，\(t_{2}\) ，…，\(t_{n}\in{}T\)\par
+\noindent \(X(t_{1})\)，\(X(t_{2})\)，…，\(X(t_{n})\)是相互独立的\par
+\noindent 则称\(X(t)\)为具有独立随机变量的随机过程，\par
+\noindent 简称独立随机过程。\par
+%% PAGE 019 END
+
+
+%% PAGE 020 BEGIN
+\SourcePage{20}
+\noindent （\(2\)）独立增量随机过程\par
+\noindent 设\(\{X(t)\)，\(t\in{}T\}\)对任意\(n\) 个不同的\(t_{1}\) ，\(t_{2}\) ，…，\(t_{n}\in{}T\)\par
+\noindent 且\(t_{1}<t_{2}<\cdots{}<t_{n-{}1}<t_{n}\)\par
+\noindent \(X(t_{2})-{}X(t_{1})\)，\(X(t_{3})-{}X(t_{2})\)，…，\(X(t_{n})-{}X(t_{n-{}1})\)\par
+\noindent 是相互独立的，\par
+\noindent 则称\(X(t)\)为具有独立增量的随机过程。\par
+%% PAGE 020 END
+
+
+%% PAGE 021 BEGIN
+\SourcePage{21}
+\noindent （\(3\)）马尔可夫过程\par
+\noindent 设\(\{X(t)\)，\(t\in{}T\}\)对任意\(n\) 个不同的\(t_{1}\) ，\(t_{2}\) ，…，\(t_{n}\in{}T\)\par
+\noindent 且\(t_{1}<t_{2}<\cdots{}<t_{n-{}1}<t_{n}\)\par
+\noindent \(P(X(t_{n})\leq{}x_{n}|X(t_{n-{}1})=x_{n-{}1}\)，…，\(X(t_{1})=x_{1})\)\par
+\noindent \(=P(X(t_{n})\leq{}x_{n}|X(t_{n-{}1})=x_{n-{}1}\)），\par
+\noindent 则称\(X(t)\)为马尔可夫过程%
+简称马氏过程。\par
+%% PAGE 021 END
+
+
+%% PAGE 022 BEGIN
+\SourcePage{22}
+\BodyHeading{马氏过程的特点}
+\noindent 当随机过程在时刻\(t_{n-{}1}\)的状态已知的条件下，%
+它在时刻\(t_{n}\) （\(t_{n}>t_{n-{}1}\)）所处的状态%
+仅与时刻\(t_{n-{}1}\)的状态有关，\par
+\noindent 而与过程在时刻\(t_{n-{}1}\)以前的状态无关\par
+\noindent 称这个特性为马尔可夫性，简称马氏性。\par
+\noindent 马氏性实质上是无后效性，所以也称马氏过程%
+为无后效过程。\par
+%% PAGE 022 END
+
+
+%% PAGE 023 BEGIN
+\SourcePage{23}
+\noindent （\(4\)）平稳随机过程\par
+\noindent 平稳过程的统计特性与马氏过程不同，它不%
+随参数的推移而变化，过程的“过去”可以对%
+“未来”有不可忽视的影响。\par
+%% PAGE 023 END

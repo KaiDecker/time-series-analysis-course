@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering\zihao{-5}\linespread{1}\selectfont
+\tablecaption{VAR阶数敏感性比较}{Training-sample VAR order sensitivity on a common sample}{tab:var-orders}
+\begin{tabular}{lrrrr}
+\toprule
+阶数 & 有效样本数 & AIC & BIC & 稳定性 \\
+\midrule
+1 & 7970 & 3.427573 & 3.432830 & 满足 \\
+2 & 7970 & 3.412803 & 3.421565 & 满足 \\
+3 & 7970 & 3.387791 & 3.400058 & 满足 \\
+4 & 7970 & 3.382775 & 3.398547 & 满足 \\
+5 & 7970 & 3.373845 & 3.393122 & 满足 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.97\linewidth}\zihao{-5} 注：各阶数统一使用第6个训练观测起的因变量样本，共7970个观测。此处采用软件按样本数缩放的VAR准则，不能与单变量ARIMA的AIC/BIC数值直接比较。\end{minipage}
+\end{table}

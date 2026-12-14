@@ -1,0 +1,24 @@
+% !TeX program = xelatex
+% 教材式重排：正文按知识主题分文件，源页锚点不打印。
+\input{preamble}
+\begin{document}
+
+
+%% PAGE 001 BEGIN
+\SourcePage{1}
+\begin{center}
+{\LARGE\bfseries 平稳随机过程}\\[6pt]
+{\large Stationary Stochastic Process}
+\end{center}
+%% PAGE 001 END
+
+\pdfbookmark[1]{目录}{contents}
+{\small\setstretch{1.05}\tableofcontents}
+
+%% PAGE 002 BEGIN
+
+\input{chapters/01}
+\input{chapters/02}
+\input{chapters/03}
+\input{chapters/04}
+\end{document}

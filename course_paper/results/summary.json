@@ -1,0 +1,38 @@
+{
+  "data_start": "1987-05-21",
+  "data_end": "2026-10-30",
+  "n_prices": 9120,
+  "n_returns": 8425,
+  "n_train": 7975,
+  "n_validation": 244,
+  "n_test": 206,
+  "train_end": "2024-12-31",
+  "validation_end": "2025-12-31",
+  "sample_end": "2026-10-30",
+  "evaluation_protocol": "fixed-parameter rolling one-step forecasts for every model",
+  "full_sample_garch": {
+    "mu": 0.02677073738960476,
+    "omega": 0.0432101334478545,
+    "alpha[1]": 0.08196504885033021,
+    "beta[1]": 0.9177117264959569
+  },
+  "selected_point_model": "VAR(2)",
+  "selected_interval_model": "GARCH(1,1)",
+  "validation_best_rmse": 1.9218126050903384,
+  "validation_best_interval_score": 10.4107482855212,
+  "test_best_rmse_model": "GARCH(1,1)",
+  "test_best_rmse": 4.417232370608546,
+  "test_best_interval_score_model": "GARCH(1,1)",
+  "test_best_interval_score": 24.347703335244464,
+  "latest_price": 120.15,
+  "latest_return": 4.137701049121176,
+  "seed": 20261112,
+  "future_paths": 30000,
+  "brent_sha256": "8e4b8d9793b2b721bc09be476c7820117e095b2e0f0ca440653b0b033cdf3a06",
+  "wti_sha256": "bdcb6e7c844180466be0d564964b129c91ee609a54fe9be19153b656753f7187",
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "pandas": "2.3.2"
+  }
+}

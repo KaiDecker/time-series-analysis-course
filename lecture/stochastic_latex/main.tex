@@ -1,0 +1,20 @@
+% !TeX program = xelatex
+% 教材式重排：正文按知识主题分文件，源页锚点不打印。
+\input{preamble}
+\begin{document}
+
+\emergencystretch=18pt
+\SourcePage{1}
+\begin{center}
+  {\LARGE\bfseries 随机过程}\\[2pt]
+  {\small Stochastic Process}
+\end{center}
+\pdfbookmark[1]{目录}{toc}
+\tableofcontents
+
+\input{chapters/01}
+\input{chapters/02}
+\input{chapters/03}
+\input{chapters/04}
+\input{chapters/05}
+\end{document}

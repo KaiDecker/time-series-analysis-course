@@ -1,0 +1,108 @@
+\subsection{教师课件的ARIMA建模与多步预测实例}
+\SourcePage{7.1《非平稳序列的随机分析》第22--33、40--44、68--86页}
+\InsertAt{书本第5章ARIMA建模与预测及残差自回归建模之后。}
+\EditorText 本节按教师例题实际给出的数据、图形、估计值和检验结果整理。例题未公布完整原始数列时，保留课件所报统计量，不虚构逐期数据或估计过程。
+
+\subsubsection{例5.6：中国农业实际国民收入指数（ARIMA(0,1,1)）}
+\SourcePage{7.1 第22--27、33页}
+\TeacherText 对1952--1988年中国农业实际国民收入指数序列建模。先作一阶差分，考察差分序列的时序图、自相关图、偏自相关图，再检验是否为白噪声。
+\TeacherText
+\PairFig{src_71_22_1.png}{src_71_23_1.png}{农业实际国民收入指数原序列及一阶差分序列（第22、23页）。}
+\PairFig{src_71_24_1.png}{src_71_26_1.png}{农业实际国民收入指数一阶差分序列的ACF、PACF（第24、26页）。}
+\TeacherText 一阶差分后白噪声检验的课件结果：
+\begin{center}\begin{tabular}{crr}\toprule
+延迟阶数&$\chi^2$统计量&P值\\\midrule
+6&15.33&0.0178\\12&18.33&0.1060\\18&24.66&0.1344\\\bottomrule\end{tabular}\end{center}
+\TeacherText 课件识别ARIMA(0,1,1)，估计结果为
+\[
+(1-B)x_t=4.99661+(1+0.70766B)\varepsilon_t,
+\qquad \widehat\sigma_\varepsilon^2=56.48763.
+\]
+课件给出模型显著、参数显著的结论，并于第33页展示10年预测图。
+\TeacherText
+\Fig{src_71_33_1.png}{农业实际国民收入指数的10年预测（课件第33页原图）。}{0.80\linewidth}
+\EditorText 该模型的一阶差分含漂移4.99661，按本课程负号约定，MA系数 $\theta_1=-0.70766$。由递推可得 $l$ 步点预测（$l\ge1$）为 $\widehat x_t(l)=x_t+4.99661l+0.70766\varepsilon_t$。课件未列最新扰动数值及逐年预测表，不据图编造具体数字。差分后6阶检验的P值低于0.05，提示不能直接将差分序列当作白噪声。
+
+\subsubsection{例5.7：ARIMA(1,1,1)三步预测区间的手算}
+\SourcePage{7.1 第30--32页}
+\TeacherText 已知模型
+\[
+(1-0.8B)(1-B)x_t=(1-0.6B)\varepsilon_t,
+\]
+且 $x_{t-1}=4.5,x_t=5.3,\varepsilon_t=0.8,\sigma_\varepsilon^2=1$，求 $x_{t+3}$ 的95\%区间。
+\TeacherText \textbf{（1）求预测值。} 展开模型为
+\[
+x_t=1.8x_{t-1}-0.8x_{t-2}+\varepsilon_t-0.6\varepsilon_{t-1}.
+\]
+\MixedText 按未来创新取零计算（课件保留两位小数，以下补列未经提前舍入的递推值）：
+\begin{align*}
+\widehat x_t(1)&=1.8(5.3)-0.8(4.5)-0.6(0.8)=5.46,\\
+\widehat x_t(2)&=1.8\widehat x_t(1)-0.8x_t=5.588,\\
+\widehat x_t(3)&=1.8\widehat x_t(2)-0.8\widehat x_t(1)=5.6904.
+\end{align*}
+课件显示的结果依次为5.46、5.59、5.69。
+\TeacherText \textbf{（2）Green函数及预测误差方差。} 令 $\psi_0=1$，则
+\[
+\psi_1=1.8-0.6=1.2,\qquad \psi_2=1.8\psi_1-0.8=1.36.
+\]
+所以
+\[
+\Var[e_t(3)]=(1+1.2^2+1.36^2)\sigma_\varepsilon^2=4.2896.
+\]
+\TeacherText \textbf{（3）预测区间。} 采用正态预测误差的95\%区间公式，得到
+\[
+\widehat x_t(3)\pm1.96\sqrt{4.2896}\approx\boxed{(1.63,9.75)}.
+\]
+\EditorText 直接对原序列展开后递推即可，无须先求所有未来差分再累加。这里Green函数用于有限步误差方差，不要求原ARIMA水平序列是平稳的。
+
+\subsubsection{例5.8：美国23岁妇女生育率（疏系数模型）}
+\SourcePage{7.1 第40--44页}
+\TeacherText 研究1917--1975年美国23岁妇女每万人的生育率序列，先进行一阶差分，再观察自相关图和偏自相关图。
+\TeacherText
+\PairFig{src_71_40_1.png}{src_71_41_1.png}{例5.8原序列及一阶差分序列（第40、41页）。}
+\PairFig{src_71_42_1.png}{src_71_43_1.png}{例5.8差分序列ACF、PACF（第42、43页）。}
+\TeacherText 课件定阶为ARIMA$((1,4),1,0)$，拟合式为
+\[
+(1-B)x_t=\frac{\varepsilon_t}{1-0.26633B-0.33597B^4}.
+\]
+课件结论为模型显著、参数显著。
+\EditorText 写 $w_t=x_t-x_{t-1}$，则 $w_t=0.26633w_{t-1}+0.33597w_{t-4}+\varepsilon_t$。它是4阶自回归中第2、3阶系数为零的疏系数模型；不是AR(2)。这解释了疏系数记法中 $(1,4)$ 表示保留的滞后阶数，而非两个参数的阶数之和。
+
+\subsubsection{例5.6续：农业国民收入指数的两种残差自回归模型}
+\SourcePage{7.1 第68--86页}
+\TeacherText 该序列存在显著的线性递增趋势，没有显著季节效应，考虑
+\[
+x_t=T_t+\varepsilon_t,\qquad \varepsilon_t=\phi_1\varepsilon_{t-1}+\cdots+\phi_p\varepsilon_{t-p}+a_t,
+\]
+其中 $a_t$ 为白噪声。课件先用两种方法拟合趋势：
+\[
+T_t=66.1491+4.5158t,\qquad \widehat x_t=1.0365x_{t-1}.
+\]
+\TeacherText
+\Fig{src_71_70_1.png}{两种趋势拟合效果（第70页原图）。}{0.67\linewidth}
+\TeacherText 对第一种回归的残差进行Durbin--Watson检验，课件给出 $DW=0.1378$，$d_L=1.42,d_U=1.53$，$P=0.0001$；对第二种回归（含滞后因变量）采用Durbin $h$ 检验，得到 $h=2.8038$，$P=0.0025$。两者均显示残差高度正自相关。
+\ReviewText 课件第77页将Durbin $h$ 公式写成 $DW\,n/(1-n\sigma_\beta^2)$。标准公式应为 $h\approx(1-DW/2)\sqrt{n/(1-n\widehat{\Var}(\widehat\beta))}$，其中 $\widehat\beta$ 是滞后因变量的回归系数，要求根号分母为正。这里只保留课件报告的检验数值，并不由缺失的回归输出重新计算。
+\TeacherText 对第一个趋势模型的残差 $\varepsilon_t=x_t-66.1491-4.5158t$ 绘制ACF和PACF。
+\TeacherText
+\PairFig{src_71_82_1.png}{src_71_83_1.png}{第一种趋势回归残差的ACF、PACF（第82、83页）。}
+\TeacherText 选取AR(2)拟合其残差，采用极大似然估计。课件第84页给出的最终模型（注意常数与初始拟合不同）为
+\[
+\begin{cases}
+x_t=69.1491+4.5158t+\varepsilon_t,\\
+\varepsilon_t=1.4859\varepsilon_{t-1}-0.5848\varepsilon_{t-2}+a_t.
+\end{cases}
+\]
+第二种残差自回归模型的最终形式（第85页）为
+\[
+\begin{cases}
+x_t=1.033x_{t-1}+\varepsilon_t,\\
+\varepsilon_t=0.4615\varepsilon_{t-1}+a_t.
+\end{cases}
+\]
+\TeacherText 三种模型的AIC、BIC比较如下（第86页）：
+\begin{center}\begin{tabular}{lrr}\toprule
+模型&AIC&BIC\\\midrule
+ARIMA(0,1,1)&249.3305&252.4976\\
+残差自回归模型一&260.8454&267.2891\\
+残差自回归模型二&250.6317&253.7987\\\bottomrule\end{tabular}\end{center}
+\EditorText 按课件提供的准则值，ARIMA(0,1,1)的AIC和BIC均最小，优先选择该模型。第一种模型的初始趋势截距为66.1491，而最终模型的课件值为69.1491，课件未给出重新联合估计的过程；保留原报告，不擅自解释为笔误或重新拟合。第二种模型同理保留初始系数1.0365与最终系数1.033的区别。

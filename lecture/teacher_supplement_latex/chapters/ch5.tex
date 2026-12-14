@@ -1,0 +1,116 @@
+\Needspace{7\baselineskip}
+\subsection{利用滞后回归残差方差区分确定性序列与随机性序列}
+\SourcePage{7.2.1《非平稳序列的确定性分析》第8页}
+\InsertAt{书本第5章“确定性趋势与随机性趋势”定义之后，作为另一种理解两类序列差异的解释。}
+\TeacherText
+教师课件提出，可以把当前值 $y_t$ 对 $q$ 期之前（含该期）的历史序列值作线性回归：
+\begin{equation}
+  y_t=\alpha_0+\alpha_1y_{t-q}+\alpha_2y_{t-q-1}+\cdots+\nu_t,
+  \label{eq:lag-regression}
+\end{equation}
+其中 $\{\nu_t\}$ 为回归残差序列，记残差方差为
+\[
+  \Var(\nu_t)=\tau_q^2.
+\]
+\EditorText
+随着 $q$ 增加，即只允许使用越来越久远的过去，而不是增加最近期的历史信息。
+\TeacherText
+观察残差方差的极限：
+\begin{itemize}
+  \item 若
+  \[
+    \lim_{q\to\infty}\tau_q^2=0,
+  \]
+  则课件将该序列归为确定性序列；
+  \item 若
+  \[
+    \lim_{q\to\infty}\tau_q^2=\Var(y_t),
+  \]
+  则课件将该序列归为随机性序列。
+\end{itemize}
+
+\EditorText
+这组判别思想强调的是遥远过去对当前值的线性预测能力：确定性序列可以由任意遥远的过去完全预测；纯非确定性序列在只使用遥远过去时，其可解释的波动趋于零。这与确定性趋势、随机趋势的分类并不完全等价，不能简单混用。
+
+\Needspace{7\baselineskip}
+\subsection{一次指数平滑与ARIMA(0,1,1)模型预测的联系}
+\SourcePage{7.1《非平稳序列的随机分析》第34--37页}
+\InsertAt{书本第5章ARIMA模型介绍及预测之后，也可作为第4章一次指数平滑的交叉补充。}
+\MixedText
+书本分别介绍了一次指数平滑和ARIMA模型。教师课件进一步推导了两者在特定条件下的联系：一次指数平滑预测可以看作ARIMA(0,1,1)模型预测的一个特例。
+
+\Needspace{3\baselineskip}
+\subsubsection{一次指数平滑的展开形式}
+\TeacherText
+一次指数平滑的基本递推式为
+\begin{equation}
+  \widehat{x}_t(1)=\alpha x_t+(1-\alpha)\widehat{x}_{t-1}(1),
+  \qquad 0<\alpha<1.
+  \label{eq:ses-recursion}
+\end{equation}
+\TeacherText
+将前一期预测继续展开：
+\begin{align*}
+  \widehat{x}_t(1)
+  &=\alpha x_t+(1-\alpha)\left[\alpha x_{t-1}+(1-\alpha)\widehat{x}_{t-2}(1)\right]\\
+  &=\alpha x_t+\alpha(1-\alpha)x_{t-1}
+    +(1-\alpha)^2\widehat{x}_{t-2}(1).
+\end{align*}
+不断向前展开，可得
+\begin{equation}
+  \widehat{x}_t(1)=\alpha x_t+\alpha(1-\alpha)x_{t-1}
+  +\alpha(1-\alpha)^2x_{t-2}+\cdots.
+  \label{eq:ses-expanded}
+\end{equation}
+\EditorText
+可见，一次指数平滑预测是对当前及过去观测值的加权平均，权数按几何级数递减。
+
+\Needspace{3\baselineskip}
+\subsubsection{ARIMA(0,1,1)模型的预测展开}
+\TeacherText
+设序列满足ARIMA(0,1,1)模型
+\begin{equation}
+  (1-B)x_t=(1-\theta B)\varepsilon_t.
+  \label{eq:arima011}
+\end{equation}
+将其写成逆转形式：
+\begin{align*}
+  \varepsilon_t
+  &=\frac{1-B}{1-\theta B}x_t\\
+  &=(1-B)(1+\theta B+\theta^2B^2+\cdots)x_t\\
+  &=\left[1-(1-\theta)B-\theta(1-\theta)B^2
+    -\theta^2(1-\theta)B^3-\cdots\right]x_t.
+\end{align*}
+因此
+\[
+  x_t=\varepsilon_t+(1-\theta)x_{t-1}
+  +\theta(1-\theta)x_{t-2}
+  +\theta^2(1-\theta)x_{t-3}+\cdots.
+\]
+\MixedText
+向前一步预测时，未来创新项的条件期望为零，故
+\begin{equation}
+  \widehat{x}_t(1)=(1-\theta)x_t+\theta(1-\theta)x_{t-1}
+  +\theta^2(1-\theta)x_{t-2}+\cdots.
+  \label{eq:arima011-forecast}
+\end{equation}
+\TeacherText
+令
+\[
+  \alpha=1-\theta,
+\]
+则式\eqref{eq:arima011-forecast}与式\eqref{eq:ses-expanded}具有相同的几何权数形式。
+
+\Needspace{3\baselineskip}
+\subsubsection{教师课件给出的结论}
+\TeacherText
+\begin{enumerate}[label=（\arabic*）]
+  \item 一次指数平滑是ARIMA(0,1,1)模型预测的特例；ARIMA模型提供了最优方式预测所需要的权数。
+  \item ARIMA预测也是最小均方误差预测，但一次指数平滑预测本身并不具有这种普遍的最优性。
+  \item 对于ARIMA预测，仅对可逆过程才有意义；对ARIMA(0,1,1)，可逆性要求 $|\theta|<1$。
+  \item 只有原序列适合ARIMA(0,1,1)模型时，采用一次指数平滑预测才是合适的。
+\end{enumerate}
+
+\CautionNote{ARIMA(0,1,1)可逆性只要求 $|\theta|<1$；若再要求常规平滑系数 $0<\alpha<1$，并采用 $\alpha=1-\theta$，则还需 $0<\theta<1$。}
+
+\input{chapters/additions/nonstationary_cases.tex}

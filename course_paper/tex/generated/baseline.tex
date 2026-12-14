@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering\zihao{-5}\linespread{1}\selectfont
+\tablecaption{简单点预测基准比较}{Simple point-forecast benchmarks}{tab:baseline}
+\begin{tabular}{lrrrr}
+\toprule
+时期 & 基准 & 估计样本预测值 & RMSE & MAE \\
+\midrule
+验证期 & 零收益率 & 0.00000 & 1.9540 & 1.4969 \\
+验证期 & 估计样本均值 & 0.02708 & 1.9553 & 1.4984 \\
+最终检验期 & 零收益率 & 0.00000 & 4.4190 & 3.2840 \\
+最终检验期 & 估计样本均值 & 0.02390 & 4.4173 & 3.2830 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.97\linewidth}\zihao{-5} 注：零收益率基准预测下一期收益率为0；均值基准只使用对应估计样本计算。基准用于参照，不参与七类课程模型的选模。\end{minipage}
+\end{table}

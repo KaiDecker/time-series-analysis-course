@@ -1,0 +1,594 @@
+\section{几种重要的随机过程简介}
+\subsection{独立增量过程}
+
+%% PAGE 041 BEGIN
+\SourcePage{41}
+\TopicItem{1．定义}
+\noindent 设\(\{X(t),t\in{}T\}\)是一随机过程，%
+若对任意正整数\(n\) 及\(t_{1}\)，\(\cdots{},t_{n}\in{}T\)，\(t_{1}<t_{2}<\cdots{}<t_{n-{}1}<t_{n}\)\par
+\noindent 随机变量的增量\par
+\noindent \(X(t_{2})-{}X(t_{1}),X(t_{3})-{}X(t_{2}),\)…\(,X(t_{n})-{}X(t_{n-{}1})\)\par
+\noindent 是相互独立的\quad{}则称\(X(t)\)为独立增量的过程\par
+%% PAGE 041 END
+
+
+%% PAGE 042 BEGIN
+\SourcePage{42}
+\TopicItem{2．齐次性}
+\noindent 若对任意的\(t\) ，\(t+\tau\in T\)，\par
+\noindent 增量\(X(t+\tau)-X(t)\)的概率分布只依赖于\(\tau\)而与\(t\)无关，\par
+\noindent 则称随机过程\(X(t)\)为齐次的，或称时齐的\par
+\noindent 注\par
+\noindent 若\(X(t)\)是齐次的，\par
+\noindent 增量所服从的分布与时间起点无关%
+所以只要时间间隔\(\tau{}\)相同%
+那么增量服从的分布也相同，具有平稳性\par
+%% PAGE 042 END
+
+
+%% PAGE 043 BEGIN
+\SourcePage{43}
+\LectureExample[例1]{}
+设\(\{X(n)\)，\(n=0,1,2,\cdots{}\}\)是相互独立\par
+\noindent 的随机变量序列，令\par
+\[Y(i)=\sum_{n=0}^{i}X(n)\]
+\noindent 则\(\{Y(i),\ i=0,1,2,\cdots\}\)是一个独立增量过程。\par
+\noindent 证\par
+\noindent \(Y(i)-{}Y(i-{}1)=X(i)\,\)（\(i=1,2,\cdots{}\)）\par
+\noindent 而\(X(i)\)（\(i=1,2,\cdots{}\)）是相互独立的\par
+\noindent 所以\(\{Y(i)\)，\(i=0,1,2,\cdots{}\}\)是一个独立增量过程。\par
+%% PAGE 043 END
+
+% REVISION R-02: 独立一步增量推出任意不相交时间段增量独立。
+\begin{LectureEdit}{补证}{43}
+若 $0\le a_1<b_1\le a_2<b_2\le\cdots\le a_m<b_m$，则
+\[
+Y(b_j)-Y(a_j)=\sum_{k=a_j+1}^{b_j}X(k),\qquad j=1,\ldots,m.
+\]
+这些和式涉及的指标集合两两不交。由于所有 $X(k)$ 相互独立，
+由不相交独立随机变量组的可测函数仍独立，
+上述 $m$ 个增量相互独立，才完整证明了\emph{独立增量过程}的定义。
+\end{LectureEdit}
+
+\subsection{泊松过程}
+
+%% PAGE 044 BEGIN
+\SourcePage{44}
+\TopicItem{1．计数过程}
+\noindent 如果用\(X(t)\)表示\([0\)，\(t]\)内随机事件发生的总数，\par
+\noindent 则\quad{}随机过程\(\{X(t)\)，\(t\geq{}0\}\)称为一个计数过程\par
+\noindent 且满足：%
+（\(1\)）\(X(t)\geq{}0\,\)（\(2\)）\(X(t)\)是整数值%
+（\(3\)）对任意两个时刻\(0\leq{}t_{1}<t_{2}\)，有\(X(t_{1})<X(t_{2})\)%
+（\(4\)）对任意两个时刻\(0\leq{}t_{1}<t_{2}\)，\par
+\noindent \(X(t_{2})-{}X(t_{1})\)等于在区间\((t_{1},t_{2}]\)中发生的事件的个数\par
+%% PAGE 044 END
+
+% REVISION R-03: 计数过程只能要求非减，不能处处严格增加。
+\begin{LectureEdit}{修正}{44}
+计数过程在一段时间内可能没有新事件发生，因此原文条件（3）的
+$X(t_1)<X(t_2)$ 应改为
+\[
+X(t_1)\le X(t_2)\quad\text{（几乎处处），}
+\qquad 0\le t_1<t_2.
+\]
+例如泊松过程在 $(t_1,t_2]$ 内零次到达的概率是
+$e^{-\lambda(t_2-t_1)}>0$，这时两端计数相等，故不能写严格小于。
+\end{LectureEdit}
+
+
+%% PAGE 045 BEGIN
+\SourcePage{45}
+\noindent 注\par
+\noindent 如果在不相交的时间区间中发生的事件个%
+数是独立的，则称计数过程有独立增量。\par
+\noindent 若在任一时间区间中发生的事件个数的分%
+布只依赖于时间区间的长度，则称计数过程有%
+平稳增量。\par
+\TopicItem{2．泊松过程}
+\noindent 设随机过程\(\{X(t)\)，\(t\geq{}0\}\)是一个计数过程，\par
+\noindent 满足\par
+\noindent （\(1\)）\(X(0)=0\)\par
+\noindent （\(2\)）\(X(t)\)是独立增量过程\par
+%% PAGE 045 END
+
+
+%% PAGE 046 BEGIN
+\SourcePage{46}
+\noindent （\(3\)）对任一长度为\(t\) 的区间中事件的个数\par
+\noindent 服从均值为\(\lambda{}t\)（\(\lambda{}>0\)）的泊松分布，%
+即对一切\(s,t\geq{}0\)，有\par
+\[
+P\{X(t+s)-X(s)=k\}=\frac{(\lambda t)^k}{k!}e^{-\lambda t},
+\qquad k=0,1,2,\cdots
+\]
+\noindent 则称\quad{}\(X(t)\)为具有参数\(\lambda{}\)的泊松过程\par
+\noindent 注意\quad{}从条件（\(3\)）可知泊松过程有平稳增量，且\par
+\noindent \(E[X(t)]=\lambda{}t\,\)并称\(\lambda{}\)为此过程的生起率或强度\par
+\noindent （单位时间内发生的事件的平均个数）\par
+%% PAGE 046 END
+
+
+%% PAGE 047 BEGIN
+\SourcePage{47}
+\noindent 说明\qquad 要确定计数过程是泊松过程，必须证明它\par
+\noindent 满足三个条件：\par
+\noindent 条件（\(1\)）只是说明事件的计数是从时刻\(t=0\)开始%
+条件（\(2\)）通常可从对过程的了解的情况去直接验证%
+然而全然不清楚如何去确定条件（\(3\)）是否满足\par
+\noindent 为此给出一个与泊松过程等价的定义\par
+\noindent 设随机过程\(\{X(t)\)，\(t\geq{}0\}\)是一个计数过程，\par
+\noindent 参数为\(\lambda{}\)（\(\lambda{}>0\)），\par
+\noindent 满足\par
+%% PAGE 047 END
+
+
+%% PAGE 048 BEGIN
+\SourcePage{48}
+\noindent （\(1\)）\(X(0)=0\)\par
+\noindent （\(2\)）过程有平稳与独立增量\par
+\noindent （\(3\)）\(P\{X(h)=1\}=\lambda{}h+\mathrm{o}{}(h)\)%
+（\(4\)）\(P\{X(h)\geq{}2\}=\mathrm{o}{}(h)\)\par
+\noindent 其中\(\mathrm{o}{}(h)\)表示当\(h\to{}0\)时对\(h\) 的高阶无穷小，\par
+\noindent 则称\quad{}\(X(t)\)为具有参数\(\lambda{}\)的泊松过程\par
+%% PAGE 048 END
+
+
+%% PAGE 049 BEGIN
+\SourcePage{49}
+\LectureExample[例2]{}
+顾客到达某商店服从参数\(\lambda{}=4\)人\(/\)小时的泊松过程，\par
+\noindent 已知商店上午\(9\)：\(00\)开门，试求到\(9\)：\(30\)时%
+仅到一位顾客，而到\(11\)：\(30\)时总计已达\(5\)位%
+顾客的概率。\par
+\noindent 解\quad{}设\(X(t)\)表示在时间\(t\)时到达的顾客数\par
+\noindent \(P(X(0.5)=1,X(2.5)=5)\)%
+\(=P(X(0.5)=1,X(2.5)-{}X(0.5)=4)\)%
+\(=P(X(0.5)=1)P(X(2)=4)\)\par
+\begin{align*}
+&=\frac{(4\times0.5)^1}{1!}e^{-4\times0.5}\cdot
+\frac{(4\times2)^4}{4!}e^{-4\times2}\\
+&\approx0.0155
+\end{align*}
+%% PAGE 049 END
+
+
+%% PAGE 050 BEGIN
+\SourcePage{50}
+\TopicItem{3．到达时间间隔和等待时间的分布}
+\noindent 定义\quad{}设\(\{X(t)\)，\(t\geq{}0\}\)为泊松过程，\par
+\noindent \(X(t)\)表示到时刻\(t\) 为止已发生的事件的总数\par
+\noindent \(W_{i}\) （\(i=1,2,\cdots{}\)）表示事件第\(i\) 次发生的等待时间\par
+\noindent 则称\quad{}\(\{W_{n}\) ，\(n\geq{}1\}\)为等待时间序列\par
+\noindent 以\(T_{n}\) （\(n\geq{}1\)）表示第\(n-{}1\)次发生%
+到第\(n\) 次发生之间的时间间隔\par
+\noindent 则称\quad{}\(\{T_{n}\) ，\(n\geq{}1\}\)为到达时间间隔序列\par
+%% PAGE 050 END
+
+
+%% PAGE 051 BEGIN
+\SourcePage{51}
+\noindent 定理\(1\)\qquad 设\(\{X(t),\ t\geq0\}\)是参数为\(\lambda\)（\(\lambda>0\)）的泊松过程，\par
+\noindent 则到达时间间隔序列\(T_{1}\)，\(T_{2}\)，\(\cdots{}\)是相互独立的随机变量序列，%
+且都有相同的均值为\(1/\lambda{}\)的指数分布。\par
+\noindent 证\quad{}事件\(\{T_{1}>t\}\)的发生当且仅当没有泊松事件在\([0\)，\(t]\)内发生%
+故当\(t\geq{}0\)时，有\par
+\[P\{T_{1}>t\}=P\{X(t)=0\}=\frac{(\lambda t)^0}{0!}e^{-\lambda t}=e^{-\lambda t}\]
+\noindent 或\par
+\[\displaystyle P\{T_{1}\leq{}t\}=1-{}e^{-{}\lambda{}t}\]
+\noindent 故\(T_{1}\) 的分布函数为\par
+%% PAGE 051 END
+
+
+%% PAGE 052 BEGIN
+\SourcePage{52}
+\[
+F_{T_1}(t)=\begin{cases}
+1-e^{-\lambda t},&t\ge0,\\
+0,&t<0
+\end{cases}
+\]
+\noindent 即\(T_{1}\) 是服从均值为\(1/\lambda{}\)的指数分布。%
+又因\(T_{2}\) 为事件第一次发生到第二次发生之间的时间间隔，%
+那么类似地有\par
+\[\displaystyle P\{T_{2}>t|T_{1}=s_{1}\}\]
+\noindent \(=P\{\)在\((s_{1},s_{1}+t]\)内没有事件发生\(|T_{1}=s_{1}\}\)%
+\(=P\{\)在\((s_{1},s_{1}+t]\)内没有事件发生\(\}\)（增量的独立性）\par
+\[\displaystyle =P\{X(s_{1}+t)-{}X(s_{1})=0\}\]
+\noindent \(=P\{X(t)-X(0)=0\}\)\qquad （齐次独立增量过程）\par
+\[\displaystyle =P\{X(t)=0\}=e^{-{}\lambda{}t}\]
+%% PAGE 052 END
+
+
+%% PAGE 053 BEGIN
+\SourcePage{53}
+\noindent 可见\quad{}\(T_{2}\) 也服从均值为\(1/\lambda{}\)的指数分布\par
+\noindent 且\(T_{2}\) 与\(T_{1}\) 独立同分布。\par
+\noindent 一般地\par
+\noindent 对\(n>1\)和\(t\)，\(s_{1}\)，\(s_{2}\)，\(\cdots{}\)，\(s_{n-{}1}\geq{}0\)\par
+\[\displaystyle P\{T_{n}>t|T_{1}=s_{1},T_{2}=s_{2},\cdots{},T_{n-{}1}=s_{n-{}1}\}\]
+\noindent \(=P\{\)在\((s_{1}+\cdots{}+s_{n-{}1},s_{1}+\cdots{}+s_{n-{}1}+t]\)内没有事件发生\par
+\[\displaystyle |T_{1}=s_{1},T_{2}=s_{2},\cdots{},T_{n-{}1}=s_{n-{}1}\}\]
+\noindent \(=P\{\)在\((s_{1}+\cdots{}+s_{n-{}1},s_{1}+\cdots{}+s_{n-{}1}+t]\)内没有事件发生\par
+\noindent \(=P\{X(s_{1}+\cdots{}+s_{n-{}1}+t)-{}X(s_{1}+\cdots{}+s_{n-{}1})=0\}\)%
+\(=P\{X(t)-{}X(0)=0\}=P\{X(t)=0\}=e^{-{}\lambda{}t}\)\par
+%% PAGE 053 END
+
+
+%% PAGE 054 BEGIN
+\SourcePage{54}
+\noindent 这就证明了到达时间间隔序列\(T_{n}\) （\(n\geq{}1\)）是相互独%
+立同分布的随机变量序列，且都具有相同均值为%
+\(1/\lambda{}\)的指数分布。\par
+\LectureExample[例3]{}
+甲、乙两路公共汽车都通过某一车站，两路汽%
+车的到达分别服从\(10\)分钟\(1\)辆（甲），\(15\)分钟\(1\)%
+辆（乙）的泊松分布。假定车总不会满员，试%
+问可乘坐甲或乙两路公共汽车的乘客在此车站%
+所需等待时间的概率分布及其期望。\par
+\noindent 解反映甲、乙两路公共汽车到达情况的泊松分布\par
+\noindent \(X_{1}(t)\)和\(X_{2}(t)\)的生起率分别为\(\lambda{}_{1}=1/10\)，\(\lambda{}_{2}=1/15\)%
+下面证明两路车混合到达过程\qquad \(X(t)\)\qquad 服从生起率为\par
+\noindent \(\lambda{}=\lambda{}_{1}+\lambda{}_{2}\)的泊松分布\par
+%% PAGE 054 END
+
+% REVISION R-04: 叠加两路泊松过程需要独立性。
+\begin{LectureEdit}{补充条件}{54}
+两路公交车的到达过程应进一步假设\emph{相互独立}。
+仅知道每路边缘上都服从泊松过程，并不能推出它们的和仍为泊松过程。
+在独立条件下，对长度为 $t$ 的区间，令两路到达数分别为
+$N_1\sim\operatorname{Pois}(\lambda_1t)$、
+$N_2\sim\operatorname{Pois}(\lambda_2t)$，则
+\begin{align*}
+P(N_1+N_2=k)
+&=\sum_{j=0}^k\frac{e^{-\lambda_1t}(\lambda_1t)^j}{j!}
+\frac{e^{-\lambda_2t}(\lambda_2t)^{k-j}}{(k-j)!}\\
+&=\frac{e^{-(\lambda_1+\lambda_2)t}((\lambda_1+\lambda_2)t)^k}{k!},
+\end{align*}
+且各不相交区间的和仍独立。因此叠加率为 $\lambda_1+\lambda_2=1/6$。
+\end{LectureEdit}
+
+
+%% PAGE 055 BEGIN
+\SourcePage{55}
+\noindent 事实上\qquad \(X(t)=X_{1}(t)+X_{2}(t)\)是独立增量\par
+\noindent 且\quad{}\(X(t+s)-{}X(t)\)是相互独立地服从泊松分布的随机变量\par
+\noindent \(X_{1}(t+s)-X_{1}(t)\)及\(X_{2}(t+s)-X_{2}(t)\)的和，\par
+\noindent 所以由泊松过程的定义可知%
+\(X(t)\)服从均值为\(\lambda{}s\)的泊松分布。%
+因此\quad{}\(X(t)\)服从生起率为\(\lambda{}=1/10+1/15=1/6\)的泊松过程。\par
+\noindent 由定理\(1\)知公共汽车的到达时间间隔服从均值为\(6\)分钟的%
+指数分布。再由指数分布的无记忆性，\par
+\noindent 这位乘客的等待时间也服从均值为\(6\)分钟的指数分布。\par
+%% PAGE 055 END
+
+
+%% PAGE 056 BEGIN
+\SourcePage{56}
+
+\noindent 定理2\par
+设$\{X(t),\ t\ge0\}$为泊松过程，
+则等待时间 $W_n$（$n\ge1$）服从 $\Gamma(n,\lambda)$ 分布，
+其概率密度为
+\[
+f(t)=\frac{\lambda(\lambda t)^{n-1}}{(n-1)!}e^{-\lambda t},
+\qquad t\ge0.
+\]
+\noindent 证\quad 因为事件 $\{W_n\le t\}$ 等价于事件
+$\{X(t)\ge n\}$，所以 $W_n$ 的分布函数为
+\[
+F(t)=P\{W_n\le t\}=P\{X(t)\ge n\}
+=\sum_{k=n}^{\infty}\frac{(\lambda t)^k}{k!}e^{-\lambda t},
+\qquad t\ge0.
+\]
+
+%% PAGE 056 END
+
+
+%% PAGE 057 BEGIN
+\SourcePage{57}
+
+\noindent 于是 $W_n$ 的概率密度为
+\begin{align*}
+f(t)&=F'(t)\\
+&=\sum_{k=n}^{\infty}\frac{\lambda(\lambda t)^{k-1}}{(k-1)!}e^{-\lambda t}
+-\sum_{k=n}^{\infty}\frac{\lambda(\lambda t)^k}{k!}e^{-\lambda t}\\
+&=\frac{\lambda(\lambda t)^{n-1}}{(n-1)!}e^{-\lambda t}
++\sum_{k=n+1}^{\infty}\frac{\lambda(\lambda t)^{k-1}}{(k-1)!}e^{-\lambda t}
+-\sum_{k=n}^{\infty}\frac{\lambda(\lambda t)^k}{k!}e^{-\lambda t}\\
+&=\frac{\lambda(\lambda t)^{n-1}}{(n-1)!}e^{-\lambda t}.
+\end{align*}
+
+%% PAGE 057 END
+
+\subsection{维纳过程}
+
+%% PAGE 058 BEGIN
+\SourcePage{58}
+\TopicItem{1．定义}
+\noindent 如果随机过程\(\{X(t),\ t\in T=[0,+\infty)\}\)满足\par
+\noindent （\(1\)）\(X(0)=0\)\par
+\noindent （\(2\)）\(X(t)\)是齐次的独立增量过程%
+（\(3\)）对于每一个\(t>0\)，有\quad{}\(X(t)\sim{}N(0,\sigma{}^{2}t)\)\par
+\noindent 则称\quad{}随机过程\(X(t)\)为维纳过程或布朗运动过程\par
+\noindent 特别\quad{}当\(\sigma{}=1\)时，称为标准维纳过程\par
+%% PAGE 058 END
+
+
+%% PAGE 059 BEGIN
+\SourcePage{59}
+\TopicItem{2．均值、方差、协方差及相关函数}
+\noindent 均值\qquad \(E[X(t)]=0\)\par
+\noindent 方差\qquad \(D[X(t)]=\sigma{}^{2}t\)\par
+\noindent 协方差及相关函数\par
+\[K(t_{1},t_{2})=R(t_{1},t_{2})=\sigma^{2}\min(t_{1},t_{2})\]
+\noindent 证\par
+\noindent 由定义可得\quad{}均值、方差公式\par
+%% PAGE 059 END
+
+
+%% PAGE 060 BEGIN
+\SourcePage{60}
+\noindent 下证\quad{}\(K(t_{1},t_{2})=R(t_{1},t_{2})=\sigma^{2}\min(t_{1},t_{2})\)\par
+\noindent 当\(t_{1}<t_{2}\)时\par
+\[\displaystyle R(t_{1},t_{2})=E[X(t_{1})X(t_{2})]\]
+\[\displaystyle =E\{X(t_{1})[X(t_{2})-{}X(t_{1})]+X^{2}(t_{1})\}\]
+\noindent \(=E[X^{2}(t_{1})]+E\{[X(t_{1})-X(0)][X(t_{2})-X(t_{1})]\}\)%
+\(=D[X(t_{1})]\,=\sigma{}^{2}t_{1}\)\par
+\noindent 同理\par
+\noindent 当\(t_{2}<t_{1}\)时\par
+\[\displaystyle R(t_{1},t_{2})=\sigma{}^{2}t_{2}\]
+\noindent 故\par
+\[\displaystyle R(t_{1},t_{2})=\sigma{}^{2}min(t_{1},t_{2})\]
+\noindent 显然\quad{}\(K(t_{1},t_{2})=R(t_{1},t_{2})\)\par
+%% PAGE 060 END
+
+
+%% PAGE 061 BEGIN
+\SourcePage{61}
+\noindent \(3\)．\quad{}对任意\(t_{1},t_{2},\cdots,t_{n}\)，\(0=t_{1}<t_{2}<\cdots<t_{n}<+\infty\)\par
+\noindent 维纳过程\(X(t)\)有\par
+\noindent \(X(t_{i})-{}X(t_{i-{}1})\sim{}N(0,\sigma{}^{2}(t_{i}-{}t_{i-{}1}))\)，\(i=1,2,\cdots{},n\)\par
+\noindent 证\quad{}由于增量\par
+\noindent \(X(t_{i})-X(t_{i-1})\)，\(i=1,2,\cdots,n\)\par
+\noindent 是相互独立的正态变量。\par
+\noindent 所以\par
+\[\displaystyle E[X(t_{i})-{}X(t_{i-{}1})]\]
+\[\displaystyle =E[X(t_{i})]-{}E[X(t_{i-{}1})]=0\]
+%% PAGE 061 END
+
+% REVISION R-05: 维纳过程增量的指标首项缺失。
+\begin{LectureEdit}{修正}{61}
+原文写 $0=t_1<t_2<\cdots<t_n$，却从 $i=1$ 开始使用
+$t_{i-1}$，这会引入未定义的 $t_0$。
+统一写成 $0=t_0<t_1<\cdots<t_n$，则
+\[
+X(t_i)-X(t_{i-1})\sim
+N\bigl(0,\sigma^2(t_i-t_{i-1})\bigr),
+\quad i=1,\ldots,n,
+\]
+且这些增量相互独立；$i=1$ 时使用 $X(t_0)=X(0)=0$。
+\end{LectureEdit}
+
+
+%% PAGE 062 BEGIN
+\SourcePage{62}
+\begin{align*}
+D[X(t_i)-X(t_{i-1})]
+ &=E\{[X(t_i)-X(t_{i-1})]^2\}\\
+ &=E[X^2(t_i)-2X(t_i)X(t_{i-1})+X^2(t_{i-1})]\\
+ &=E[X^2(t_i)]-2E[X(t_i)X(t_{i-1})]+E[X^2(t_{i-1})]\\
+ &=\sigma^2 t_i-2\sigma^2t_{i-1}+\sigma^2t_{i-1}\\
+ &=\sigma^2(t_i-t_{i-1}),\qquad t_{i-1}<t_i
+\end{align*}
+%% PAGE 062 END
+
+
+%% PAGE 063 BEGIN
+\SourcePage{63}
+\TopicItem{4．具有马氏性}
+\noindent 证\quad{}因\(X(t)\)是维纳过程\par
+\noindent 所以\quad{}增量\(X(t+s)-{}X(s)\)与时刻\(s\) 以前的状态%
+\(X(\mu{})(0\leq{}\mu{}<s)\)独立，\par
+\noindent 因此\par
+\begin{align*}
+&P\{X(t+s)\le a\mid X(s)=x,\ X(\mu),\ 0\le\mu<s\}\\
+&=P\{X(t+s)-X(s)\le a-x\mid X(s)=x,\ X(\mu),\ 0\le\mu<s\}\\
+&=P\{X(t+s)-X(s)\le a-x\mid X(s)=x\}\\
+&=P\{X(t+s)\le a\mid X(s)=x\}
+\end{align*}
+\noindent 所以维纳过程是马氏过程。\par
+%% PAGE 063 END
+
+
+%% PAGE 064 BEGIN
+\SourcePage{64}
+\LectureExample[例4]{}
+设\(\{W(t)\)，\(t\geq{}0\}\)是一个维纳过程，\par
+\noindent 且\quad{}\(W(0)=0\,\)试求\(W(t+l)-{}W(t)\)（\(l>0\)常数）\par
+\noindent 的协方差函数。\par
+\noindent 解\qquad \(m(t)=E[W(t+l)-{}W(t)]\,=0\)\par
+\begin{align*}
+K(t_1,t_2)
+ &=E[(W(t_1+l)-W(t_1))(W(t_2+l)-W(t_2))]\\
+ &=E[W(t_1+l)W(t_2+l)]-E[W(t_1)W(t_2+l)]\\
+ &\quad-E[W(t_1+l)W(t_2)]+E[W(t_1)W(t_2)]\\
+ &=\sigma^2\min(t_1+l,t_2+l)-\sigma^2\min(t_1,t_2+l)\\
+ &\quad-\sigma^2\min(t_1+l,t_2)+\sigma^2\min(t_1,t_2)
+\end{align*}
+%% PAGE 064 END
+
+
+%% PAGE 065 BEGIN
+\SourcePage{65}
+
+\noindent 当 $t_1<t_2$ 时，可得
+\[
+K(t_1,t_2)=\begin{cases}
+0,&l<t_2-t_1,\\
+\sigma^2(l-t_2+t_1),&l\ge t_2-t_1.
+\end{cases}
+\]
+当 $t_1>t_2$，可得
+\[
+K(t_1,t_2)=\begin{cases}
+0,&l<t_1-t_2,\\
+\sigma^2(l-t_1+t_2),&l\ge t_1-t_2.
+\end{cases}
+\]
+所以
+\[
+K(t_1,t_2)=\begin{cases}
+0,&l<|t_1-t_2|,\\
+\sigma^2(l-|t_1-t_2|),&l\ge|t_1-t_2|.
+\end{cases}
+\]
+
+%% PAGE 065 END
+
+% REVISION R-06: 利用增量区间交叠给出清楚的协方差公式。
+\begin{LectureEdit}{补证}{64--65}
+把 $Z(t)=W(t+l)-W(t)$ 看成区间 $(t,t+l]$ 内的维纳增量。
+两个区间不相交时，由独立增量性协方差为零；有交叠时，
+只有长度为 $l-|t_1-t_2|$ 的公共增量对协方差有贡献。
+因此原课件分段式可统一写成
+\[
+\boxed{\operatorname{Cov}(Z(t_1),Z(t_2))
+=\sigma^2\max\{l-|t_1-t_2|,0\}}.
+\]
+这也表明 $Z(t)$ 均值为零，协方差仅依赖时差，因此是宽平稳过程。
+\end{LectureEdit}
+
+\subsection{正态过程}
+
+%% PAGE 066 BEGIN
+\SourcePage{66}
+
+\TopicItem{1．定义}
+设$\{X(t),\ t\in R\}$是一随机过程，
+对任意正整数n 及 $t_1,t_2,\ldots,t_n\in R$，
+随机变量 $X(t_1)$，$X(t_2)$，…，$X(t_n)$ 的联合分布函数
+为n维正态分布，其密度函数为
+\[
+\begin{aligned}
+&f(t_1,t_2,\ldots,t_n;x_1,x_2,\ldots,x_n)\\
+&\quad=\frac{1}{(2\pi)^{n/2}|K|^{1/2}}
+\exp\left\{-\frac12(\mathbf{x}-\mathbf{m})'
+K^{-1}(\mathbf{x}-\mathbf{m})\right\}.
+\end{aligned}
+\]
+则称 $X(t)$ 为正态过程，也称高斯过程。
+
+%% PAGE 066 END
+
+% REVISION R-07: 高斯过程的密度公式要求 K 非奇异。
+\begin{LectureEdit}{补充条件}{66}
+严格地说，\emph{高斯过程}要求每一有限维向量
+$(X(t_1),\ldots,X(t_n))$ 都具有（允许退化的）多元正态分布。
+原文所写的联合\emph{密度}公式仅在协方差矩阵 $K$
+正定、即 $|K|>0$ 时成立。若 $K$ 奇异，向量仍可能是高斯向量，
+但其分布集中在低维仿射子空间，一般没有 $n$ 维 Lebesgue 密度。
+\end{LectureEdit}
+
+
+%% PAGE 067 BEGIN
+\SourcePage{67}
+
+\noindent 其中
+\[
+\mathbf{x}=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix},
+\qquad
+\mathbf{m}=\begin{pmatrix}m(t_1)\\m(t_2)\\\vdots\\m(t_n)\end{pmatrix},
+\]
+\[
+K=\begin{pmatrix}
+K(t_1,t_1)&K(t_1,t_2)&\cdots&K(t_1,t_n)\\
+K(t_2,t_1)&K(t_2,t_2)&\cdots&K(t_2,t_n)\\
+\vdots&\vdots&\ddots&\vdots\\
+K(t_n,t_1)&K(t_n,t_2)&\cdots&K(t_n,t_n)
+\end{pmatrix},
+\]
+且
+\begin{align*}
+m(t_i)&=E[X(t_i)],\\
+K(t_i,t_j)&=E\{[X(t_i)-m(t_i)][X(t_j)-m(t_j)]\}\\
+&=K(t_j,t_i).
+\end{align*}
+K为协方差矩阵；$K^{-1}$ 是K 的逆矩阵；
+$(\mathbf{x}-\mathbf{m})'$ 表示 $(\mathbf{x}-\mathbf{m})$ 的转置矩阵。
+
+%% PAGE 067 END
+
+
+%% PAGE 068 BEGIN
+\SourcePage{68}
+
+\noindent 注\quad 由正态过程的n维概率密度表达式知，正态过程
+的统计特性，由它的均值函数 $m(t)$ 及自协方差
+函数 $K(t_1,t_2)$ 完全确定。\par
+\medskip
+\TopicItem{2．维纳过程是正态过程}
+设$\{X(t),\ t\ge0\}$是一维纳过程，
+由维纳过程定义知 $X(0)=0$，
+对任意 $t_1<t_2<\cdots<t_n$，
+\[
+\left(X(t_1),\ X(t_2)-X(t_1),\ldots,
+X(t_n)-X(t_{n-1})\right)
+\]
+服从n维正态分布。
+
+%% PAGE 068 END
+
+
+%% PAGE 069 BEGIN
+\SourcePage{69}
+
+\noindent 又因
+\[
+\begin{pmatrix}X(t_1)\\X(t_2)\\\vdots\\X(t_n)\end{pmatrix}
+=\begin{pmatrix}
+1&0&\cdots&0\\
+1&1&\cdots&0\\
+\vdots&\vdots&\ddots&\vdots\\
+1&1&\cdots&1
+\end{pmatrix}
+\begin{pmatrix}
+X(t_1)\\X(t_2)-X(t_1)\\\vdots\\X(t_n)-X(t_{n-1})
+\end{pmatrix},
+\]
+故知 $\left(X(t_1),X(t_2),\ldots,X(t_n)\right)$ 服从n 维正态分布，
+所以 $X(t)$ 为正态过程。
+
+%% PAGE 069 END
+
+% REVISION R-08: 独立正态增量经线性变换仍联合正态。
+\begin{LectureEdit}{补证}{68--69}
+令 $\Delta_1=X(t_1)$，$\Delta_i=X(t_i)-X(t_{i-1})$（$i\ge2$）。
+由维纳过程定义，各 $\Delta_i$ 相互独立且为正态变量，
+故 $\boldsymbol\Delta$ 联合正态。原课件给出的下三角矩阵记为 $A$，
+满足 $\boldsymbol X=A\boldsymbol\Delta$。
+对任意常向量 $c$，$c^\mathsf{T}\boldsymbol X$
+是独立正态变量 $\Delta_i$ 的线性组合，因此仍为一维正态。
+由多元正态分布的刻画，$\boldsymbol X$ 联合正态，证毕。
+\end{LectureEdit}
+
+
+%% PAGE 070 BEGIN
+\SourcePage{70}
+
+\LectureExample[例5]{}
+设$\{X(t),\ t\in R\}$是一个独立的正态过程，
+则其协方差函数
+\[
+K(t_1,t_2)=0\quad (t_1\ne t_2).
+\]
+\noindent 证\quad 若 $t_1\ne t_2$，$X(t_1)$ 与 $X(t_2)$ 相互独立，
+可得
+\begin{align*}
+K(t_1,t_2)
+&=E[X(t_1)X(t_2)]-m(t_1)m(t_2)\\
+&=EX(t_1)EX(t_2)-m(t_1)m(t_2)=0.
+\end{align*}
+注\quad 逆命题也成立。
+
+%% PAGE 070 END

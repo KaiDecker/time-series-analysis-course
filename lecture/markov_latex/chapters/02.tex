@@ -1,0 +1,182 @@
+\section{n步转移矩阵}
+\SourcePage{7}
+在马氏链的研究中，须研究“从已知状态$i$出发，经过$n$次转移后，系统将处于状态$j$”的概率.
+
+\subsection{n步转移概率}
+设$\{X_n,n\ge0\}$为齐次马氏链，其状态空间为$I$，系统在时刻$m$从状态$i$经过$n$步转移后处于状态$j$的概率
+\[
+P\{X_{m+n}=j\mid X_m=i\},\qquad i,j\in I
+\]
+称为n步转移概率
+
+由于马氏链是齐次的，这个概率与$m$无关，所以简记为$p_{ij}^{(n)}$。
+%% PAGE 007 END
+
+%% PAGE 008 BEGIN
+\SourcePage{8}
+显然有
+\[
+p_{ij}^{(n)}\ge0,\qquad \sum_{j\in I}p_{ij}^{(n)}=1,\qquad i,j\in I.
+\]
+\subsection{n步转移矩阵}
+由所有$n$步转移概率$p_{ij}^{(n)}$为元素组成的矩阵
+\[
+P_n=\bigl(p_{ij}^{(n)}\bigr),\qquad i,j\in I.
+\]
+称为n步转移矩阵
+
+\BodyHeading{规定}
+\[
+P_0=\bigl(p_{ij}^{(0)}\bigr)=
+\begin{cases}1, &\text{当 }i=j,\\0,&\text{当 }i\ne j,\end{cases}
+\qquad P_1=\bigl(p_{ij}^{(1)}\bigr)=(p_{ij}).
+\]
+%% PAGE 008 END
+
+%% PAGE 009 BEGIN
+\SourcePage{9}
+\subsection{绝对概率公式}
+\BodyHeading{定理1}
+绝对概率由初始分布和n维转移概率完全确定，即有
+\[
+p_n(j)=\sum_{i\in I}p_0(i)p_{ij}^{(n)}.
+\]
+\BodyHeading{证}
+\begin{align*}
+P\{X_n=j\}&=P\left\{X_n=j,\bigcup_i\{X_0=i\}\right\}\\
+&=\sum_{i\in I}P\{X_n=j,X_0=i\}\\
+&=\sum_{i\in I}P\{X_0=i\}P\{X_n=j\mid X_0=i\}\\
+&=\sum_{i\in I}p_0(i)p_{ij}^{(n)}.
+\end{align*}
+\BodyHeading{注}
+若对定态分布，则
+\[
+p(j)=\sum_{i\in I}p(i)p_{ij}.
+\]
+%% PAGE 009 END
+
+%% PAGE 010 BEGIN
+\SourcePage{10}
+\subsection{4．切普曼-{}-{}-柯尔莫哥洛夫方程}
+\BodyHeading{定理2}
+设$\{X_n,n\ge0\}$为一个马氏链，具有初始分布$p_0(i)$，$i\in I$和n步转移概率$p_{ij}^{(n)}$，$i,j\in I$，$n\ge0$，则
+\[
+p_{ij}^{(n+m)}=\sum_{k\in I}p_{ik}^{(n)}p_{kj}^{(m)}.
+\]
+\BodyHeading{证}
+\begin{align*}
+p_{ij}^{(n+m)}&=P\{X_{n+m}=j\mid X_0=i\}\\
+&=P\left\{X_{n+m}=j,\bigcup_{k\in I}\{X_n=k\}\mid X_0=i\right\}\\
+&=\sum_{k\in I}P\{X_{n+m}=j,X_n=k\mid X_0=i\}\\
+&=\sum_{k\in I}P\{X_n=k\mid X_0=i\}\cdot
+P\{X_{n+m}=j\mid X_0=i,X_n=k\}\\
+&=\sum_{k\in I}P\{X_n=k\mid X_0=i\}
+P\{X_{n+m}=j\mid X_n=k\}\\
+&=\sum_{k\in I}p_{ik}^{(n)}p_{kj}^{(m)}.
+\end{align*}
+%% PAGE 010 END
+
+%% PAGE 011 BEGIN
+\SourcePage{11}
+\BodyHeading{注}
+（1）用一步转移概率表示多步转移概率
+\[
+p_{ij}^{(2)}=\sum_{k\in I}p_{ik}p_{kj},
+\]
+\[
+p_{ij}^{(n+1)}=\sum_{k_1,\cdots,k_n\in I}
+p_{ik_1}p_{k_1k_2}\cdots p_{k_nj}.
+\]
+（2）n步转移矩阵$P_n$与一步转移矩阵$P_1$之间的关系
+\[
+P_n=P_1^n.
+\]
+%% PAGE 011 END
+
+%% PAGE 012 BEGIN
+\SourcePage{12}
+\BodyHeading{注}
+（3）$p_n(j)=P\{X_n=j\}$为元素的行矩阵记为
+\[
+P(n)=(p_n(1),p_n(2),\cdots,p_n(N)),\qquad I=\{1,2,\ldots,N\}.
+\]
+由矩阵的乘法规则，得
+\[
+P(n)=P(0)P_n.
+\]
+表示：在时刻n，各状态的概率等于其初始状态的概率与n步转移概率矩阵之积。
+
+若链是齐次的，则有
+\[
+P(n)=P(0)P_1^n.
+\]
+%% PAGE 012 END
+
+%% PAGE 013 BEGIN
+\SourcePage{13}
+\LectureExample[例4]{}
+甲、乙两人进行比赛，设每局比赛中甲胜的概率是$p$，乙胜的概率是$q$，和局的概率是$r$，（$p+q+r=1$）。设每局比赛后，胜者记“+1”分，负者记“—1”分，和局不记分。当两人中有一人获得2分结束比赛。以$X_n$表示比赛至第$n$局时甲获得的分数。
+
+（1）写出状态空间；（2）求$P_2$；
+
+（3）问在甲获得1分的情况下，再赛二局可以结束比赛的概率是多少？
+%% PAGE 013 END
+
+%% PAGE 014 BEGIN
+\SourcePage{14}
+\BodyHeading{解}
+（1）记甲获得“负2分”为状态1，获得“负1分”为状态2，获得“0分”为状态3，获得“正1分”为状态4，获得“正2分”为状态5，则状态空间为
+\[
+I=\{1,2,3,4,5\}.
+\]
+一步转移概率矩阵
+\[
+P_1=\begin{bmatrix}
+1&0&0&0&0\\
+q&r&p&0&0\\
+0&q&r&p&0\\
+0&0&q&r&p\\
+0&0&0&0&1
+\end{bmatrix}.
+\]
+%% PAGE 014 END
+
+%% PAGE 015 BEGIN
+\SourcePage{15}
+（2）二步转移概率矩阵
+\[
+P_2=P_1^2=
+\begin{bmatrix}
+1&0&0&0&0\\
+q+rp&r^2+pq&2pr&p^2&0\\
+q^2&2rq&r^2+2pq&2pr&p^2\\
+0&q^2&2qr&r^2+pq&p+rp\\
+0&0&0&0&1
+\end{bmatrix}.
+\]
+%% PAGE 015 END
+
+% REVISION M-02: 二步矩阵第2行第1列误植。
+\begin{LectureEdit}{修正}{15}
+原矩阵第2行第1列写为 $q+rp$，正确的矩阵乘法是
+\[
+(P_1^2)_{21}=q\cdot1+r\cdot q+p\cdot0=q+rq.
+\]
+因此上面的二步矩阵应将该处\emph{单独替换为 $q+rq$}；
+其余元素保持原值。这样每一行的元素之和均为 $1$
+（用 $p+q+r=1$ 验证）。
+\end{LectureEdit}
+
+%% PAGE 016 BEGIN
+\SourcePage{16}
+（3）在$P_2$中$p_{45}(2)$是在甲得1分的情况下经二步转移至2分从而结束比赛的概率；
+
+$p_{41}(2)$是在甲得1分的情况下经二步转移至—2分（即乙得2分）从而结束比赛的概率。
+
+所以题中所求概率为
+\[
+p_{45}(2)+p_{41}(2)=(p+rp)+0=p(1+r).
+\]
+%% PAGE 016 END
+
+%% PAGE 017 BEGIN

@@ -1,0 +1,168 @@
+\section{指数分布}
+\SourcePage{74}
+\subsection{指数分布的定义}
+若连续型随机变量$X$的概率密度为
+\[
+f(x)=\begin{cases}
+\lambda e^{-\lambda x},&x\geq0\\
+0,&x<0
+\end{cases}
+\]
+分布函数为
+\[
+F(x)=\int_{-\infty}^{x}f(y)\,dy=\begin{cases}
+1-e^{-\lambda x},&x\geq0\\
+0,&x<0
+\end{cases}
+\]
+则称$X$具有参数为 $\lambda$（$\lambda>0$）的指数分布。
+%% PAGE 074 END
+
+%% PAGE 075 BEGIN
+\SourcePage{75}
+\subsection{无记忆性}
+若随机变量$X$满足
+\[
+P\{X>s+t\mid X>t\}=P\{X>s\}\qquad s\text{，}t\geq0
+\]
+则称随机变量$X$是无记忆的。
+
+如果我们把$X$看作某仪器的寿命，则$X$的无记忆性表示:
+
+在仪器已工作了$t$小时的条件下，它至少工作$s+t$小时的概率与它原来至少工作$s$小时的概率是相同的。
+
+换句话说\quad 如果仪器在时刻$t$是完好的，则它的剩余寿命的分布就是原来寿命的分布。
+%% PAGE 075 END
+
+%% PAGE 076 BEGIN
+\SourcePage{76}
+\LectureExample[例1]{}
+考虑一个有两名营业员的邮局。假设当$A$进去时，他发现一名营业员正在给$B$办事而另一名营业员正在为$C$服务。还假设已告诉$A$，一旦$B$或$C$离开就为他服务。如果一个营业员为一个顾客所花的时间服从均值是$1/\lambda$的指数分布。三个顾客中$A$最后离开邮局的概率是多少？
+
+解\quad 考虑$A$发现一个营业员有空的时刻，此时$B$与$C$中有一个刚好离开而另一个仍在接受服务。
+
+由指数分布的无记忆性，这另一个人在邮局再花费的时间也服从指数分布，其均值仍为$1/\lambda$，即仿佛他才开始服务.
+
+因此由对称性，他在$A$之前结束服务的概率为，$1/2$
+
+故$A$最后离开邮局的概率也是$1/2$。
+%% PAGE 076 END
+
+% REVISION P-06: 两名顾客剩余服务时间的独立性和对称性。
+\begin{LectureEdit}{补证}{76}
+在 $A$ 开始接受服务的时刻，尚未离开的另一名顾客所需的剩余服务时间
+记为 $S$，$A$ 的服务时间记为 $T$。由独立服务时间与指数分布的
+无记忆性，$S,T$ 独立且均服从 $\operatorname{Exp}(\lambda)$。
+于是
+\[
+P(A\text{ 最后离开})=P(T>S)
+=\int_0^{\infty}P(T>s)\lambda e^{-\lambda s}\,ds
+=\int_0^\infty\lambda e^{-2\lambda s}\,ds
+=\boxed{\tfrac12}.
+\]
+这个计算同时说明结论并非仅凭口头“对称”得到。
+\end{LectureEdit}
+
+%% PAGE 077 BEGIN
+\SourcePage{77}
+\subsection{失效率函数}
+指数变量的无记忆性可有指数分布的失效率函数（也称风险率函数）进一步予以阐明。
+
+\subsubsection{定义}\quad 设$F(t)$是一个非负连续随机变量$X$的分布函数，其密度函数$f(t)$，
+
+则
+\[
+\lambda(t)=\frac{f(t)}{\overline F(t)}
+\]
+称为$X$的失效（或风险）率函数。
+
+存活函数
+\[
+\overline F(t)=1-F(t)=P(X>t)
+\]
+%% PAGE 077 END
+
+%% PAGE 078 BEGIN
+\SourcePage{78}
+\subsubsection[2．λ(t)的直观解释]{2．$\lambda(t)$的直观解释}
+为了阐明的意义，把$X$设想为某种元件的寿命，且$X$假定已经存活$t$小时，我们要求再过时间$dt$它失效的概率，即考虑
+\[
+P\{t<X<t+dt\mid X>t\}
+\]
+由于
+\[
+\begin{aligned}
+P\{t<X<t+dt\mid X>t\}
+&=\frac{P\{t<X<t+dt,X>t\}}{P\{X>t\}}\\
+&=\frac{P\{t<X<t+dt\}}{P\{X>t\}}\approx\frac{f(t)dt}{\overline F(t)}=\lambda(t)dt
+\end{aligned}
+\]
+可见$\lambda(t)$表示一个$t$岁的元件将失效的可能性大小，
+
+即元件将失效的概率强度。
+%% PAGE 078 END
+
+%% PAGE 079 BEGIN
+\SourcePage{79}
+\subsubsection{生起率}
+假设寿命分布是指数分布，那么由无记忆性，一个$t$岁的元件的剩余寿命的分布与一个新元件的寿命分布相同，因此应当是常数。
+
+事实上
+\[
+\lambda(t)=\frac{f(t)}{\overline F(t)}=\frac{\lambda e^{-\lambda t}}{e^{-\lambda t}}=\lambda
+\]
+于是\quad 指数分布的失效率函数是常数。参数$\lambda$常称为分布的生起率（或速率）。
+
+\begin{KeepBlock}
+\subsubsection{失效率函数与分布函数关系}
+（1）失效率函数$\lambda(t)$唯一决定分布$F(t)$
+
+原因是
+\[
+\lambda(t)=\frac{-\dfrac{d}{dt}\overline F(t)}{\overline F(t)}
+\]
+\end{KeepBlock}
+%% PAGE 079 END
+
+%% PAGE 080 BEGIN
+\SourcePage{80}
+积分得
+\[
+\log\overline F(t)=-\int_0^t\lambda(t)\,dt+k
+\]
+即
+\[
+\overline F(t)=c\cdot\exp\left\{-\int_0^t\lambda(t)\,dt\right\}
+\]
+令\quad $t=0$\quad 得\quad $c=1$
+
+因而
+\[
+\overline F(t)=\exp\left\{-\int_0^t\lambda(t)\,dt\right\}
+\]
+即
+\[
+F(t)=1-\exp\left\{-\int_0^t\lambda(t)\,dt\right\}
+\]
+（2）$F(t)$决定$\lambda(t)$（有的定义可知）
+
+因此\quad 一个概率分布可用它的失效率（如果存在的话）来描述。
+%% PAGE 080 END
+
+% REVISION P-07: 失效率积分的积分变量和初值条件。
+\begin{LectureEdit}{修正与补证}{80}
+积分内部的变量应为哑变量 $u$，否则上下限的 $t$ 与被积函数的
+$t$ 重名。由 $\lambda(t)=-\overline F'(t)/\overline F(t)$，
+对 $0$ 到 $t$ 积分，得
+\[
+\log\overline F(t)-\log\overline F(0)
+=-\int_0^t\lambda(u)\,du.
+\]
+当 $X$ 非负且 $P(X=0)=0$ 时，$\overline F(0)=1$，因而
+\[
+\boxed{F(t)=1-\exp\left(-\int_0^t\lambda(u)\,du\right)}.
+\]
+若存在 $P(X=0)>0$ 的原子，还需保留 $\overline F(0)$ 因子。
+\end{LectureEdit}
+
+%% PAGE 081 BEGIN

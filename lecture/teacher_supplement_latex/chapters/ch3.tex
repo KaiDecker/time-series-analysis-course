@@ -1,0 +1,217 @@
+\Needspace{7\baselineskip}
+\subsection[MA(q)模型下样本自相关函数的Bartlett型截尾判别]{MA($q$)模型下样本自相关函数的Bartlett型截尾判别}
+\SourcePage{6.3《平稳时序建模》第8--18页}
+\InsertAt{书本第3章“模型识别”中样本ACF/PACF近似分布及截尾判别原则之后。}
+\MixedText
+书本已介绍样本自相关函数和样本偏自相关函数的常用近似分布及 $2/\sqrt{n}$ 置信界限。教师课件进一步指出：当原序列为MA($q$)过程时，滞后阶数超过 $q$ 后的样本自相关函数方差不再简单等于 $1/n$，而应考虑前 $q$ 阶总体自相关的影响。
+
+\TeacherText
+若 $\{x_t\}$ 为MA($q$)过程，则当 $k>q$ 时，样本自相关函数近似服从
+\begin{equation}
+  \widehat{\rho}_k\ \dot\sim\ N\!\left(0,\frac{1}{n}\left(1+2\sum_{l=1}^{q}\widehat{\rho}_l^2\right)\right).
+  \label{eq:bartlett-acf}
+\end{equation}
+\MixedText
+因此，其近似标准差为
+\[
+  s_{\widehat\rho}=\frac{1}{\sqrt n}
+  \left(1+2\sum_{l=1}^{q}\rho_l^2\right)^{1/2}.
+\]
+这里 $n$ 为样本容量。课件在实际计算中以样本自相关系数 $\widehat{\rho}_l$ 代替总体自相关系数。
+
+\TeacherText
+根据正态分布的性质：
+\begin{align*}
+  P\bigl(|\widehat\rho_k|\leq s_{\widehat\rho}\bigr)&\approx68.3\%,\\
+  P\bigl(|\widehat\rho_k|\leq2s_{\widehat\rho}\bigr)&\approx95.45\%.
+\end{align*}
+\ReviewText
+因此，对所有 $k>q$ 的样本自相关系数，可按下列经验比例判断是否已经截尾（课件第15页以“或”连接两条判据；下列同时考察两条是本讲义整理者采取的较严格版本）：
+\begin{itemize}
+  \item 若超出一个标准差范围的比例不超过约 $31.7\%$；
+  \item 且超出两个标准差范围的比例不超过约 $4.5\%$；
+\end{itemize}
+则可认为滞后 $q$ 阶以后样本自相关函数已在零附近随机波动，可视为截尾。
+
+\TeacherText
+教师课件还给出一种逐阶检查方式：对每个候选截尾阶数 $k>0$，分别检查
+$\widehat\rho_{k+1},\widehat\rho_{k+2},\ldots,\widehat\rho_{k+m}$，其中 $m$ 通常取 $\sqrt n$ 或 $n/10$。统计其中超过一个标准差界限或两个标准差界限的个数所占比例；若 $k=1,2,\ldots,q-1$ 时比例仍超过相应标准，而 $k=q$ 时不再超过，则可认为样本ACF在 $k>q$ 后截尾。
+
+\TeacherText
+对AR($p$)模型，教师课件同时给出滞后 $k>p$ 时样本偏自相关系数的近似分布：
+\[
+  \widehat\phi_{kk}\ \dot\sim\ N\!\left(0,\frac{1}{n}\right),
+\]
+相应地，也可用一个标准差约68.3%、两个标准差约95.45%的比例规则辅助判断截尾。教师课件还建议对每个候选阶数 $k$，检查 $\widehat\phi_{k+1,k+1},\ldots,\widehat\phi_{k+m,k+m}$（$m$ 通常取 $\sqrt n$ 或 $n/10$）中超过 $1/\sqrt n$ 或 $2/\sqrt n$ 的比例；若前面若干阶仍超过界限，而候选截尾阶之后不再超过，则可视为PACF截尾。
+
+\TeacherNote{本节补充的关键点是：MA($q$)模型在截尾之后的样本ACF方差要考虑前$q$阶自相关系数的影响。它比直接使用 $\pm2/\sqrt n$ 的统一界限更细致；若书本已有的基础判别规则已足够完成题目，则无需重复计算。}
+\input{chapters/additions/eacf.tex}
+
+
+\Needspace{7\baselineskip}
+\subsection{Pandit--Wu建模方法}
+\SourcePage{6.3《平稳时序建模》第19--22、87--90页}
+\InsertAt{书本第3章“模型识别”或“模型优化”部分中，作为ARMA模型阶数选择的补充方法。}
+\TeacherText
+教师课件指出，ARMA序列的阶数有时难以仅凭样本自相关图直接确定；除前面介绍的EACF法外，课件还介绍Pandit--Wu方法作为另一种建模途径。
+
+\Needspace{3\baselineskip}
+\subsubsection{基本思想}
+\TeacherText
+课件给出的Pandit--Wu方法出发点是：平稳序列可以用较高阶的ARMA模型表示；AR($p$)、MA($q$)以及一般ARMA($p,q$)模型都可以视作更一般ARMA模型族中的特例。其基本做法是逐渐增加模型阶数，拟合较高阶ARMA模型，观察拟合残差平方和是否继续显著下降。
+
+\Needspace{3\baselineskip}
+\subsubsection{建模步骤}
+\MixedText
+教师课件列出的步骤为：
+\begin{enumerate}
+  \item 将序列平稳化，并进行零均值化（也可以把均值作为一个参数估计）；
+  \item 从 $p=1$ 开始，逐渐增加模型阶数，拟合ARMA$(2p,2p-1)$模型，并进行模型适性检验；
+  \item 继续增加模型阶数，直到再增加阶数时，剩余平方和不再显著减少；
+  \item 在满足适性检验的候选模型中选择最优模型。
+\end{enumerate}
+
+\CautionNote{教师课件第89页的基本思想处写作ARMA$(p,p-1)$表示，而第90页具体步骤写作拟合ARMA$(2p,2p-1)$。本讲义保留两页的原有表述：前者是方法的模型族说明，后者是课件列出的逐阶拟合步骤。实际使用时应按教师课堂指定的算法约定执行。}
+\input{chapters/additions/f_test.tex}
+
+\input{chapters/additions/stationary_cases.tex}
+
+\input{chapters/additions/arma21_prediction.tex}
+
+
+\input{chapters/additions/ma3_prediction.tex}
+
+\Needspace{7\baselineskip}
+\subsection{适时修正预测：新观测值到来后的预测更新}
+\SourcePage{6.4《平稳时序预测》第68--79页}
+\InsertAt{书本第3章“序列预测”中最小均方误预测、Green函数或预测误差方差之后。}
+\TeacherText
+常规预测是在时刻 $t$ 利用截至 $t$ 时刻的信息，计算未来 $l$ 步预测值 $\widehat{x}_t(l)$。当到了时刻 $t+1$，$x_{t+1}$ 已成为已知信息，这时对 $t+2,t+3,\ldots$ 的预测就不能再只使用原来的 $\widehat{x}_t(2),\widehat{x}_t(3),\ldots$，因为这些预测只利用了 $t$ 时刻及以前的信息，并未利用最新观测值 $x_{t+1}$。
+
+\TeacherOriginal{6.4 第71页}{所谓的修正预测就是研究如何利用新的信息去获得精度更高的预测值。}
+\TeacherText
+其处理方式分为两种：
+\begin{itemize}
+  \item 当新的信息量比较大时，把新信息加入旧信息，重新拟合模型；
+  \item 当新的信息量比较小时，不重新拟合模型，而是把新信息加入并修正已有预测值，以提高预测精度。
+\end{itemize}
+
+\Needspace{3\baselineskip}
+\subsubsection{适时修正预测公式}
+\TeacherText
+设Green函数系数为 $G_0,G_1,\ldots$，则教师课件给出的适时修正预测公式为
+\begin{equation}
+  \boxed{\widehat{x}_{t+1}(l)=\widehat{x}_t(l+1)+G_l\bigl[x_{t+1}-\widehat{x}_t(1)\bigr].}
+  \label{eq:timely-correction}
+\end{equation}
+\EditorText
+其中：
+\begin{itemize}
+  \item $\widehat{x}_t(l+1)$ 是时刻 $t$ 对 $t+l+1$ 时刻的原预测值；
+  \item $x_{t+1}$ 是刚刚获得的新观测值；
+  \item $\widehat{x}_t(1)$ 是时刻 $t$ 对 $t+1$ 时刻的一步预测值；
+  \item $G_l$ 是对应预测步长的Green函数系数。
+\end{itemize}
+\TeacherOriginal{6.4 第76页}{上述公式说明：新的预测值是在旧的预测值的基础上，加上一个修正项推算出来的，而这一个修正项比例于旧的一步预测误差，比例系数随着预测超前步数的变化而变化。}
+
+\Needspace{3\baselineskip}
+\subsubsection{一个或多个新观测值到来后的误差与方差}
+\TeacherText
+教师课件先讨论只增加一个观测值的情况。若新获得 $x_{t+1}$，则对 $x_{t+l}$ 的修正预测可写为
+\[
+  \widehat{x}_{t+1}(l-1)=G_{l-1}\varepsilon_{t+1}+\widehat{x}_t(l),
+\]
+修正预测误差为
+\[
+  e_{t+1}(l-1)=G_0\varepsilon_{t+l}+\cdots+G_{l-2}\varepsilon_{t+2},
+\]
+相应预测方差为
+\[
+  \Var[e_{t+1}(l-1)]=(G_0^2+\cdots+G_{l-2}^2)\sigma_\varepsilon^2.
+\]
+若新获得 $p$ 个观测值 $x_{t+1},\ldots,x_{t+p}$，则
+\[
+  \widehat{x}_{t+p}(l-p)=G_{l-p}\varepsilon_{t+p}+\cdots+G_{l-1}\varepsilon_{t+1}+\widehat{x}_t(l),
+\]
+其修正预测误差及预测方差分别为
+\begin{align*}
+  e_{t+p}(l-p)&=G_0\varepsilon_{t+l}+\cdots+G_{l-p-1}\varepsilon_{t+p+1},\\
+  \Var[e_{t+p}(l-p)]&=(G_0^2+\cdots+G_{l-p-1}^2)\sigma_\varepsilon^2.
+\end{align*}
+
+\Needspace{3\baselineskip}
+\subsubsection{公式推导}
+\TeacherText
+由Green函数展开，时刻 $t$ 对 $t+l+1$ 时刻的预测可表示为
+\[
+\widehat{x}_t(l+1)=G_{l+1}\varepsilon_t+G_{l+2}\varepsilon_{t-1}+\cdots,
+\]
+而新时刻 $t+1$ 的 $l$ 步预测为
+\[
+\widehat{x}_{t+1}(l)=G_l\varepsilon_{t+1}+G_{l+1}\varepsilon_t+\cdots.
+\]
+两式相减得
+\[
+\widehat{x}_{t+1}(l)-\widehat{x}_t(l+1)=G_l\varepsilon_{t+1}.
+\]
+又因为新观测到来后的一步预测误差为
+\[
+\varepsilon_{t+1}=x_{t+1}-\widehat{x}_t(1),
+\]
+代回即可得到式\eqref{eq:timely-correction}。
+
+\Needspace{3\baselineskip}
+\subsubsection{数值演示}
+\TeacherText
+教师课件给出一组中心化后的观测值：$x_{251}=3.0$，并已知
+\[
+\widehat{x}_{250}(1)=2.787,\quad
+\widehat{x}_{250}(2)=1.194,\quad
+\widehat{x}_{250}(3)=0.330,
+\]
+以及 $G_1=0.79$、$G_2=0.404$。新观测值到来后：
+\begin{align*}
+  \widehat{x}_{251}(1)
+  &=\widehat{x}_{250}(2)+G_1\bigl(x_{251}-\widehat{x}_{250}(1)\bigr)\\
+  &=1.194+0.79(3.0-2.787)\\
+  &\approx1.362,
+\end{align*}
+\begin{align*}
+  \widehat{x}_{251}(2)
+  &=\widehat{x}_{250}(3)+G_2\bigl(x_{251}-\widehat{x}_{250}(1)\bigr)\\
+  &=0.330+0.404(3.0-2.787)\\
+  &\approx0.416.
+\end{align*}
+
+\Needspace{3\baselineskip}
+\subsubsection{预测区间的修正示例}
+\TeacherText
+教师课件还给出一个月度销售额例子：四月份真实销售额为100万元，原先对四月份的一步预测为97.12万元，因此新观测到来后的一步预测误差为
+\[
+  e_4(1)=x_4-\widehat{x}_3(1)=100-97.12=2.88.
+\]
+课件给出的修正预测值为
+\[
+  \widehat{x}_4(1)=99.16,\qquad
+  \widehat{x}_4(2)=99.50,
+\]
+并给出修正后的预测误差方差：
+\[
+  \Var[e_4(1)]=36,\qquad
+  \Var[e_4(2)]=48.96.
+\]
+相应预测区间的前后对比如下（单位：万元）：
+\begin{center}
+\small
+\begin{tabular}{c>{\centering\arraybackslash}p{0.30\linewidth}>{\centering\arraybackslash}p{0.30\linewidth}}
+\toprule
+\textbf{预测时期} & \textbf{修正前置信区间} & \textbf{修正后置信区间}\\
+\midrule
+四月份 & $(85.36,108.88)$ & 已获得实际观测值\\
+五月份 & $(83.72,111.15)$ & $(87.40,110.92)$\\
+六月份 & $(81.84,113.35)$ & $(85.79,113.21)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\TeacherNote{适时修正预测的作用是：当新观测值到来时，不必从头重新估计整个模型，可以直接利用预测误差和Green函数系数更新已有多步预测。}

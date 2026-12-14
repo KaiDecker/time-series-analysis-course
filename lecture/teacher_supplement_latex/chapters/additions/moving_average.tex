@@ -1,0 +1,35 @@
+\subsection{移动平均的多步递推预测及权数计算}
+\SourcePage{7.2.1《非平稳序列的确定性分析》第45--48页}
+\InsertAt{书本第4章简单移动平均法之后；与本讲义加权移动平均预测相邻。}
+\TeacherText 移动平均期数的确定原则：
+\begin{itemize}
+\item 事件的发展有无周期性：以周期长度作为移动平均间隔，可消除固定周期效应的影响。
+\item 对趋势平滑的要求：移动平均的期数越多，拟合趋势越平滑。
+\item 对趋势反映近期变化敏感程度的要求：移动平均的期数越少，拟合趋势越敏感。
+\end{itemize}
+\TeacherText 设 $T$ 为最后一个已观测时点，采用 $n$ 期移动平均预测 $l$ 期后的序列值。课件给出递推公式
+\[
+\boxed{\widehat x_{T+l}=\frac1n\sum_{i=1}^n x'_{T+l-i}},\qquad
+x'_{T+l-i}=\begin{cases}
+\widehat x_{T+l-i},&l>i,\\
+x_{T+l-i},&l\le i.
+\end{cases}
+\]
+\EditorText 也就是每次将前一步的预测值当作下一次移动平均中需要使用的数值；只在已知历史范围内使用真实观测。
+\subsubsection{例4.3：四期移动平均的二期预测}
+\TeacherText 某一观察值序列最后4期的观察值为5，5.5，5.8，6.2。使用4期移动平均法预测 $\widehat x_{T+2}$，并求二期预测值中 $x_T$ 前面的系数。
+\ReviewText 第48页的原解将 5.5 改成 5.4，给出一步预测 5.6、二步预测 5.45；后一数值又使用了 5、5.4、5.8 而非按通常时间顺序保留的最新三期。若按原题给出的自然时间顺序 $x_{T-3}=5,x_{T-2}=5.5,x_{T-1}=5.8,x_T=6.2$，则正确复算为
+\begin{align*}
+\widehat x_{T+1}&=(5+5.5+5.8+6.2)/4=5.625,\\
+\widehat x_{T+2}&=(5.625+5.5+5.8+6.2)/4=5.78125.
+\end{align*}
+\TeacherText （2）二期预测权数的计算（课件最后一行结论）：
+\begin{align*}
+\widehat x_{T+2}&=\frac14(\widehat x_{T+1}+x_T+x_{T-1}+x_{T-2})\\
+&=\frac14\left[\frac14(x_T+x_{T-1}+x_{T-2}+x_{T-3})
++x_T+x_{T-1}+x_{T-2}\right]\\
+&=\frac5{16}(x_T+x_{T-1}+x_{T-2})+\frac1{16}x_{T-3}.
+\end{align*}
+\TeacherOriginal{7.2.1 第48页}{在二期预测值中 $x_T$ 前面的系数等于 $\dfrac{5}{16}$。}
+\ReviewText 第48页中间一行括号内将 $x_{T-3}$ 误写为第二个 $x_{T-2}$，上式按课件正确的末行修复。权数结论不受数值题面的歧义影响。
+\EditorText 一般 $n\ge2$ 时，$\widehat x_{T+2}=\frac{n+1}{n^2}\sum_{j=0}^{n-2}x_{T-j}+\frac1{n^2}x_{T-n+1}$。权数之和为1；这和对固定窗口进行一步等权平均并不相同。

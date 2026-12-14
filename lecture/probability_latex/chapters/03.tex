@@ -1,0 +1,254 @@
+\section{随机变量的数字特征（矩）}
+\SourcePage{55}
+\subsection{期望和方差}
+
+\subsubsection{期望}\quad 设离散型随机变量 $X$ 的分布律为
+\[
+P(X=x_k)=p_k\qquad k=1,2,\cdots
+\]
+则
+\[
+E(X)=\sum_{k=1}^{\infty}x_kp_k
+\]
+设连续型随机变量 $X$ 的概率密度为 $f(x)$，
+
+则
+\[
+E(X)=\int_{-\infty}^{+\infty}xf(x)\,dx
+\]
+%% PAGE 055 END
+
+%% PAGE 056 BEGIN
+\SourcePage{56}
+\textbf{函数期望}\quad $Y=g(X)$
+
+当 $X$ 为离散型随机变量
+
+则
+\[
+E(Y)=E[g(X)]=\sum_{k=1}^{\infty}g(x_k)p_k
+\]
+当 $X$ 为连续型随机变量，
+
+则
+\[
+E(Y)=E[g(X)]=\int_{-\infty}^{+\infty}g(x)f(x)\,dx
+\]
+%% PAGE 056 END
+
+%% PAGE 057 BEGIN
+\SourcePage{57}
+\subsubsection{2。方差}\quad 称随机变量 $[X-E(X)]^2$ 的期望为 $X$ 的方差，即
+\[
+D(X)=E[(X-E(X))^2]
+\]
+计算方差时通常用下列关系式：
+\[
+D(X)=E[X^2]-[E(X)]^2
+\]
+%% PAGE 057 END
+
+%% PAGE 058 BEGIN
+\SourcePage{58}
+\subsubsection{性质}
+（1）
+\[
+\begin{aligned}
+E(C)&=C& D(C)&=0\\
+E(CX)&=CE(X)&D(CX)&=C^2D(X)
+\end{aligned}
+\]
+（2）
+\[
+E\left(\sum_{i=1}^{n}X_i\right)=\sum_{i=1}^{n}E(X_i)
+\]
+（3）若 $X$ 和 $Y$ 相互独立，则
+\[
+E(XY)=E(X)E(Y)
+\]
+（4）$D(X)=0$ 的充要条件是 $P[X=E(X)]=1$
+%% PAGE 058 END
+
+%% PAGE 059 BEGIN
+\SourcePage{59}
+（5）（柯西—许瓦兹不等式）
+\[
+|E(XY)|^2\leq E(X^2)\cdot E(Y^2)
+\]
+等式成立当且仅当 $P(Y=t_0X)=1$
+
+（6）若$X$为非负整数值的随机变量，则
+\[
+E(X)=\sum_{i=1}^{\infty}P(X\geq i)
+\]
+证
+%% PAGE 059 END
+
+% REVISION P-03: Cauchy--Schwarz 等号条件需包括退化情形。
+\begin{LectureEdit}{补充条件}{59}
+当 $E(X^2)>0$ 时，柯西--许瓦兹不等式取等号的充要条件是
+$Y=cX$ 几乎处处成立，其中
+$c=E(XY)/E(X^2)$。
+若 $E(X^2)=0$，则 $X=0$ 几乎处处成立，不等式必取等号，
+但不要求 $Y=cX$。因此原课件的等号叙述需要排除这个退化情形。
+\end{LectureEdit}
+
+%% PAGE 060 BEGIN
+\SourcePage{60}
+\[
+\begin{aligned}
+E(X)&=\sum_{k=1}^{\infty}kP(X=k)\\
+&=P(X=1)\\
+&\quad+P(X=2)+P(X=2)\\
+&\quad+P(X=3)+P(X=3)+P(X=3)\\
+&\quad+\cdots\\
+&\quad+P(X=n)+P(X=n)+\cdots+P(X=n)\\
+&\quad+\cdots
+\end{aligned}
+\]
+最后对每一丛向列求和，即得。
+
+（7）若$X$为非负值的随机变量，则
+\[
+E(X)=\int_0^{+\infty}(1-F(x))\,dx
+\]
+%% PAGE 060 END
+
+%% PAGE 061 BEGIN
+\SourcePage{61}
+\subsection{协方差和相关系数}
+\subsubsection{协方差}
+\[
+\operatorname{Cov}(X,Y)=E[(X-E(X))(Y-E(Y))]
+\]
+计算协方差时通常用下列关系式：
+\[
+\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)
+\]
+\subsubsection{相关系数}
+\[
+r_{XY}=\frac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)D(Y)}}
+\]
+%% PAGE 061 END
+
+%% PAGE 062 BEGIN
+\SourcePage{62}
+\subsubsection{性质}
+（1）
+\[
+D\left(\sum_{i=1}^{n}X_i\right)=\sum_{i=1}^{n}D(X_i)+2\sum_{\substack{i,j=1\\i<j}}^{n}\operatorname{Cov}(X_i,X_j)
+\]
+（2）若$X$和$Y$相互独立，则
+\[
+\operatorname{Cov}(X,Y)=0
+\]
+（3）$|r_{XY}|\leq1$
+
+（4）$|r_{XY}|=1$的充要条件是$X$与$Y$以概率1线性相关，即
+\[
+P(Y=aX+b)=1
+\]
+%% PAGE 062 END
+
+%% PAGE 063 BEGIN
+\SourcePage{63}
+\LectureExample[例1]{}
+设$X\sim N$（0，1），求 $E(X^n)$
+
+解
+\[
+E(X^n)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}x^ne^{-\frac{x^2}{2}}\,dx
+\]
+当$n$为奇数时，$E(X^n)=0$
+
+当$n$为偶数时，由分部积分得
+\[
+\begin{aligned}
+E(X^n)&=\frac{n-1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}x^{n-2}e^{-\frac{x^2}{2}}\,dx\\
+&=(n-1)E(X^{n-2})
+\end{aligned}
+\]
+依次递推，注意到 $E(x^0)=1$，故
+\[
+E(X^n)=\left(
+\begin{array}{ll}
+0 & n\text{奇数}\\
+(n-1)(n-3)\cdots5\cdot3\cdot1=(n-1)!! & n\geq2\text{偶数}
+\end{array}\right.
+\]
+%% PAGE 063 END
+
+% REVISION P-04: 修正标准正态矩的记号，补上分部积分边界。
+\begin{LectureEdit}{修正与补证}{63}
+原课件末尾的 $E(x^0)$ 应为 $E(X^0)=1$；并应限定 $n$ 为非负整数。
+对偶数 $n\ge2$，对
+$x^{n-1}\cdot(xe^{-x^2/2})$ 分部积分；由于
+$x^{n-1}e^{-x^2/2}\to0$（$x\to\pm\infty$），得
+\[
+\begin{aligned}
+E(X^n)&=\frac1{\sqrt{2\pi}}\int_{-\infty}^{\infty}
+x^ne^{-x^2/2}\,dx\\
+&=(n-1)E(X^{n-2}).
+\end{aligned}
+\]
+所以完整结论是
+\[
+E(X^n)=\begin{cases}
+0,&n\text{ 为奇数},\\
+(n-1)!!,&n\ge2\text{ 为偶数},\\
+1,&n=0.
+\end{cases}
+\]
+其中奇数矩为零来自被积函数的奇对称性。
+\end{LectureEdit}
+
+%% PAGE 064 BEGIN
+\SourcePage{64}
+\LectureExample[例2]{匹配问题}
+在一次集会上，$n$个人把他们的帽子放到房间的中央混合在一起，而后每个人随机地选取一项，求每人拿到自己的帽子的人数$X$的均值和方差。
+
+解\quad 利用表达式
+\[
+X=X_1+X_2+\cdots+X_n
+\]
+其中
+\[
+X_i=\begin{cases}
+1\text{，}&\text{如果第$i$个人拿到自己的帽子}\\
+0\text{，}&\text{其它}
+\end{cases}
+\]
+即求$EX$、$DX$
+
+因\quad $P(X_i=1)=1/n$
+
+故\quad $E(X_i)=1/n$\qquad $D(X_i)=\dfrac1n-\left(\dfrac1n\right)^2=\dfrac{n-1}{n^2}$
+%% PAGE 064 END
+
+% REVISION P-05: 原帽子题缺少最终均值与方差，补全两两协方差。
+\begin{LectureEdit}{完整解答}{64}
+以 $X_i$ 表示第 $i$ 人拿到自己帽子的指示变量，则
+$X=\sum_{i=1}^{n}X_i$，且 $P(X_i=1)=1/n$。由期望线性性，
+\[
+E(X)=\sum_{i=1}^nE(X_i)=n\cdot\frac1n=\boxed{1}.
+\]
+当 $n\ge2$ 且 $i\ne j$ 时，在第 $i$ 人取对的条件下，
+其余 $n-1$ 人仍等可能排列，故
+\[
+P(X_i=1,X_j=1)=\frac1n\frac1{n-1}=\frac1{n(n-1)}.
+\]
+因此
+\[
+\operatorname{Cov}(X_i,X_j)=\frac1{n(n-1)}-\frac1{n^2}
+=\frac1{n^2(n-1)},
+\]
+\begin{align*}
+D(X)&=\sum_{i=1}^nD(X_i)
++2\sum_{1\le i<j\le n}\operatorname{Cov}(X_i,X_j)\\
+&=n\frac{n-1}{n^2}+n(n-1)\frac1{n^2(n-1)}
+=\boxed{1},\qquad n\ge2.
+\end{align*}
+当 $n=1$ 时恒有 $X=1$，故 $E(X)=1$、$D(X)=0$。
+\end{LectureEdit}
+
+%% PAGE 065 BEGIN

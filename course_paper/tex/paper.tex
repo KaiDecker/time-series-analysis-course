@@ -1,0 +1,334 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\input{style}
+\input{generated/numbers}
+\input{generated/audit_numbers}
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}
+
+\begin{document}
+\input{frontmatter}
+
+\section{研究背景与问题}
+原油价格是能源采购、交通运输和工业生产中的重要成本变量。实际分析既要回答下一期价格收益可能处于什么位置，也要回答预测的不确定性有多大。前一个问题主要涉及条件均值，后一个问题涉及条件方差。只使用一种模型往往会把两个问题混在一起：线性模型可能适合描述均值的短期惯性，GARCH模型则专门描述波动聚集，WTI与Brent的联立模型可以利用跨市场信息。
+
+本文围绕三个实证问题展开。第一，Brent收益率是否存在可预测的短期均值动态，WTI信息是否能够改善预测？第二，非线性状态转换、频域周期项和机器学习模型在样本外是否有额外收益？第三，GARCH对区间预测和条件方差的描述是否优于固定方差基准？本文不进行政策冲击的因果识别，只比较历史信息下的预测表现。
+
+模型来源于时间序列建模方法\cite{bai}：ARIMA和季节模型的建模步骤、指数平滑、残差自回归与门限模型、VAR、多项式/频域模型、机器学习模型以及GARCH。评价采用严格的训练—验证—检验顺序，最终检验期不参与模型选择。
+
+本文采用样本外比较评价候选模型。Engle提出ARCH模型后，Bollerslev进一步引入滞后条件方差，形成用于描述条件波动的GARCH模型\cite{engle,bollerslev}。Patton讨论了波动代理存在测量误差时的预测评价\cite{patton}。结合课程内容，本文设置均值、跨市场、周期和非线性候选模型，并分别比较均值预测与波动区间表现。
+
+论文选择原油现货报价，是因为Brent和WTI具有较长的公开历史，且存在品质、运输和地区基差差异，适合检验VAR能否利用跨市场预测信息。
+
+\section{数据与变量构造}
+\subsection{数据来源与样本}
+Brent和WTI现货报价来自美国能源信息署（EIA）的公开日度序列\cite{eia}，单位为美元/桶。Brent报价覆盖1987年5月20日至2026年10月30日，共9120条；WTI原始序列共9535条。本文先按共同报价日期匹配两个市场，再将非正报价设为缺失，并在共同日期序列上计算对数收益率。这样每个收益率向量的两个分量都对应同一对相邻共同报价日期。周末和节假日不补齐、不插值，包含非正WTI报价的相邻区间无法计算对数收益率，因而不进入联合样本。
+
+记Brent报价为$P_t$，定义百分比对数收益率
+\begin{equation}
+r_t=100(\log P_t-\log P_{t-1}).
+\end{equation}
+WTI收益率记为$q_t$。相邻有效报价之间可能跨越非交易日，因此一个预测步长指相邻有效报价间隔，而不是固定的日历日。最终得到\NReturns 个匹配收益率，按时间划分为\NTrain 个训练观测、\NValid 个验证观测和\NTest 个最终检验观测。
+采用对数收益率有两个直接作用。首先，价格的乘法变化被转换为可加的对数变化，多期收益率可以直接求和；其次，收益率的量纲与价格水平无关，更适合比较不同价格阶段的波动。需要注意的是，这种变换并没有消除所有时间依赖，收益率均值和条件方差仍然需要分别检验。因此，本文在收益率上估计模型，完成预测后再用
+\begin{equation}
+P_{t+k}=P_t\exp\left(\frac{1}{100}\sum_{j=1}^{k}r_{t+j}\right)
+\end{equation}
+还原为价格。价格区间由模拟的收益率路径逐条还原得到，而不是简单地把收益率上下界相加。
+\input{generated/descriptive}
+
+表中列出各阶段的价格水平和收益率分布。训练期普通峰度高于正态分布的3，说明少数较大收益率会明显影响均方误差和区间覆盖率。
+
+数据清理遵循三个原则。首先，删除缺失报价和不能进行对数变换的观测，但不按收益率大小缩尾。特别是2020年WTI非正报价及其相邻的不可计算收益率区间不进入联合样本。其次，先按共同报价日期对齐价格，再计算两市场收益率，保证Brent与WTI的向量观测具有一致的起止日期。最后，标准化均值和标准差、TAR门限以及残差尺度只由当轮估计样本确定：验证期预测使用训练期估计值，最终检验使用截至2025年末的重估值，均不读取待预测期间的信息。
+
+\subsection{初步统计与平稳性}
+训练期Brent收益率的普通峰度明显高于正态分布的3，且收益率平方的样本自相关比收益率本身更明显，说明均值相关性和波动相关性需要分别处理。图\ref{fig:data}给出价格和收益率的完整样本轨迹，图\ref{fig:acf}给出训练期自相关。
+
+从图\ref{fig:data}可见，价格水平在2000年代中期、2014—2016年、2020年和2022年附近均有快速变化。图\ref{fig:acf}中收益率自相关总体接近零，而平方收益率的多个滞后仍为正，表明均值和波动可能具有不同的时间依赖。
+
+ADF检验采用
+\begin{equation}
+\Delta x_t=a+bt+\gamma x_{t-1}+\sum_{j=1}^{k}\lambda_j\Delta x_{t-j}+e_t,
+\end{equation}
+检验$H_0:\gamma=0$。对数价格分别使用常数项和常数加趋势项，收益率使用常数项；滞后上限为20并由AIC选择。\input{generated/adf}收益率检验显著拒绝单位根原假设，因此后续模型直接作用于收益率，价格预测再通过指数累加还原。
+
+ADF检验未能拒绝对数价格序列的单位根原假设，却显著拒绝收益率序列的单位根原假设。该结果支持在收益率上建模，不过还不能判断条件方差恒定，因此还需结合平方收益率相关性及残差诊断评估波动结构。
+
+\subsection{Brent与WTI的联动变量}
+Brent和WTI都以美元/桶计价，但它们并不是同一条价格序列。Brent通常作为海运原油的国际基准，WTI则更多反映北美内陆市场。两者受到全球需求、库存和金融市场信息的共同影响，同时又会受到运输条件、地区供需和品质差异的影响。因此，WTI的历史收益率可以作为Brent预测中的候选预测信息，但不能预先假设其一定具有稳定的预测作用。
+
+令
+\begin{equation}
+y_t=\begin{pmatrix}r_t\\q_t\end{pmatrix},
+\qquad
+\Gamma_k=\Cov(y_t,y_{t-k}).
+\end{equation}
+若$\Gamma_k$的非对角元素不为零，说明两个市场在滞后$k$期存在联合变化；VAR模型正是把这些交叉滞后项与各序列自身的滞后项同时纳入。程序先按共同报价日期匹配正价格，再对两个价格序列作一阶对数差分，使每个收益率向量都覆盖同一对相邻共同报价日期。共同报价间隔仍可能跨越不同长度的日历时间，因此该处理保证的是报价区间端点一致，并不代表市场交易时点完全同步。这里的VAR结果只用于预测比较。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth]{01_data.pdf}
+\figurenote{虚线分别标记训练期、验证期和最终检验期的分界。}
+\figurecaption{Brent现货价格与对数收益率}{Brent spot prices and log returns}{fig:data}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth]{02_acf.pdf}
+\figurenote{平方收益率自相关用于观察条件方差的聚集特征。}
+\figurecaption{训练期收益率及其平方的自相关}{Autocorrelations of returns and squared centered returns in the training sample}{fig:acf}
+\end{figure}
+
+\section{模型设定与评价方法}
+\subsection{建模流程}
+本文按以下步骤开展分析，先明确各阶段能够使用的数据，再进行模型比较。
+\begin{enumerate}[label=\arabic*.]
+\item 数据处理与描述：核对报价日期、缺失值和正价格条件，构造对数收益率并匹配两个市场；结合时序图、描述统计和自相关图观察均值及波动特征。
+\item 训练期识别与估计：在截至2024年末的样本上进行ADF检验，确定以收益率为建模变量；估计七类候选结构，并补充同一模型族内的阶数敏感性比较。
+\item 模型诊断：检查ARIMA根、VAR稳定性以及残差和平方残差的相关性；对GARCH使用标准化残差检查剩余波动依赖。诊断用来说明模型尚未解释的结构。
+\item 验证期选模：固定训练期估计参数，对2025年逐期进行一步预测，分别以RMSE和区间评分选择点预测模型、区间模型。
+\item 最终检验：按既定结构用截至2025年末的数据重估，在2026年1—10月独立评价。
+\item 未来情景：完成评价后才使用全样本重估，将收益率均值路径与波动模拟组合，得到未来十步价格情景及区间。
+\end{enumerate}
+
+\subsection{候选模型}
+\textbf{ARIMA(2,0,1).} 对收益率建立
+\begin{equation}
+(1-\phi_1B-\phi_2B^2)r_t=c+(1+\theta B)\varepsilon_t,
+\qquad \varepsilon_t\sim(0,\sigma^2).
+\end{equation}
+模型用训练期估计，向前预测时递推条件均值。这里$c$为方程截距；软件ARIMA输出的常数参数是无条件均值$\mu$，二者满足$c=(1-\phi_1-\phi_2)\mu$。MA项采用软件的加号约定，若按减号写法表示，MA系数应取相反数。
+
+\textbf{指数平滑。} 对收益率采用不含趋势和季节项的水平指数平滑作为简约基准
+\begin{equation}
+\ell_t=\alpha r_t+(1-\alpha)\ell_{t-1},\qquad \hat r_{t+h|t}=\ell_t.
+\end{equation}
+其作用是给出一个只依赖近期水平的基准模型。
+
+\textbf{TAR(2).} 门限$c_0$取当轮估计样本中一阶滞后收益率的中位数。令$s=\ind_{\{r_{t-1}>c_0\}}$，在两个状态下分别估计二阶自回归方程
+\begin{equation}
+r_t=a_s+\phi_{1s}r_{t-1}+\phi_{2s}r_{t-2}+\varepsilon_t,\qquad s\in\{0,1\}.
+\end{equation}
+一步预测时，根据已知的$r_{t-1}$选定状态$s$，再由对应的回归方程计算点预测。
+
+\textbf{VAR(2).} 对Brent和WTI收益率向量$y_t=(r_t,q_t)'$建立
+\begin{equation}
+y_t=c+A_1y_{t-1}+A_2y_{t-2}+\varepsilon_t,
+\qquad \E(\varepsilon_t)=0,\quad \Var(\varepsilon_t)=\Sigma.
+\end{equation}
+给定$t$时点的信息，一步预测为
+\begin{equation}
+\hat y_{t+1\mid t}=\hat c+\hat A_1y_t+\hat A_2y_{t-1}.
+\end{equation}
+多步预测时，将尚未观测到的向量用前面算出的预测值代入。本文取预测向量的第一分量作为Brent收益率的预测值。
+
+\textbf{频域谐波模型。} 为表示较长周期的规律，在ARIMA误差模型中加入固定周期$252$、$63$和$21$个有效报价间隔的正弦、余弦项：
+\begin{equation}
+r_t=c+\sum_{j}\{a_j\sin(2\pi t/T_j)+b_j\cos(2\pi t/T_j)\}+n_t,
+\end{equation}
+其中$n_t$服从ARIMA(2,0,1)误差过程。周期取自交易年度、季度和月度的近似间隔。
+
+\textbf{MLP模型。} 令$x_t=(r_{t-1},\ldots,r_{t-20})'$为输入，两个隐藏层分别含32和16个单元。将输入标准化为$\tilde x_t=D_x^{-1}(x_t-\bar x)$，则网络输出及反标准化后的点预测为
+\begin{equation}
+\begin{aligned}
+f_\theta(\tilde x_t)&=W_3\sigma\!\left(W_2\sigma(W_1\tilde x_t+b_1)+b_2\right)+b_3,\\
+\hat r_{t\mid t-1}&=\bar r+s_r f_\theta(\tilde x_t).
+\end{aligned}
+\end{equation}
+其中$\sigma(u)=\max(0,u)$为ReLU激活函数，$W_j,b_j$为各层权重和偏置。$\bar x,D_x$为估计样本的输入均值向量和标准差对角矩阵，$\bar r,s_r$为目标均值和标准差。训练采用带L2惩罚的平方损失，在当轮估计样本内留出10\%用于早停。区间使用估计样本的残差标准差。
+
+\textbf{GARCH(1,1).} 条件均值为常数，条件方差为
+\begin{equation}
+r_t=c+u_t,\qquad u_t=\sqrt{h_t}z_t,\qquad
+h_t=\omega+\alpha u_{t-1}^2+\beta h_{t-1},
+\end{equation}
+其中$z_t$独立同分布且独立于过去信息，$\E(z_t)=0$、$\E(z_t^2)=1$。当$\omega>0$、$\alpha,\beta\geq0$且$\alpha+\beta<1$时，二阶无条件方差为$\omega/(1-\alpha-\beta)$。GARCH的收益率点预测为$c$，区间预测使用逐期条件方差。
+
+这些模型的比较重点并不相同。ARIMA和指数平滑主要提供线性均值基准；TAR允许滞后收益率处于不同区间时具有不同的回归系数；VAR检验另一市场的历史变化是否包含增量信息；频域模型检验固定周期项能否降低预测误差；MLP则以较少的先验限制表示非线性关系。GARCH不试图提高收益率均值预测，而是让区间宽度随历史冲击变化。因此，模型的优劣必须结合评价目标判断，不能只比较一个信息准则。
+
+验证阶段的参数估计只使用训练期观测，最终检验前再按同一设定用训练期和验证期重估。ARIMA、VAR和频域模型通过最大似然或最小化相应的预测误差估计参数；TAR在两个状态内分别进行最小二乘估计；MLP使用固定随机种子和相同的滞后窗口；GARCH通过条件高斯似然估计$(\omega,\alpha,\beta)$。对于非GARCH模型，区间预测采用当轮估计样本残差标准差的正态近似。GARCH区间则使用每个预测时点的条件方差，因而能够对冲击作出动态反应。
+
+\input{order_discussion}
+
+\subsection{训练、验证与检验}
+训练期只用于参数估计；验证期用于选择点预测和区间预测模型；完成选择后，利用训练期加验证期重新估计每个候选模型，并在2026年最终检验期固定参数、逐期更新可更新的状态。这样避免用最终检验结果选择模型。
+
+预测时遵循“先预测、后观察”的顺序。对验证期或最终检验期的第$t$个观测，模型只能使用$t-1$及以前的数据生成预测；观测到真实$r_t$后，才把它加入GARCH状态递推或下一次需要历史窗口的模型。模型参数在检验期不重新估计，这样评价的是固定估计模型跨时期的迁移能力，而不是在检验期不断调参后的拟合能力。对于VAR，Brent和WTI的历史窗口同时向前递推；对于MLP，预测值在多步递推时进入新的输入窗口。
+这里的“逐期更新”只更新模型在预测时所需的状态，例如指数平滑的水平、GARCH的条件方差或模型的滞后窗口，并不重新寻找参数。参数重估会把检验期的新信息反馈到模型系数中，得到的是滚动重估策略的表现；固定参数而更新状态则更接近一次建模后持续使用的实际场景。本文采用后者，并在进入最终检验前，用训练期与验证期合并样本重新估计一次，以保证选模信息和最终评价信息彼此分离。
+
+点预测指标为
+\begin{equation}
+\mathrm{RMSE}=\sqrt{M^{-1}\sum_{t=1}^{M}(r_t-\hat r_t)^2},\qquad
+\mathrm{MAE}=M^{-1}\sum_{t=1}^{M}|r_t-\hat r_t|.
+\end{equation}
+区间使用$\hat r_t\pm1.959964\sqrt{\hat h_t}$，报告覆盖率、平均宽度和区间评分
+\begin{equation}
+IS_t=(U_t-L_t)+40(L_t-r_t)\ind_{\{r_t<L_t\}}+40(r_t-U_t)\ind_{\{r_t>U_t\}}.
+\end{equation}
+同时报告
+\begin{equation}
+\mathrm{QLIKE}=M^{-1}\sum_{t=1}^{M}\left(\log\hat h_t+\frac{(r_t-\hat r_t)^2}{\hat h_t}\right),
+\end{equation}
+QLIKE按预测方差缩放平方预测误差，并包含方差项。本文各模型的均值预测不同，因此该指标比较的是均值与方差的联合评分，数值越低表示联合评分越低，不能单独解释为纯方差预测排名。
+
+RMSE对大误差惩罚较强，MAE的量纲与收益率相同，解释较直观。覆盖率不考虑区间宽度，因此本文同时报告平均宽度和区间评分。只有在均值预测正确且平方误差对条件方差条件无偏时，QLIKE才具有稳健的方差比较意义。
+
+\subsection{估计、递推与信息集}
+各模型的估计对象都是训练期条件分布或条件均值。以ARIMA为例，给定参数后，过去的观测和过去的创新决定状态向量，预测值是状态的条件期望；指数平滑则把状态压缩为当前水平$\ell_t$。TAR模型先根据门限确定状态，再使用对应状态的系数；当预测步数超过1时，前一步预测会进入下一步的滞后窗口。VAR模型的状态是两个序列最近两期的观测，矩阵$A_1,A_2$共同决定两个市场的联动预测。
+
+MLP每次使用最近20期收益率预测下一期，多步预测时将预测值依次加入输入窗口。输入和目标按估计样本标准化，预测后反变换。固定随机种子保证本次训练结果可复现，网络权重仅用于预测。
+
+预测时使用的信息集记为$\mathcal F_{t-1}$。平方损失下的理论最优预测及其条件方差为
+\begin{equation}
+m_{t|t-1}=\E(r_t\mid\mathcal F_{t-1}),
+\qquad
+h_{t|t-1}=\Var(r_t\mid\mathcal F_{t-1}).
+\end{equation}
+实际计算以估计模型给出$\hat r_{t|t-1}$和$\hat h_{t|t-1}$，它们是上述理论量的近似。本文在每个检验期观测到$r_t$之前生成预测，观测到真实值后才更新下一期状态。若把当期真实值提前用于当期预测，会造成信息泄漏，使RMSE和覆盖率被不恰当地改善。
+
+对GARCH(1,1)，当期观测到后，状态更新为
+\begin{equation}
+\hat u_t=r_t-\hat c,
+\qquad
+\hat h_{t+1|t}=\hat\omega+\hat\alpha\hat u_t^2+\hat\beta\hat h_{t|t-1}.
+\end{equation}
+因此，异常大的$|r_t|$会通过平方项提高下一期预测方差，而不是直接改变收益率条件均值。这也是GARCH区间能够随市场冲击扩大、随后逐步收窄的原因。
+
+\section{实证结果}
+\input{diagnostics_discussion}
+
+\subsection{验证期模型选择}
+2025年验证期的比较结果见表\ref{tab:validation}。各模型均使用截至2024年末的数据估计参数，再固定参数逐期进行一步预测；预测完成后，才将该期真实值用于下一期状态更新。点预测按照RMSE选择，区间按照平均区间评分选择。
+\input{generated/validation}
+\input{generated/selection}
+
+七类课程模型中，VAR(2)的验证期RMSE为\ValidationVARrmse。简单基准结果见表\ref{tab:baseline}。将零收益率作为基准时，VAR(2)的RMSE改善\ValidationVARgain\%；这一差异幅度有限，需结合后文同阶AR(2)与VAR(2)的对照判断WTI信息是否带来增量。
+
+GARCH(1,1)的区间评分在七类模型中最低。区间选择同时考虑宽度和漏覆盖惩罚，而非简单追求最高覆盖率，具体数值见表\ref{tab:validation}。
+
+图\ref{fig:validation}给出每一期实际收益率和当期之前生成的点预测。模型在大部分时点都只预测较小的收益率，较大的市场冲击仍然难以提前预测。这里的模型排名仅针对预先设定的七类候选模型。
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth]{03_validation_models.pdf}
+\figurenote{参数使用1987—2024年可用观测估计；验证期逐期更新状态，不重估系数。}
+\figurecaption{验证期各模型收益率点预测}{Return point forecasts by model in the validation period}{fig:validation}
+\end{figure}
+
+\subsection{最终检验期表现}
+进入最终检验前，以截至2025年末的样本重新估计各模型，随后在2026年1—10月继续按相同的一步预测规则评价。表\ref{tab:test}中七类课程模型的点预测表现由\TestBestModel{}取得最低RMSE，数值为\TestRMSE；区间评分和QLIKE最低的模型为\TestIntervalModel。简单基准的最终检验表现见表\ref{tab:baseline}，同阶AR(2)与VAR(2)的跨市场对照见表\ref{tab:cross-market}。
+\input{generated/test}
+\input{generated/baseline}
+
+\subsection{同阶模型中的跨市场信息对照}
+为检验WTI滞后信息是否带来预测增益，表\ref{tab:cross-market}比较单变量AR(2)和双变量VAR(2)。两者使用共同报价日期构造的同一目标序列、相同预测日期和相同二阶滞后长度。\(R^2_{OS}\)以零收益率为基准；该比较检验预测增量，不作因果解释。
+\input{generated/cross_market}
+验证期VAR(2)的RMSE低于AR(2)，且其样本外决定系数为正，说明WTI滞后项在该阶段带来了一定增量。最终检验期两者RMSE几乎相同，样本外决定系数均为负，验证期观察到的跨市场增益没有延续。
+
+最终检验期收益率标准差及各模型误差见表\ref{tab:test}。验证期和最终检验期对应不同的市场波动环境，窗口间差异不作特定事件归因。比较时分别报告RMSE和MAE，因为两种损失对较大误差的权重不同；本文以验证期RMSE选出点预测模型，并将最终检验结果作为独立评价。
+
+区间结果见表\ref{tab:test}。固定残差尺度没有随最终检验期的波动变化而调整，GARCH则会根据新冲击更新条件方差。GARCH区间评分较低，但实际覆盖率仍低于名义95\%，说明正态创新和当前波动设定尚有改进空间。
+
+MLP和频域模型的最终检验结果列于表\ref{tab:test}。收益率信号较弱、市场状态变化和网络估计误差都可能影响预测表现；本实验没有进一步分解这些因素，因此结论限于当前网络结构、训练设置和样本。固定年度、季度、月度周期在本次日收益率预测中没有体现增量优势。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth]{04_test_models.pdf}
+\figurenote{所有模型先预测再更新；下图展示用于构造当期预测区间的标准差。}
+\figurecaption{最终检验期的点预测与预测标准差}{Point forecasts and predictive standard deviations in the final test period}{fig:test}
+\end{figure}
+
+\subsection{基于均值与波动模型的未来十步价格情景分析}
+完成独立检验后，用全样本重新估计验证期选出的点预测模型和区间模型。将点预测模型生成的收益率均值路径记为$m_k=\hat r_{T+k|T}$，将GARCH的多步期望方差记为$H_k$。对GARCH有
+\begin{equation}
+H_1=\hat\omega+\hat\alpha\hat u_T^2+\hat\beta\hat h_T,
+\qquad H_k=\hat\omega+(\hat\alpha+\hat\beta)H_{k-1},\quad k\geq2.
+\end{equation}
+这里使用$\E_T(u_{T+k}^2)=H_k$，而不是把未知冲击设为零后再平方。前者计算期望方差，后者只对应未来无冲击的特殊路径，会低估多步预测风险。全样本估计得到$\hat\alpha+\hat\beta=\FullGARCHSum<1$，满足二阶平稳条件；该和接近1时，冲击对方差的影响衰减较慢。
+
+模拟时每条路径独立生成标准正态创新，并逐步递推
+\begin{equation}
+\begin{aligned}
+u_k^{(b)}&=\sqrt{h_k^{(b)}}z_k^{(b)},\qquad r_{T+k}^{(b)}=m_k+u_k^{(b)},\\
+h_{k+1}^{(b)}&=\hat\omega+\hat\alpha\bigl(u_k^{(b)}\bigr)^2+\hat\beta h_k^{(b)},
+\qquad h_1^{(b)}=H_1.
+\end{aligned}
+\end{equation}
+由三万条收益率路径累加并指数还原价格，取各步价格的2.5\%和97.5\%分位数构造95\%区间。表\ref{tab:future}报告第1、5和10步结果。
+\input{generated/future}
+
+表\ref{tab:future}列出第1、5和10步的收益率预测、波动尺度及价格情景区间。随着未来冲击逐步累积，较长期价格区间通常更宽。指数变换也使区间在价格尺度上不对称，中位数不能直接等同于价格期望。
+
+这里进行的是说明性价格情景模拟，将所选点预测模型的固定均值路径与GARCH随机冲击组合。若均值模型为VAR，模拟没有把每条路径的Brent、WTI冲击重新输入VAR，也没有联合估计VAR--GARCH模型，因此所得区间不是完整多元系统的预测分布。组合后的十步价格区间尚未经过独立多步覆盖率检验，结果仅用于展示价格还原与风险累积。
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.92\linewidth]{05_future.pdf}
+\figurenote{预测原点为2026年10月30日，均值路径固定，方差在每条模拟路径内递推。}
+\figurecaption{未来十个有效报价间隔的价格情景区间}{Price scenario intervals over the next ten quotation steps}{fig:future}
+\end{figure}
+
+\section{结论与讨论}
+本文使用EIA的Brent和WTI历史日度报价，比较ARIMA、指数平滑、TAR、VAR、频域谐波回归、MLP和GARCH七类方法，并以零收益率和历史均值作为点预测基准。按共同报价日期对齐并计算收益率后，\NReturns 个匹配观测按时间分为\NTrain 个训练观测、\NValid 个验证观测和\NTest 个最终检验观测。所有模型采用固定参数、逐期一步预测的评价方式，保证当期真实值只在预测之后用于更新下一期状态。
+
+主要结果有三点。第一，七类课程模型中，验证期RMSE最低者为\SelectedPoint，最终检验期为\TestBestModel。第二，零收益率及历史均值基准显示预测改善有限；同阶AR(2)与VAR(2)比较发现，WTI滞后项在验证期提供增量信息，但在最终检验期没有带来改善。第三，GARCH(1,1)在验证期和最终检验期的区间评分最低，说明随新冲击调整区间宽度比固定残差尺度更适合本样本，但最终检验覆盖率仍低于名义95\%。
+
+从应用角度看，均值预测提供价格变化的基准路径，条件方差用于量化预测不确定性。本文将验证期选中的点预测模型与GARCH冲击结合，给出说明性十步价格情景。模拟价格中位数和区间见表\ref{tab:future}，该区间尚未经过独立的多步覆盖率检验。
+
+研究范围也限定了结论的含义。样本使用历史报价快照，未处理实时修订和具体发布时间；非正WTI报价及其相邻不可计算区间不进入对数模型。共同报价日期对齐保证收益率区间起止日期一致，但相邻共同报价之间的日历跨度并不固定。区间采用条件正态创新且未计入参数估计误差，最终检验的GARCH覆盖率仍低于名义95\%。此外，十步组合情景尚未作为独立模型进行覆盖率回测。后续可在相同评价框架下比较厚尾GARCH、滚动重估和联合均值—方差模型，并用新的时间段检验稳定性。
+
+预设的ARIMA和VAR阶数均未使各自候选范围内的AIC或BIC达到最小值。残差检验显示，均值模型的残差仍有相关性。GARCH标准化后波动相关减弱，标准化残差仍拒绝正态性。文中的最优模型指七个固定候选中按相应样本外预测指标排名第一的模型。
+
+本文以对数差分构造收益率变量，使用ARIMA、指数平滑和非线性模型描述均值结构，用VAR引入跨市场滞后信息，并以GARCH描述条件方差。数据变换、预测递推和评价指标共同决定结果的解释。
+
+\FloatBarrier
+\begingroup
+\begin{thebibliography}{99}
+\bibitem{bai} 白晓东. 基于Python的时间序列分析[M]. 北京: 清华大学出版社, 2023.
+\bibitem{engle} Engle R F. Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation[J]. Econometrica, 1982, 50(4): 987--1007. \url{https://doi.org/10.2307/1912773}.
+\bibitem{bollerslev} Bollerslev T. Generalized autoregressive conditional heteroskedasticity[J]. Journal of Econometrics, 1986, 31(3): 307--327. \url{https://doi.org/10.1016/0304-4076(86)90063-1}.
+\bibitem{patton} Patton A J. Volatility forecast comparison using imperfect volatility proxies[J]. Journal of Econometrics, 2011, 160(1): 246--256. \url{https://doi.org/10.1016/j.jeconom.2010.03.034}.
+\bibitem{eia} U.S. Energy Information Administration. Europe Brent Spot Price FOB and Cushing, OK WTI Spot Price FOB[DB/OL]. [2026-11-12]. \url{https://www.eia.gov/dnav/pet/hist/}.
+\end{thebibliography}
+\endgroup
+
+\appendix
+\zihao{5}
+\ctexset{section={name={附录\space,},number=\Alph{section}}}
+\renewcommand{\theequation}{\Alph{section}\arabic{equation}}
+\renewcommand{\thefigure}{\Alph{section}\arabic{figure}}
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+
+\section{模型条件与预测区间推导}
+令$x_t=r_t-c=u_t$。在$z_t$独立同分布、$\E(z_t)=0$、$\E(z_t^2)=1$、$\omega>0$、$\alpha,\beta\geq0$以及$s=\alpha+\beta<1$下，GARCH(1,1)的非负递推解满足
+\begin{equation}
+h_t=\omega\left[1+\sum_{j=1}^{\infty}\prod_{i=1}^{j}(\alpha z_{t-i}^{2}+\beta)\right].
+\end{equation}
+利用独立性得到
+\begin{equation}
+\E(h_t)=\omega\sum_{j=0}^{\infty}s^j=\frac{\omega}{1-s}<\infty,
+\qquad \E(x_t^2)=\E(h_t).
+\end{equation}
+又因为$\E(x_t\mid\mathcal F_{t-1})=0$，对$k\geq1$有
+\begin{equation}
+\Cov(x_t,x_{t-k})=\E\{x_{t-k}\E(x_t\mid\mathcal F_{t-1})\}=0.
+\end{equation}
+所以在上述平稳解下，收益率的不同时点不相关，但通常并不独立；若四阶矩存在，平方收益率仍可表现出相关性。这正是GARCH用条件方差描述波动聚集的原因。
+
+记$H_k=\E_T(h_{T+k})$。由全期望公式，
+\begin{equation}
+\begin{aligned}
+H_k&=\omega+(\alpha+\beta)H_{k-1},\qquad k\geq2,\\
+H_k&=\bar h+(\alpha+\beta)^{k-1}(H_1-\bar h),
+\qquad \bar h=\frac{\omega}{1-\alpha-\beta}.
+\end{aligned}
+\end{equation}
+若$i<j$，则$\E_T(u_{T+i}u_{T+j})=0$，因此累计百分比对数收益率的条件方差为$\sum_{j=1}^{k}H_j$，未乘100的对数价格变化方差为$10^{-4}\sum_{j=1}^{k}H_j$。本文实际预测使用固定模型参数，通过模拟路径将收益率累加后转换为价格区间。
+
+\section{结果核对与程序说明}
+分析代码及运行结果包含在随论文提交的Notebook中。Notebook读取Brent和WTI数据CSV，生成描述统计、ADF检验、模型比较、逐期预测及未来价格情景结果。随机种子为20261112，未来价格模拟路径数为30000。Notebook内含阶数敏感性与残差诊断所需代码，不依赖其他本地Python源文件。
+
+\section{阶数敏感性与残差检验明细}\label{sec:audit}
+本附录仅使用训练样本。ARIMA九种组合在同一序列上估计；VAR各阶因变量使用共同区间，准则值只在同一模型族内部比较。详细数值同时另附CSV，正文保留解释与诊断摘要。
+\input{generated/arima_orders}
+\input{generated/var_orders}
+
+单序列诊断均保留7955个残差。ARIMA的LB自由度为$m-3$，VAR中Brent分量与GARCH的单序列LB仅作$m$自由度近似筛查。ARCH-LM的$d$分别取ARIMA的3、VAR方程滞后系数数目4、GARCH的0，具体统计量与自由度另见CSV。VAR多元端口检验使用原模型完整残差和软件的小样本修正，自由度为$2^2(20-2)=72$；它与单变量筛查不是同一种检验，且在异方差下同样属于常规近似。
+
+\input{generated/diagnostics_full}
+\FloatBarrier
+正态性检验使用$\mathrm{JB}=n[S^2/6+(K-3)^2/24]$，其中$S$为样本偏度，$K$为普通峰度，按常规$\chi_2^2$参考分布计算。GARCH标准化残差在所查滞后处不拒绝相关性检验，但拒绝正态性，两个结论并不矛盾。
+\FloatBarrier
+\end{document}

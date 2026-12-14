@@ -1,0 +1,80 @@
+% !TeX program = xelatex
+% 仅收录教师课件中书本未覆盖或讲解明显更完整的补充内容。
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[margin=22mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{graphicx,array,booktabs,longtable,tabularx,multirow}
+\usepackage{enumitem,xcolor,setspace,needspace,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\usepackage{caption,float,placeins}
+\usepackage[unicode,hidelinks]{hyperref}
+\setmainfont{DejaVu Serif}
+\xeCJKsetup{CJKmath=true}
+\definecolor{sourcegray}{HTML}{626A75}
+\definecolor{insertblue}{HTML}{245A82}
+\definecolor{notebg}{HTML}{F3F6F8}
+\definecolor{noteborder}{HTML}{B8C7D1}
+\hypersetup{pdftitle={时间序列分析：教师课件补充讲义},pdfsubject={仅收录书本未覆盖或教师课件讲解更完整的内容},bookmarksopen=true,bookmarksopenlevel=1,bookmarksdepth=3}
+\setstretch{1.065}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=2em}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+\ctexset{section={format=\Large\bfseries,beforeskip=13pt,afterskip=8pt},subsection={format=\large\bfseries,beforeskip=9pt,afterskip=6pt},subsubsection={format=\normalsize\bfseries,beforeskip=7pt,afterskip=4pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 时间序列分析｜教师课件补充讲义}
+\fancyhead[R]{\small 仅收录补充内容}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\SourcePage}[1]{\par\addvspace{5pt}\Needspace{3\baselineskip}\phantomsection\noindent{\color{sourcegray}\scriptsize 教师课件来源：#1}\par\nobreak\vspace{1pt}}
+\newcommand{\InsertAt}[1]{\par\noindent{\color{insertblue}\small\bfseries 建议插入位置：#1}\par\smallskip}
+\newcommand{\TeacherNote}[1]{\begin{quote}\small\color{sourcegray}#1\end{quote}}
+\newcommand{\CautionNote}[1]{\par\small\noindent\textbf{核对说明：}#1\par\normalsize}
+\newcommand{\Fig}[3]{\begin{center}\includegraphics[width=#3]{figures/#1}\par\vspace{2pt}{\small #2}\end{center}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dif}{\mathop{}\!\mathrm{d}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+
+% 来源标记作用于之后的文字、公式和图表，直到下一标记；标题与位置提示属于整理者。
+\definecolor{headink}{HTML}{18354F}
+\definecolor{originteacher}{HTML}{264B67}
+\definecolor{originadded}{HTML}{825B25}
+\ctexset{section={format=\Large\bfseries\color{headink},beforeskip=15pt,afterskip=8pt},subsection={format=\large\bfseries\color{headink},beforeskip=10pt,afterskip=5pt},subsubsection={format=\normalsize\bfseries,beforeskip=7pt,afterskip=3pt}}
+\captionsetup{font=small,labelfont=bf,justification=centering,skip=4pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\newcommand{\Origin}[2]{\par\Needspace{2\baselineskip}\noindent{\color{#1}\footnotesize\bfseries 【#2】}\enspace\ignorespaces}
+\newcommand{\TeacherText}{\Origin{originteacher}{课件整理}}
+\newcommand{\EditorText}{\Origin{originadded}{整理者补充}}
+\newcommand{\ReviewText}{\Origin{originadded}{公式核对／复算}}
+\newcommand{\MixedText}{\Origin{originteacher}{课件材料＋整理说明}}
+\newcommand{\TeacherOriginal}[2]{\par\Needspace{3\baselineskip}\noindent{\color{originteacher}\footnotesize\bfseries 【老师原话｜#1】}\enspace #2\par}
+\renewcommand{\TeacherNote}[1]{\EditorText #1\par}
+\renewcommand{\CautionNote}[1]{\ReviewText #1\par}
+\renewcommand{\SourcePage}[1]{\par\Needspace{2\baselineskip}\noindent{\color{sourcegray}\footnotesize 教师课件来源：#1}\par\nobreak}
+\renewcommand{\InsertAt}[1]{\par\noindent{\color{sourcegray}\footnotesize【整理者·建议插入位置】#1}\par\smallskip}
+\renewcommand{\Fig}[3]{\begin{figure}[H]\centering\includegraphics[width=#3]{figures/#1}\caption{#2}\end{figure}}
+
+% 新增案例共享图表环境；原图并排，不手工强制分页。
+\newcommand{\PairFig}[3]{\begin{figure}[H]\centering
+\includegraphics[width=.48\linewidth,height=55mm,keepaspectratio]{figures/#1}\hfill
+\includegraphics[width=.48\linewidth,height=55mm,keepaspectratio]{figures/#2}
+\caption{#3}\end{figure}}
+\newcommand{\DiagTables}[2]{\begin{table}[H]\centering\small
+\begin{minipage}[t]{.48\linewidth}\centering
+\textbf{残差白噪声检验}\par\smallskip
+\begin{tabular}{crr}\toprule 滞后&统计量&P值\\\midrule #1\bottomrule\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+\textbf{参数显著性检验}\par\smallskip
+\begin{tabular}{crr}\toprule 参数&统计量&P值\\\midrule #2\bottomrule\end{tabular}
+\end{minipage}
+\end{table}}

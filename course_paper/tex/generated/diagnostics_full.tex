@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\zihao{-5}\linespread{1}\selectfont
+\tablecaption{训练期两组滞后阶数的诊断结果}{Residual diagnostics at lags 10 and 20}{tab:diagnostics-full}
+\begin{tabular}{lrrrrr}
+\toprule
+残差序列 & 阶数 & $p_{\mathrm{LB}}$ & $p_{\mathrm{LB}^2}$ & $p_{\mathrm{ARCH}}$ & $p_{\mathrm{JB}}$ \\
+\midrule
+ARIMA残差 & 10 & $<0.0001$ & $<0.0001$ & $<0.0001$ & $<0.0001$ \\
+ARIMA残差 & 20 & $<0.0001$ & $<0.0001$ & $<0.0001$ & $<0.0001$ \\
+VAR中Brent残差 & 10 & $<0.0001$ & $<0.0001$ & $<0.0001$ & $<0.0001$ \\
+VAR中Brent残差 & 20 & $<0.0001$ & $<0.0001$ & $<0.0001$ & $<0.0001$ \\
+GARCH原始残差 & 10 & $<0.0001$ & $<0.0001$ & $<0.0001$ & $<0.0001$ \\
+GARCH原始残差 & 20 & $<0.0001$ & $<0.0001$ & $<0.0001$ & $<0.0001$ \\
+GARCH标准化残差 & 10 & 0.0669 & 0.6293 & 0.6241 & $<0.0001$ \\
+GARCH标准化残差 & 20 & 0.1837 & 0.9344 & 0.9316 & $<0.0001$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.97\linewidth}\zihao{-5} 注：JB检验零假设为正态分布；极小p值统一报告为小于0.0001。详细统计量与自由度另附CSV。\end{minipage}
+\end{table}

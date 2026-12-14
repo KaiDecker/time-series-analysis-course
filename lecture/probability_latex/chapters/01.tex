@@ -1,0 +1,536 @@
+\section{概 率}
+\SourcePage{2}
+\subsection{基本概念}
+
+\subsubsection{随机试验} 其结果在事先不能确定的试验。
+具有三个特性：
+
+（1）可以在相同的条件下重复进行；
+
+（2）每次试验的结果不止一个，并能事先明确试验的所有可能的结果；
+
+（3）每次试验前不能确定哪个结果会出现。
+%% PAGE 002 END
+
+%% PAGE 003 BEGIN
+\SourcePage{3}
+\subsubsection{样本空间} 随机试验所有可能结果的集合，记为$\Omega$。其中每一个结果，称为样本点。
+
+\subsubsection{随机事件} 样本空间的一个子集$E$。
+%% PAGE 003 END
+
+%% PAGE 004 BEGIN
+\SourcePage{4}
+给出一组随机试验及相应的样本空间
+
+$E_1:$ 投一枚硬币3次，观察正面出现的次数
+\[\Omega_1=\{0,1,2,3\}\quad\longrightarrow\quad\text{有限样本空间}\]
+
+$E_2:$ 观察总机每天9:00$\sim$10:00接到的电话次数
+\[\Omega_2=\{0,1,2,3,\cdots,N\}\]
+
+$E_3:$ 观察某地区每天的最高温度与最低温度
+\[\Omega_3=\{(x,y)\mid T_1\le x\le y\le T_2\}\quad\longrightarrow\quad\text{无限样本空间}\]
+其中$T_1,T_2$分别是该地区的最低与最高温度
+%% PAGE 004 END
+
+%% PAGE 005 BEGIN
+\SourcePage{5}
+\textbf{基本事件}—— 仅由一个样本点组成的子集
+它是随机试验的直接结果,每次试验必定发生且只可能发生一个基本事件
+
+\textbf{随机事件发生}—— 组成随机事件的一个样本点发生
+
+\textbf{必然事件}——全体样本点组成的事件,记为$\Omega$,每次试验必定发生的事件
+
+\textbf{不可能事件}——不包含任何样本点的事件,记为$\phi$,每次试验必定不发生的事件
+%% PAGE 005 END
+
+%% PAGE 006 BEGIN
+\SourcePage{6}
+\BodyHeading{1. 事件的包含}
+$A\subset B$ —— $A$ 包含于$B$
+
+事件$A$ 发生必导致事件$B$ 发生
+\LectureFigure{figures/p006_diagram.pdf}{原课件第6页图示}{.36\linewidth}
+\BodyHeading{2. 事件的相等}
+\[A=B\Longleftrightarrow A\subset B\text{ 且 }B\subset A\]
+%% PAGE 006 END
+
+%% PAGE 007 BEGIN
+\SourcePage{7}
+\BodyHeading{3. 事件的并(和)}
+$A\cup B$ 或 $A+B$ —— $A$ 与$B$ 的和事件
+
+$A\cup B$ 发生
+
+事件$A$与事件$B$ 至少有一个发生
+\LectureFigure{figures/p007_diagram.pdf}{原课件第7页图示}{.36\linewidth}
+\[A_1,A_2,\cdots,A_n\text{ 的和事件—— }\bigcup_{i=1}^n A_i\]
+\[A_1,A_2,\cdots,A_n,\cdots\text{ 的和事件—— }\bigcup_{i=1}^\infty A_i\]
+%% PAGE 007 END
+
+%% PAGE 008 BEGIN
+\SourcePage{8}
+\BodyHeading{4. 事件的交(积)}
+$A\cap B$ 或$AB$ —— $A$ 与$B$ 的积事件
+
+$A\cap B$ 发生
+
+事件$A$与事件$B$ 同时发生
+\LectureFigure{figures/p008_diagram.pdf}{原课件第8页图示}{.36\linewidth}
+\[A_1,A_2,\cdots,A_n\text{ 的积事件—— }\bigcap_{i=1}^n A_i\]
+\[A_1,A_2,\cdots,A_n,\cdots\text{ 的积事件—— }\bigcap_{i=1}^\infty A_i\]
+%% PAGE 008 END
+
+%% PAGE 009 BEGIN
+\SourcePage{9}
+\BodyHeading{5. 事件的差}
+$A-B$ —— $A$ 与$B$ 的差事件
+
+$A-B$ 发生
+
+事件$A$ 发生，但事件$B$ 不发生
+\LectureFigure{figures/p009_diagram.pdf}{原课件第9页图示}{.36\linewidth}
+%% PAGE 009 END
+
+%% PAGE 010 BEGIN
+\SourcePage{10}
+\BodyHeading{6. 事件的互斥(互不相容)}
+$AB=\varnothing$ —— $A$ 与$B$ 互斥
+
+$\Longleftrightarrow A$、$B$不可能同时发生
+\LectureFigure{figures/p010_diagram.pdf}{原课件第10页图示}{.36\linewidth}
+\[A_1,A_2,\cdots,A_n\text{ 两两互斥}\]
+\[\Longleftrightarrow A_iA_j=\varnothing,\ i\ne j,\ i,j=1,2,\cdots,n\]
+\begin{KeepBlock}
+\[A_1,A_2,\cdots,A_n,\cdots\text{ 两两互斥}\]
+\[\Longleftrightarrow A_iA_j=\varnothing,\ i\ne j,\ i,j=1,2,\cdots\]
+\end{KeepBlock}
+%% PAGE 010 END
+
+%% PAGE 011 BEGIN
+\SourcePage{11}
+\BodyHeading{7. 事件的对立}
+$AB=\varnothing,\ A\cup B=\Omega$ —— $A$ 与$B$ 互相对立
+
+$\Longleftrightarrow$ 每次试验$A$、$B$中有且只有一个发生
+\LectureFigure{figures/p011_diagram.pdf}{原课件第11页图示}{.36\linewidth}
+称$B$ 为$A$的对立事件(or逆事件)，记为
+\[B=\overline A\]
+注意：“$A$与$B$ 互相对立”与“$A$ 与$B$ 互斥”是不同的概念
+%% PAGE 011 END
+
+%% PAGE 012 BEGIN
+\SourcePage{12}
+\BodyHeading{运算律}
+\[\substack{\text{事件}\\\text{运算}}\quad\overset{\text{对应}}{\longleftrightarrow}\quad\substack{\text{集合}\\\text{运算}}\]
+\textbf{吸收律}
+\[\begin{gathered}
+A\cup\Omega=\Omega\qquad A\cap\Omega=A\\
+A\cup\varnothing=A\qquad A\cap\varnothing=\varnothing\\
+A\cup(AB)=A\qquad A\cap(A\cup B)=A
+\end{gathered}\]
+\textbf{重余律}
+\[\overline{\overline A}=A\]
+\textbf{幂等律}
+\[A\cup A=A\qquad A\cap A=A\]
+\textbf{差化积}
+\[A-B=A\overline B=A-(AB)\]
+%% PAGE 012 END
+
+%% PAGE 013 BEGIN
+\SourcePage{13}
+\textbf{交换律}
+\[A\cup B=B\cup A\qquad AB=BA\]
+\begin{KeepBlock}
+\textbf{结合律}
+\[(A\cup B)\cup C=A\cup(B\cup C)\]
+\[(AB)C=A(BC)\]
+\end{KeepBlock}
+\textbf{分配律}
+\[(A\cup B)\cap C=(A\cap C)\cup(B\cap C)\]
+\[A\cup(BC)=(A\cup B)(A\cup C)\]
+\textbf{反演律}
+\[\overline{A\cup B}=\overline A\,\overline B\qquad\overline{AB}=\overline A\cup\overline B\]
+\[\overline{\bigcup_{i=1}^n A_i}=\bigcap_{i=1}^n\overline{A_i}\qquad\overline{\bigcap_{i=1}^n A_i}=\bigcup_{i=1}^n\overline{A_i}\]
+运算顺序：逆交并差，括号优先
+%% PAGE 013 END
+
+%% PAGE 014 BEGIN
+\SourcePage{14}
+\BodyHeading{分配律图示}
+\[A\cup(BC)=(A\cup B)(A\cup C)\]
+\begin{center}
+\includegraphics[width=.46\linewidth]{figures/p014_diagram_top.pdf}\hfill
+\includegraphics[width=.46\linewidth]{figures/p014_diagram_bottom.pdf}
+\end{center}
+%% PAGE 014 END
+
+%% PAGE 015 BEGIN
+\SourcePage{15}
+\subsubsection{概率}
+历史上概率的三次定义
+
+① 古典定义 —— 概率的最初定义
+
+② 统计定义 —— 基于频率的定义
+
+③ 公理化定义 —— 1930年后由前苏联数学家柯尔莫哥洛夫给出
+%% PAGE 015 END
+
+%% PAGE 016 BEGIN
+\SourcePage{16}
+\BodyHeading{频率}
+设在$n$ 次试验中，事件$A$ 发生了$m$ 次，则称
+\[f_n=\frac mn\]
+为事件$A$ 发生的频率
+%% PAGE 016 END
+
+%% PAGE 017 BEGIN
+\SourcePage{17}
+\BodyHeading{频率的性质}
+\[0\le f_n(A)\le1\qquad\text{非负性}\]
+\[f_n(\Omega)=1\qquad\text{归一性}\]
+事件$A,B$互斥，则
+\[f_n(A\cup B)=f_n(A)+f_n(B)\qquad\text{可加性}\]
+可推广到有限个两两互斥事件的和事件
+\[\lim_{n\to\infty}f_n(A)=\underbrace{P(A)}_{\text{某一定数}}\qquad\text{稳定性}\]
+%% PAGE 017 END
+
+%% PAGE 018 BEGIN
+\SourcePage{18}
+\BodyHeading{频率稳定性的实例}
+\textbf{蒲丰( Buffon )投币}
+
+投一枚硬币观察正面向上的次数
+\[n=4040,\quad n_H=2048,\quad f_n(H)=0.5069\]
+\textbf{皮尔森( Pearson ) 投币}
+\[n=12000,\quad n_H=6019,\quad f_n(H)=0.5016\]
+\[n=24000,\quad n_H=12012,\quad f_n(H)=0.5005\]
+%% PAGE 018 END
+
+%% PAGE 019 BEGIN
+\SourcePage{19}
+例Dewey G. 统计了约438023个英语单词中各字母出现的频率, 发现各字母出现的频率不同：
+\begin{center}
+\begin{tabular}{llll}
+A: 0.0788 & B: 0.0156 & C: 0.0268 & D: 0.0389\\
+E: 0.1268 & F: 0.0256 & G: 0.0187 & H: 0.0573\\
+I: 0.0707 & J: 0.0010 & K: 0.0060 & L: 0.0394\\
+M: 0.0244 & N: 0.0706 & O: 0.0776 & P: 0.0186\\
+Q: 0.0009 & R: 0.0594 & S: 0.0634 & T: 0.0987\\
+U: 0.0280 & V: 0.0102 & W: 0.0214 & X: 0.0016\\
+Y: 0.0202 & Z: 0.0006 & &
+\end{tabular}
+\end{center}
+%% PAGE 019 END
+
+%% PAGE 020 BEGIN
+\begin{KeepBlock}
+\SourcePage{20}
+\BodyHeading{频率的应用}
+当试验次数较大时有
+\[\text{事件发生的概率}\approx\text{事件发生的频率}\]
+根据如下百年统计资料可得世界每年发生大地震的概率
+\end{KeepBlock}
+%% PAGE 020 END
+
+%% PAGE 021 BEGIN
+\SourcePage{21}
+\BodyHeading{近百年世界重大地震}
+“重大”的标准
+
+①震级7 级左右
+
+②死亡5000人以上
+\begin{center}
+\begin{tabular}{llll}
+时间 & 地点 & 级别 & 死亡\\\hline
+1905.04.04 & 克什米尔地区 & 8.0 & 88万\\
+1906.08.17 & 智利瓦尔帕莱索港地区 & 8.4 & 2\\
+1917.01.20 & 印度尼西亚巴厘岛 & & 1.5万\\
+1920.12.16 & 中国甘肃 & 8.6 & 10万\\
+1923.09.01 & 日本关东地区 & 7.9 & 14.2万\\
+1935.05.30 & 巴基斯坦基达地区 & 7.5 & 5万
+\end{tabular}
+\end{center}
+%% PAGE 021 END
+
+%% PAGE 022 BEGIN
+\SourcePage{22}
+\begin{center}
+\begin{tabular}{llll}
+时间 & 地点 & 级别 & 死亡\\\hline
+1948.06.28 & 日本福井地区 & 7.3 & 0.51万\\
+1970.01.05 & 中国云南 & 7.7 & 1万\\
+1976.07.28 & 中国河北省唐山 & 7.8 & 24.2\\
+1978.09.16 & 伊朗塔巴斯镇地区 & 7.9 & 1.5\\
+1995.01.17 & 日本阪神工业区 & 7.2 & 0.6万\\
+1999.08.17 & 土耳其伊兹米特市 & 7.4 & 1.7万\\
+2003.12.26 & 伊朗克尔曼省 & 6.8 & 3万\\
+2004.12.26 & 印尼苏门答腊岛附近海域 & 9.0 & 15万
+\end{tabular}
+\end{center}
+世界每年发生大地震概率约为14\%
+%% PAGE 022 END
+
+%% PAGE 023 BEGIN
+\SourcePage{23}
+\BodyHeading{概率的定义}
+\textbf{概率的统计定义}
+
+在相同条件下重复进行的$n$ 次试验中, 事件$A$ 发生的频率稳定地在某一常数$p$ 附近摆动, 且随$n$ 越大摆动幅度越小, 则称$p$ 为事件$A$ 的概率, 记作$P(A)$.
+%% PAGE 023 END
+
+%% PAGE 024 BEGIN
+\SourcePage{24}
+\BodyHeading{概率的公理化定义}
+概率的公理化理论由前苏联数学家柯尔莫哥洛夫(A.H.Колмогоров)1933年建立.
+
+对样本空间$\Omega$的每一个事件$E$，都有一实数$P$（$E$）与之对应，且满足：
+
+（1）$0\le P$（$E$）$\le1$\qquad （2）$P$（$\Omega$）$=1$
+
+（3）对两两互不相容的事件序列 $E_1,E_2,\cdots$
+\[P\Bigl(\bigcup_{i=1}^\infty E_i\Bigr)=\sum_{i=1}^\infty P(E_i)\]
+则称$P$（$E$）为事件$E$的概率。
+%% PAGE 024 END
+
+%% PAGE 025 BEGIN
+\SourcePage{25}
+\subsection{概率的性质：}
+\textbf{1}\quad $P$（$\phi$）$=0$
+
+\textbf{2}\quad $P$（$E\cup F$）$=P$（$E$）$+P$（$F$）$-P$（$EF$）
+
+\textbf{3}\quad $P(E^c)=1-P(E)$
+
+\textbf{4}\quad 设 $E_1,E_2,\cdots,E_n$ 两两互不相容，则
+\[P\Bigl(\bigcup_{i=1}^n E_i\Bigr)=\sum_{i=1}^n P(E_i)\]
+\textbf{5}\quad 设两两互不相容的事件 $E_1,E_2,\cdots,\ \bigcup_{i=1}^\infty E_i=\Omega$
+
+则对于任意事件$A$，有
+\[P(A)=\sum_{i=1}^\infty P(A\cap E_i)\]
+%% PAGE 025 END
+
+%% PAGE 026 BEGIN
+\begin{KeepBlock}
+\SourcePage{26}
+对任意两个事件$A,B$, 有
+\[P(B-A)=P(B)-P(AB)\]
+\LectureFigure{figures/p026_diagram.pdf}{原课件第26页图示}{.45\linewidth}
+\[B=AB+(B-A)\]
+\[P(B)=P(AB)+P(B-AB)\]
+\end{KeepBlock}
+%% PAGE 026 END
+
+%% PAGE 027 BEGIN
+\SourcePage{27}
+加法公式：对任意两个事件$A,B$, 有
+\[P(A\cup B)=P(A)+P(B)-P(AB)\]
+\[P(A\cup B)\le P(A)+P(B)\]
+推广：
+\[\begin{aligned}
+P(A\cup B\cup C)={}&P(A)+P(B)+P(C)\\
+&-P(AB)-P(AC)-P(BC)\\
+&+P(ABC)
+\end{aligned}\]
+%% PAGE 027 END
+
+%% PAGE 028 BEGIN
+\SourcePage{28}
+一般：
+\[\begin{aligned}
+P\Bigl(\bigcup_{i=1}^n A_i\Bigr)={}&\sum_{i=1}^nP(A_i)-\sum_{1\le i<j\le n}P(A_iA_j)+\\
+&+\sum_{1\le i<j<k\le n}^{n}P(A_iA_jA_k)+\cdots+(-1)^{n-1}P(A_1A_2\cdots A_n)
+\end{aligned}\]
+右端共有 $2^n-1$ 项.
+%% PAGE 028 END
+
+% REVISION P-01: 容斥公式多余加号与三重和上限误植。
+\begin{LectureEdit}{修正}{28}
+原课件在三重交集项前重复写了加号，且三重求和的上标多了一个 $n$。
+规范的容斥公式为
+\[
+P\left(\bigcup_{i=1}^n A_i\right)
+=\sum_{\varnothing\ne J\subseteq\{1,\ldots,n\}}
+(-1)^{|J|-1}P\left(\bigcap_{j\in J}A_j\right).
+\]
+特别地，前三层为
+\[
+\sum_iP(A_i)-\sum_{i<j}P(A_i\cap A_j)
++\sum_{i<j<k}P(A_i\cap A_j\cap A_k)-\cdots.
+\]
+由包含 $n$ 个指标的非空子集共有 $2^n-1$ 个，得原文所述项数。
+\end{LectureEdit}
+
+%% PAGE 034 BEGIN
+\begin{KeepBlock}
+\SourcePage{34}
+\subsection{概率的连续性}
+\subsubsection{极限事件}\quad 对于事件 $E_1，E_2，\cdots，$
+
+若 $E_n\subset E_{n+1}\quad n\ge1$ 则称事件序列 $\{E_n，n\ge1\}$ 递增，
+
+若 $E_n\supset E_{n+1}\quad n\ge1$ 则称事件序列 $\{E_n，n\ge1\}$ 递减。
+
+这样可定义一个新的事件，记为 $\displaystyle\lim_{n\to\infty}E_n$
+\[
+\lim_{n\to\infty}E_n=\bigcup_{i=1}^{\infty}E_i
+\qquad E_n\subset E_{n+1}\quad n\ge1
+\]
+\[
+\lim_{n\to\infty}E_n=\bigcap_{i=1}^{\infty}E_i
+\qquad E_n\supset E_{n+1}\quad n\ge1
+\]
+\end{KeepBlock}
+%% PAGE 034 END
+
+%% PAGE 035 BEGIN
+\SourcePage{35}
+\subsubsection{连续性定理}
+\textbf{定理1}\quad 若 $\{E_n，n\ge1\}$ 是递增的或递减的事件序列，
+
+则
+\[
+\lim_{n\to\infty}P(E_n)=P\left(\lim_{n\to\infty}E_n\right)
+\]
+\textbf{证明}\quad 设 $\{E_n，n\ge1\}$ 是递增序列，并定义事件 $F_n$：
+\[
+F_1=E_1\qquad
+F_n=E_n\left(\bigcup_{i=1}^{n-1}E_i\right)^c=E_nE_{n-1}^{c}\qquad n>1
+\]
+即 $F_n$ 由包含在 $E_n$ 中但不在任何前面的 $E_i$（$i<n$）中的点组成。
+\LectureFigure{figures/p035_nested_events.pdf}{原课件第35页图示}{0.34\linewidth}
+%% PAGE 035 END
+
+%% PAGE 036 BEGIN
+\SourcePage{36}
+容易验证 $F_n$（$n\ge1$）是互不相交的事件，且满足
+\[
+\bigcup_{i=1}^{\infty}F_i=\bigcup_{i=1}^{\infty}E_i
+\quad\text{和}\quad
+\bigcup_{i=1}^{n}F_i=\bigcup_{i=1}^{n}E_i
+\]
+于是
+\[
+\begin{aligned}
+P\left(\bigcup_{i=1}^{\infty}E_i\right)
+&=P\left(\bigcup_{i=1}^{\infty}F_i\right)
+=\sum_{i=1}^{\infty}P(F_i)
+=\lim_{n\to\infty}\sum_{i=1}^{n}P(F_i)\\
+&=\lim_{n\to\infty}P\left(\bigcup_{i=1}^{n}F_i\right)
+=\lim_{n\to\infty}P\left(\bigcup_{i=1}^{n}E_i\right)
+=\lim_{n\to\infty}P(E_n)
+\end{aligned}
+\]
+%% PAGE 036 END
+
+%% PAGE 037 BEGIN
+\begin{KeepBlock}
+\SourcePage{37}
+\subsection{条件概率}
+\subsubsection{定义}
+
+设 $E$ 为随机试验，$\Omega$ 为其样本空间，$A、B$ 为任意两个事件，若 $P(A)>0$
+
+则称
+\[
+P(B\mid A)=\frac{P(AB)}{P(A)}
+\]
+为事件 $A$ 出现的情况下，事件 $B$ 的条件概率，或简称事件 $B$ 关于事件 $A$ 的条件概率。
+\end{KeepBlock}
+%% PAGE 037 END
+
+%% PAGE 038 BEGIN
+\SourcePage{38}
+\subsubsection{基本公式}
+\textbf{定理2（乘法公式）}
+
+假设 $A_1，A_2，\cdots，A_n$ 为任意 $n$ 个事件（$n\ge2$），
+
+若 $P(A_1A_2\cdots A_n)>0$
+
+则
+\[
+\begin{aligned}
+P(A_1A_2\cdots A_n)
+&=P(A_1)P(A_2\mid A_1)P(A_3\mid A_1A_2)\cdots\\
+&\qquad P(A_n\mid A_1A_2\cdots A_{n-1})
+\end{aligned}
+\]
+%% PAGE 038 END
+
+%% PAGE 039 BEGIN
+\SourcePage{39}
+\textbf{定理3（全概率公式与贝叶斯公式）}
+
+设事件 $B_1，B_2，\cdots，B_n$ 两两互不相容，$\displaystyle\bigcup_{i=1}^{n}B_i=\Omega$
+\[
+P(B_i)>0\qquad i=1，2，\cdots，n
+\]
+则（1）对任意事件 $A$，有
+\[
+P(A)=\sum_{i=1}^{n}P(B_i)P(A\mid B_i)
+\]
+（2）对任意事件 $A$，若 $P(A)>0$，有
+\[
+P(B_i\mid A)=\frac{P(B_i)P(A\mid B_i)}{\displaystyle\sum_{i=1}^{n}P(B_i)P(A\mid B_i)}
+\]
+%% PAGE 039 END
+
+%% PAGE 040 BEGIN
+\begin{KeepBlock}
+\SourcePage{40}
+\subsection{独立性}
+\subsubsection{定义}
+
+\textbf{两个}\quad 如果事件 $A，B$ 满足
+\[
+P(AB)=P(A)P(B)
+\]
+则称事件 $A，B$ 相互独立。
+
+\textbf{$n$个}\quad 设 $A_1，A_2，\cdots，A_n$ 是 $n$ 个事件，如果对于任意
+\[
+s\quad(2\le s\le n)\quad\text{和}\quad1\le i_1<i_2<\cdots<i_s\le n，\quad\text{有}
+\]
+\[
+P(A_{i_1}A_{i_2}\cdots A_{i_s})=P(A_{i_1})P(A_{i_2})\cdots P(A_{i_s})
+\]
+则称事件 $A_1，A_2，\cdots，A_n$ 相互独立。
+\end{KeepBlock}
+%% PAGE 040 END
+
+%% PAGE 041 BEGIN
+\SourcePage{41}
+\subsubsection{独立性的性质}
+\textbf{定理4}\quad 若事件 $A，B$ 相互独立，则 $A$ 与 $\overline B$；$\overline A$ 与 $B$；$\overline A$ 与 $\overline B$ 分别也相互独立.
+
+\textbf{定理5}\quad 设事件 $A_1，A_2，\cdots，A_n$ 相互独立，若其中任意 $m$（$1\le m\le n$）个事件相应地换成它们的对立事件，则所得的 $n$ 个事件仍然相互独立。
+
+\textbf{推论}\quad 若事件 $A_1，A_2，\cdots，A_n$ 相互独立，则
+\[
+P\left(\bigcup_{i=1}^{n}A_i\right)=1-\prod_{i=1}^{n}[1-P(A_i)]
+\]
+%% PAGE 041 END
+
+%% PAGE 042 BEGIN
+\SourcePage{42}
+\[
+P\left(\bigcup_{i=1}^{n}A_i\right)=1-\prod_{i=1}^{n}[1-P(A_i)]
+\]
+\textbf{证}
+\[
+\begin{aligned}
+P\left(\bigcup_{i=1}^{n}A_i\right)
+&=1-P\left(\overline{\bigcup_{i=1}^{n}A_i}\right)\\
+&=1-P\left(\bigcap_{i=1}^{n}\overline{A_i}\right)\\
+&=1-\prod_{i=1}^{n}P(\overline{A_i})\\
+&=1-\prod_{i=1}^{n}(1-P(A_i))
+\end{aligned}
+\]
+%% PAGE 042 END
+
+%% PAGE 043 BEGIN

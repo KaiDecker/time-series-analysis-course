@@ -1,0 +1,27 @@
+\subsection{ARMA模型自协方差和自相关函数的直接递推}
+\SourcePage{6.2《平稳时序模型性质》第135--137页}
+\InsertAt{书本第2章ARMA模型自协方差和自相关函数（Green函数展开）之后。}
+\TeacherText 由零均值因果平稳ARMA$(p,q)$模型的一般形式
+\[
+x_t=\sum_{i=1}^p\phi_i x_{t-i}+\varepsilon_t-\sum_{j=1}^q\theta_j\varepsilon_{t-j},
+\]
+用 $x_{t-k}$ 乘两端并取期望，得到
+\begin{align*}
+\gamma_k={}&\phi_1\gamma_{k-1}+\cdots+\phi_p\gamma_{k-p}\\
+&+\E(x_{t-k}\varepsilon_t)-\theta_1\E(x_{t-k}\varepsilon_{t-1})
+-\cdots-\theta_q\E(x_{t-k}\varepsilon_{t-q}).
+\end{align*}
+由于 $\E(x_t\varepsilon_s)=0$（$t<s$），当 $k>i$ 时 $\E(x_{t-k}\varepsilon_{t-i})=0$。于是当 $k>q$ 时，所有含噪声的期望项均为零，故
+\begin{align}
+\boxed{\gamma_k=\phi_1\gamma_{k-1}+\cdots+\phi_p\gamma_{k-p},\quad k>q},\label{eq:arma-cov-rec}\\
+\boxed{\rho_k=\phi_1\rho_{k-1}+\cdots+\phi_p\rho_{k-p},\quad k>q}.\label{eq:arma-acf-rec}
+\end{align}
+\TeacherOriginal{6.2 第137页}{ARMA(p,q)模型的自相关函数滞后q阶后拖尾。}
+\TeacherText 课件将 $k\le q$ 时前 $q$ 项相关系数解释为由AR与MA两部分参数决定，滞后超过 $q$ 阶后则呈由自回归特征根决定的指数衰减或阻尼正弦波衰减。
+\ReviewText 第137页还称滞后超过 $q$ 阶时自相关函数“与移动平均的参数无关”。准确地说，递推关系和衰减模态由AR参数决定，但初始相关系数及模态振幅通常仍取决于MA参数。若 $p=0$，模型退化为MA且在 $q$ 阶截尾；存在公共因子抵消时应先约简。
+\EditorText 以ARMA(1,1)为例，
+\[
+\rho_k=\phi_1\rho_{k-1}\quad(k\ge2),\qquad
+\rho_k=\phi_1^{k-1}\rho_1\quad(k\ge1),
+\]
+其中 $\rho_1=(\phi_1-\theta_1)(1-\phi_1\theta_1)/(1+\theta_1^2-2\phi_1\theta_1)$。因此一般仍需要MA参数才能求出具体ACF数值。手算高阶ACF时可先由低阶方程或Green函数算起始值，再使用递推关系，避免重复计算无穷和。

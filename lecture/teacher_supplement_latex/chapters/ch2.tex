@@ -1,0 +1,129 @@
+\Needspace{7\baselineskip}
+\subsection{AR(2)模型平稳域的参数不等式与图形}
+\SourcePage{6.2《平稳时序模型性质》第11--17页}
+\InsertAt{书本第2章AR模型的平稳性判别部分之后，尤其适合接在特征根判别及相关习题之后。}
+\EditorText
+书本给出了自回归模型通过特征根判断平稳性的通用方法。教师课件进一步把AR(2)的根条件转化为参数平面中的不等式，便于在题目中直接判断参数组合是否落在平稳区域内。
+
+\ReviewText
+考虑中心化AR(2)模型（原课件第11页第二个滞后系数重复写成 $\phi_1$，按模型结构修正为 $\phi_2$）
+\begin{equation}
+  x_t=\phi_1x_{t-1}+\phi_2x_{t-2}+\varepsilon_t,
+  \qquad \varepsilon_t\sim WN(0,\sigma^2).
+  \label{eq:ar2}
+\end{equation}
+其特征方程为
+\[
+  \lambda^2-\phi_1\lambda-\phi_2=0.
+\]
+平稳要求两个特征根都位于单位圆内，即 $|\lambda_1|<1$ 且 $|\lambda_2|<1$。对于AR(2)，可将这一条件写成参数不等式：
+\begin{equation}
+  \boxed{\quad -1<\phi_2<1,\qquad
+  \phi_1+\phi_2<1,\qquad
+  \phi_2-\phi_1<1.\quad}
+  \label{eq:ar2-stable}
+\end{equation}
+\EditorText
+等价地，后两个不等式可合写为 $\phi_2+|\phi_1|<1$。
+
+\Needspace{3\baselineskip}
+\subsubsection{平稳域的几何表示}
+\MixedText
+在 $(\phi_1,\phi_2)$ 平面上，平稳区域是由三条边界围成的三角形，顶点为 $(-2,-1)$、$(2,-1)$ 和 $(0,1)$。特征方程的判别式为 $\phi_1^2+4\phi_2$：
+\begin{itemize}
+  \item $\phi_1^2+4\phi_2>0$ 时，特征根为两个实根；
+  \item $\phi_1^2+4\phi_2=0$ 时，特征根为重根；
+  \item $\phi_1^2+4\phi_2<0$ 时，特征根为一对共轭复根。
+\end{itemize}
+因此，曲线 $\phi_2=-\phi_1^2/4$ 可作为平稳域内部区分实根与共轭复根情形的分界线。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25,>=Stealth]
+  \draw[->] (-2.45,0)--(2.55,0) node[right] {$\phi_1$};
+  \draw[->] (0,-1.35)--(0,1.35) node[above] {$\phi_2$};
+  \fill[blue!10] (-2,-1)--(0,1)--(2,-1)--cycle;
+  \draw[thick,insertblue] (-2,-1)--(0,1)--(2,-1)--cycle;
+  \draw[thick,dashed,red!75!black,domain=-2:2,samples=80] plot (\x,{-\x*\x/4});
+  \node[above left] at (0,1) {$ (0,1)$};
+  \node[below left] at (-2,-1) {$(-2,-1)$};
+  \node[below right] at (2,-1) {$(2,-1)$};
+  \node[red!75!black,above right] at (1.0,-0.25) {$\phi_2=-\phi_1^2/4$};
+  \node at (0,0.58) {实根区};
+  \node at (0,-0.62) {共轭复根区};
+  \node[below] at (0,-1.35) {AR(2)平稳域（示意）};
+\end{tikzpicture}
+\end{center}
+
+\Needspace{3\baselineskip}
+\subsubsection{按特征根与参数区域交叉判断}
+\MixedText
+教师课件给出若干组根值与参数组合，说明根判别与参数域判别应得到一致结论。以下将课件中的参数关系按模型
+$x_t=\phi_1x_{t-1}+\phi_2x_{t-2}+\varepsilon_t$ 统一整理：
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{cX X c}
+\toprule
+\textbf{情形} & \textbf{特征根} & \textbf{参数或判别结果} & \textbf{结论}\\
+\midrule
+(1) & $\lambda_1=0.8$ & AR(1)参数 $\phi=0.8$，满足 $|\phi|<1$ & 平稳\\
+(2) & $\lambda_1=-1.1$ & AR(1)参数 $\phi=-1.1$，不满足 $|\phi|<1$ & 非平稳\\
+(3) & $\lambda_{1,2}=\dfrac{1\pm i}{2}$ & $\phi_1=1,\ \phi_2=-0.5$；$\phi_1+\phi_2=0.5$，$\phi_2-\phi_1=-1.5$ & 平稳\\
+(4) & $\lambda_{1,2}=\dfrac{1\pm\sqrt{3}}{2}$ & $\phi_1=1,\ \phi_2=0.5$；$\phi_1+\phi_2=1.5$，$\phi_2-\phi_1=-0.5$ & 非平稳\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\TeacherNote{例(3)为共轭复根，模长为 $\sqrt{2}/2<1$，故平稳；例(4)中较大的实根绝对值超过1，故非平稳。参数不等式可快速判别，特征根法则更直接地解释平稳性来源。}
+\input{chapters/additions/ar2_acf.tex}
+
+\Needspace{7\baselineskip}
+\subsection{MA(2)模型的可逆参数区域}
+\SourcePage{6.2《平稳时序模型性质》第81--88页}
+\InsertAt{书本第2章MA模型的可逆性判别部分之后，接在“特征根位于单位圆外”的一般条件之后。}
+\TeacherText
+考虑教师课件采用的MA(2)符号约定：
+\begin{equation}
+  x_t=\varepsilon_t-\theta_1\varepsilon_{t-1}-\theta_2\varepsilon_{t-2},
+  \qquad \Theta(B)=1-\theta_1B-\theta_2B^2.
+  \label{eq:ma2}
+\end{equation}
+\ReviewText
+有限阶MA模型总是平稳的；这里需要进一步判断的是\textbf{可逆性}。可逆要求移动平均系数多项式 $\Theta(B)=0$ 的根都位于单位圆外。
+
+\TeacherText
+对MA(2)，可逆条件可转化为与AR(2)平稳域相同形式的参数不等式：
+\begin{equation}
+  \boxed{\quad -1<\theta_2<1,\qquad
+  \theta_1+\theta_2<1,\qquad
+  \theta_2-\theta_1<1.\quad}
+  \label{eq:ma2-invert}
+\end{equation}
+\MixedText
+因此，在 $(\theta_1,\theta_2)$ 参数平面中，可逆区域同样是顶点为 $(-2,-1)$、$(0,1)$、$(2,-1)$ 的三角形。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \draw[->] (-2.45,0)--(2.55,0) node[right] {$\theta_1$};
+  \draw[->] (0,-1.35)--(0,1.35) node[above] {$\theta_2$};
+  \fill[green!10] (-2,-1)--(0,1)--(2,-1)--cycle;
+  \draw[thick,insertblue] (-2,-1)--(0,1)--(2,-1)--cycle;
+  \node[above left] at (0,1) {$(0,1)$};
+  \node[below left] at (-2,-1) {$(-2,-1)$};
+  \node[below right] at (2,-1) {$(2,-1)$};
+  \node at (0,0.25) {MA(2)可逆域};
+  \node[below] at (0,-1.35) {参数平面（示意）};
+\end{tikzpicture}
+\end{center}
+
+\TeacherNote{上述不等式依赖于式\eqref{eq:ma2}中的负号约定。若教材或题目把MA(2)写成 $x_t=\varepsilon_t+\theta_1\varepsilon_{t-1}+\theta_2\varepsilon_{t-2}$，应先统一系数符号，再使用参数区域，不能直接照搬。}
+\TeacherText
+对于高阶MA($q$)过程，教师课件还给出一个基本必要条件：
+\[
+  \theta_1+\theta_2+\cdots+\theta_q<1.
+\]
+\EditorText
+该条件只是必要条件之一，并不能单独保证可逆；完整判断仍需检查移动平均系数多项式 $\Theta(B)$ 的全部根是否位于单位圆外。
+
+\CautionNote{教师课件在MA(2)部分有一处文字把“MA过程总是平稳”误写成“AR过程总是平稳”。本节按有限阶MA过程的性质整理为“MA(2)总是平稳”，并将可逆性与平稳性区分。}
+
+\input{chapters/additions/arma_acf.tex}

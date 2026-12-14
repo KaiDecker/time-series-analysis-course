@@ -1,0 +1,70 @@
+\subsection{教师课件的平稳模型建模实例}
+\SourcePage{6.3《平稳时序建模》第20--31、57--59、65--69、73--78、86页}
+\InsertAt{书本第3章模型识别、参数估计、诊断检验和模型优化之后。以下集中保留老师的不同数据实例。}
+\EditorText 书本已有相同的建模理论，此处仅收录教师使用的例题、相关图、拟合方程和检验结果，不再重复参数估计的一般推导。原课件没有提供全部逐期数据或程序输出，因此下列拟合参数和检验数值为课件结果的转写，而非重新拟合所得。
+
+\subsubsection{例2.5续：北京市城乡居民定期储蓄比例（AR(1)）}
+\SourcePage{6.3 第20--23、57、65、67页}
+\TeacherText 对1950--1998年北京市城乡居民定期储蓄比例序列选择合适的ARMA模型。样本ACF在3阶以后全部衰减到两倍标准差以内，但衰减过程相当连续、缓慢，视为拖尾；样本PACF只有第1阶显著超过两倍标准差界限，之后突然衰减至零附近，视为1阶截尾。故考虑AR(1)。
+\TeacherText
+\PairFig{src_63_21_1.png}{src_63_22_1.png}{例2.5：课件原样本ACF、PACF（第21、22页）。}
+\TeacherText 极大似然估计所得模型为
+\[
+x_t=25.17+0.69x_{t-1}+\varepsilon_t,\qquad \widehat\sigma_\varepsilon^2=16.17.
+\]
+课件的残差白噪声检验结果和参数显著性检验结果如下。
+\DiagTables{6&5.83&0.3229\\12&10.28&0.5050\\18&11.38&0.8361\\}{均值&46.12&$<0.0001$\\$\phi_1$&6.72&$<0.0001$\\}
+\TeacherText 拟合模型显著有效，均值和自回归系数均显著。
+\EditorText 按5\%显著性水平，所列LB检验均不拒绝残差不相关的原假设；$|0.69|<1$，拟合的因果AR(1)平稳。截距25.17与总体均值不是同一量；模型均值为 $25.17/(1-0.69)\approx81.19$（系数已取近似值）。
+
+\subsubsection{例3.8：美国科罗拉多州某加油站OVERSHORTS序列（MA(1)）}
+\SourcePage{6.3 第24--27、58、68页}
+\TeacherText 连续57天的OVERSHORTS序列见图。ACF除1阶外其余阶数均在两倍标准差界限内波动，呈1阶截尾；PACF呈非截尾形态。根据两者性质选择MA(1)。
+\TeacherText
+\Fig{src_63_24_1.png}{例3.8的OVERSHORTS时序图（第24页原图）。}{0.58\linewidth}
+\PairFig{src_63_25_1.png}{src_63_26_1.png}{例3.8：课件原样本ACF、PACF（第25、26页）。}
+\TeacherText 采用条件最小二乘法估计参数，得到
+\[
+x_t=-4.40351+(1-0.82303B)\varepsilon_t,
+\qquad \widehat\sigma_\varepsilon^2=2178.929.
+\]
+\DiagTables{6&3.15&0.6772\\12&9.05&0.6171\\}{均值&$-3.75$&$<0.0004$\\$\theta_1$&10.60&$<0.0001$\\}
+\TeacherText 课件结论为模型显著有效，两个参数均显著。
+\EditorText $|\theta_1|<1$，模型可逆，有限阶MA模型平稳。表中统计量和P值采用课件原报告；不由截尾图单独断言模型唯一。
+
+\subsubsection{例3.9：全球地表平均温度改变值的差分序列（ARMA(1,1)）}
+\SourcePage{6.3 第28--31、59、69页}
+\TeacherText 对1880--1985年全球地表平均温度改变值差分序列拟合模型。样本ACF、PACF均显示非截尾性质，因此先尝试ARMA(1,1)。
+\TeacherText
+\Fig{src_63_28_1.png}{例3.9的差分序列时序图（第28页原图）。}{0.58\linewidth}
+\PairFig{src_63_29_1.png}{src_63_30_1.png}{例3.9：课件原样本ACF、PACF（第29、30页）。}
+\TeacherText 采用条件最小二乘法，得到
+\[
+x_t=0.003+0.407x_{t-1}+\varepsilon_t-0.9\varepsilon_{t-1},
+\qquad \widehat\sigma_\varepsilon^2=0.016.
+\]
+\DiagTables{6&5.28&0.2595\\12&10.30&0.4247\\}{$\theta_1$&16.34&$<0.0001$\\$\phi_1$&3.5&0.0007\\}
+\TeacherText 课件结论：拟合模型显著有效，两个动态系数显著。
+\EditorText $|0.407|<1$ 且 $|0.9|<1$，拟合模型满足因果平稳和可逆条件。该方程中的 $x_t$ 已经是例题指定的差分序列，不能将拟合方程直接当作原温度水平的模型。
+
+\subsubsection{例3.13：化学序列的两个有效候选模型比较}
+\SourcePage{6.3 第73--78、86页}
+\TeacherText 对某化学序列拟合模型。根据ACF的2阶截尾特征，拟合MA(2)：
+\[
+yield_t=51.17301+(1-0.32286B+0.31009B^2)\varepsilon_t.
+\]
+课件报告模型显著有效，三个参数均显著。根据PACF的1阶截尾特征，另拟合模型
+\[
+yield_t=51.26169+\frac{\varepsilon_t}{1+0.42481B}.
+\]
+课件报告此模型也显著有效，两个参数均显著。
+\ReviewText 第77页文字称第二个模型为MA(1)，但上式分母为AR多项式，且第86页比较表标注为AR(1)。因此第二个候选是AR(1)，不是MA(1)。其中心化AR系数为 $-0.42481$。
+\TeacherText
+\Fig{src_63_73_1.png}{例3.13的化学序列时序图（第73页原图）。}{0.58\linewidth}
+\PairFig{src_63_74_1.png}{src_63_75_1.png}{例3.13：课件原样本ACF、PACF（第74、75页）。}
+\TeacherText 课件第86页给出的准则函数比较：
+\begin{center}\begin{tabular}{lrr}\toprule
+模型&AIC&SBC\\\midrule
+MA(2)&536.4556&543.2011\\AR(1)&535.7896&540.2866\\\bottomrule\end{tabular}\end{center}
+\TeacherOriginal{6.3 第86页}{AR(1)优于MA(2)。}
+\EditorText 两种模型的残差检验均通过时，不表示两者同样优；AIC和SBC均应取较小值，因而此例选择AR(1)。两者不是简单的嵌套模型，不宜直接套用前面的一般F检验公式。

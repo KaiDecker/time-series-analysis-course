@@ -1,0 +1,267 @@
+\section{微分方程预备知识}
+\SourcePage{2}
+\BodyHeading{1. 微分方程及微分方程的阶}
+含有自变量、未知函数以及未知函数的导数或微分的方程叫做微分方程。未知函数是一元函数的微分方程叫做常微分方程；未知函数是多元函数的微分方程叫做偏微分方程。
+
+微分方程中出现的未知函数导数的最高阶数叫做微分方程的阶。这里讨论常微分方程。
+%% PAGE 002 END
+
+%% PAGE 003 BEGIN
+\SourcePage{3}
+\BodyHeading{2. 微分方程的解}
+若将函数代入微分方程使其成为恒等式，则称该函数为方程的一个解。根据是显函数还是隐函数，分别称之为显式解与隐式解；不被通解包含的解称为奇异解。
+
+若解中含有任意常数，当彼此独立的任意常数的个数正好等于微分方程的阶数时，称该解为通解（或一般解）；不含有任意常数而能被通解所包含的解叫做特解。
+\BodyHeading{3. 定解条件}
+用来确定通解中任意常数的条件称为定解条件，最常用的定解条件是初始条件。
+%% PAGE 003 END
+
+%% PAGE 004 BEGIN
+\SourcePage{4}
+\BodyHeading{主要结论}
+\begin{enumerate}[label=\arabic*.]
+\item 如果函数 $y_1$ 与 $y_2$ 是二阶齐次线性方程
+\[
+y''+P(x)y'+Q(x)y=0
+\]
+的两个解，则 $y=C_1y_1+C_2y_2$ 也是它的解，其中 $C_1,C_2$ 是任意常数。
+\item 若 $y_1$ 与 $y_2$ 是上述方程的两个线性无关解，则
+\[
+y=C_1y_1+C_2y_2
+\]
+就是该方程的通解。
+\item 若 $y^*$ 是二阶非齐次线性方程
+\[
+y''+P(x)y'+Q(x)y=f(x)
+\]
+的一个特解，而 $Y$ 是它所对应的齐次方程的通解，则
+\[
+y=y^*+Y
+\]
+就是该非齐次方程的通解。
+\end{enumerate}
+\begin{LectureEdit}{术语修正}{4}
+原页第3条将方程称为“二阶非线性方程”，但所列形式是线性方程且右端为 $f(x)$；按方程结构整理为“二阶非齐次线性方程”。
+\end{LectureEdit}
+%% PAGE 004 END
+
+%% PAGE 005 BEGIN
+\SourcePage{5}
+\BodyHeading{4. 非齐次方程的叠加原理}
+若第3条中的方程右端是几个函数的和，例如
+\[
+f(x)=f_1(x)+f_2(x),
+\]
+且 $y_1^*$ 与 $y_2^*$ 分别为非齐次方程
+\[
+y''+P(x)y'+Q(x)y=f_1(x),
+\qquad
+y''+P(x)y'+Q(x)y=f_2(x)
+\]
+的特解，则
+\[
+y^*=y_1^*+y_2^*
+\]
+就是原方程的特解。对于高阶线性方程，也有与上述定理相对应的定理。
+%% PAGE 005 END
+
+%% PAGE 006 BEGIN
+\SourcePage{6}
+\BodyHeading{5. 可分离变量的方程}
+对方程
+\[
+M_1(x)M_2(y)\,dx+N_1(x)N_2(y)\,dy=0,
+\]
+在 $N_1(x),M_2(y)\ne0$ 的区域内，分离变量并积分得
+\[
+\int\frac{M_1(x)}{N_1(x)}\,dx
+=-\int\frac{N_2(y)}{M_2(y)}\,dy+C.
+\]
+\BodyHeading{6. 齐次方程}
+方程
+\[
+\frac{dy}{dx}=\phi\!\left(\frac{y}{x}\right)
+\]
+令 $u=y/x$，其通解可写为
+\[
+\int\frac{du}{\phi(u)-u}=\ln x+C,
+\qquad u=\frac{y}{x}.
+\]
+%% PAGE 006 END
+
+%% PAGE 007 BEGIN
+\SourcePage{7}
+\BodyHeading{7. 一阶非齐次线性微分方程}
+方程
+\[
+y'+P(x)y=Q(x)
+\]
+的通解为
+\[
+y=e^{-\int P(x)\,dx}
+\left[\int Q(x)e^{\int P(x)\,dx}\,dx+C\right].
+\]
+\BodyHeading{8. 伯努利方程}
+方程
+\[
+y'+P(x)y=Q(x)y^n,\qquad n\ne0,1
+\]
+的通解可写为
+\[
+y^{1-n}=e^{-(1-n)\int P(x)\,dx}
+\left[\int(1-n)Q(x)e^{(1-n)\int P(x)\,dx}\,dx+C\right].
+\]
+\BodyHeading{9. 全微分方程}
+方程
+\[
+P(x,y)\,dx+Q(x,y)\,dy=0,
+\qquad \frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}
+\]
+的通解为 $u(x,y)=C$，其中可取
+\[
+u(x,y)=\int_{x_0}^{x}P(s,y_0)\,ds+\int_{y_0}^{y}Q(x,v)\,dv.
+\]
+%% PAGE 007 END
+
+%% PAGE 008 BEGIN
+\SourcePage{8}
+\BodyHeading{10. 可降阶的高阶方程及其通解}
+\BodyHeading{（1）方程 $y^{(n)}=f(x)$}
+对方程两边连续积分 $n$ 次，便可得到其含有 $n$ 个任意常数的通解。
+\BodyHeading{（2）不显含 $y$ 的二阶方程}
+设方程为
+\[
+y''=f(x,y').
+\]
+令 $y'=p(x)$，则 $y''=dp/dx$，代入方程有
+\[
+p'=f(x,p).
+\]
+积分后解得 $p=\phi(x,C_1)$。再积分
+\[
+\frac{dy}{dx}=\phi(x,C_1),
+\qquad
+y=\int\phi(x,C_1)\,dx+C_2.
+\]
+%% PAGE 008 END
+
+%% PAGE 009 BEGIN
+\SourcePage{9}
+\BodyHeading{（3）不显含 $x$ 的二阶方程}
+设方程为
+\[
+y''=f(y,y').
+\]
+令 $y'=p(y)$，则
+\[
+y''=\frac{dp}{dx}=\frac{dp}{dy}\frac{dy}{dx}=p\frac{dp}{dy}.
+\]
+代入方程有
+\[
+p\frac{dp}{dy}=f(y,p).
+\]
+解之得 $p=\phi(y,C_1)$。再积分
+\[
+\frac{dy}{dx}=\phi(y,C_1),
+\qquad
+\int\frac{dy}{\phi(y,C_1)}=x+C_2.
+\]
+%% PAGE 009 END
+
+%% PAGE 010 BEGIN
+\subsection{常系数线性微分方程}
+\SourcePage{10}
+\BodyHeading{11. 二阶常系数线性方程}
+\BodyHeading{（1）二阶常系数齐次线性方程}
+\[
+y''+py'+qy=0.
+\]
+特征方程为
+\[
+r^2+pr+q=0.
+\]
+其通解按特征根分为以下三种情况：
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.30\linewidth}X}
+\toprule
+特征根 & 微分方程的通解\\
+\midrule
+两个不相等实根 $r_1\ne r_2$ & $y=C_1e^{r_1x}+C_2e^{r_2x}$\\
+两个相等实根 $r_1=r_2$ & $y=(C_1+C_2x)e^{r_1x}$\\
+两个共轭虚根 $r_{1,2}=\alpha\pm\beta i$ & $y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+%% PAGE 010 END
+
+%% PAGE 011 BEGIN
+\SourcePage{11}
+\BodyHeading{（2）$n$ 阶常系数齐次线性方程}
+\[
+y^{(n)}+p_1y^{(n-1)}+p_2y^{(n-2)}+\cdots+p_{n-1}y'+p_ny=0.
+\]
+根据特征方程的根，可按下表写出通解中对应的项。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.32\linewidth}X}
+\toprule
+特征方程的根 & 方程通解中对应的项\\
+\midrule
+单实根 $r$ & $Ce^{rx}$\\
+$k$ 重实根 $r$ & $e^{rx}(C_1+C_2x+\cdots+C_kx^{k-1})$\\
+一对虚根 $r_{1,2}=\alpha\pm\beta i$ & $e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$\\
+一对 $k$ 重虚根 $r_{1,2}=\alpha\pm\beta i$ & $\displaystyle e^{\alpha x}\left[\begin{gathered}(C_1+C_2x+\cdots+C_kx^{k-1})\cos\beta x\\ +(D_1+D_2x+\cdots+D_kx^{k-1})\sin\beta x\end{gathered}\right]$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{LectureEdit}{标题补全}{11}
+原页标题漏写阶数，按紧随其后的 $n$ 阶方程及通解表，整理为“$n$ 阶常系数齐次线性方程”。
+\end{LectureEdit}
+%% PAGE 011 END
+
+%% PAGE 012 BEGIN
+\SourcePage{12}
+\BodyHeading{（3）二阶常系数非齐次线性方程及其特解形式}
+设 $y^*$ 是方程
+\[
+y''+py'+qy=f(x)
+\]
+的一个特解，$Y$ 是其对应齐次方程的通解，则
+\[
+y=y^*+Y
+\]
+是它的通解。下面给出上述非齐次线性方程的特解形式。
+\BodyHeading{（1）$f(x)=e^{\lambda x}P_m(x)$ 型}
+设特征方程 $r^2+pr+q=0$ 的两个根为 $r_1,r_2$，则特解形式为：
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{0.35\linewidth}X}
+\toprule
+条件 & 特解形式\\
+\midrule
+$\lambda\ne r_1,r_2$ & $y^*=Q_m(x)e^{\lambda x}$\\
+$\lambda=r_1,\ \lambda\ne r_2$（单根） & $y^*=xQ_m(x)e^{\lambda x}$\\
+$\lambda=r_1=r_2$（重根） & $y^*=x^2Q_m(x)e^{\lambda x}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+其中 $P_m(x)$、$Q_m(x)$ 均为 $m$ 次多项式。
+%% PAGE 012 END
+
+%% PAGE 013 BEGIN
+\SourcePage{13}
+\BodyHeading{（2）$f(x)=e^{\lambda x}[P_l(x)\cos\omega x+P_n(x)\sin\omega x]$ 型}
+设 $m=\max(l,n)$，特征方程 $r^2+pr+q=0$ 的两个根为 $r_1,r_2$，则：
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{0.42\linewidth}X}
+\toprule
+条件 & 特解形式\\
+\midrule
+$r_{1,2}
+e\lambda\pm\omega i$ & $y^*=e^{\lambda x}[R_m^{(1)}(x)\cos\omega x+R_m^{(2)}(x)\sin\omega x]$\\
+$r_{1,2}=\lambda\pm\omega i$ & $y^*=xe^{\lambda x}[R_m^{(1)}(x)\cos\omega x+R_m^{(2)}(x)\sin\omega x]$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+其中 $R_m^{(1)}(x)$、$R_m^{(2)}(x)$ 均为不超过 $m$ 次的多项式。
+%% PAGE 013 END
+
+%% PAGE 014 BEGIN

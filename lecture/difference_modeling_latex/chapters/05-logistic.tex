@@ -1,0 +1,37 @@
+\section{人口问题的离散 Logistic 模型}
+\SourcePage{22}
+\LectureExample[例4.16]{人口问题的差分方程模型}
+在研究人口或种群数量的实际增长情况时，有时采用离散化的时间变量更为方便。例如，有些种群具有相对较为固定的繁殖期，按时段统计种群数量更接近种群的实际增长方式。人口增长虽无这种特征，但人口普查不可能连续统计，任何方式的普查都只能得到一些离散时刻的人口总量（指较大范围的普查）。这样，如何建立人口问题的离散模型的问题十分自然地提了出来。
+\SourcePage{23}
+\subsection{由微分方程到差分方程}
+建立离散模型的一条直接途径是用差分代替微分。从人口问题的 Logistic 模型
+\[\frac{\mathrm dP}{\mathrm dt}=aP-\bar a P^2=aP\left(1-\frac PN\right),\qquad N=\frac a{\bar a},\]
+可导出一阶差分方程
+\begin{equation}\tag{4.25}\label{eq:logistic}
+P_{t+1}-P_t=aP_t\left(1-\frac{P_t}{N}\right).
+\end{equation}
+式\eqref{eq:logistic}右端的因子 $1-P_t/N$ 常被称为阻尼因子。当 $P_t\ll N$ 时，种群增长接近 Malthus 模型；当 $P_t$ 接近 $N$ 时，这一因子将越来越明显地发挥阻尼作用。若 $P_t<N$，它将使种群增长速度在 $P_t$ 接近 $N$ 时变得越来越慢；若 $P_t>N$，它将使种群呈负增长。
+
+式\eqref{eq:logistic}可改写为
+\begin{equation}\tag{4.26}\label{eq:logistic2}
+P_{t+1}=(a+1)P_t\left(1-\frac{a}{(a+1)N}P_t\right).
+\end{equation}
+记 $b=a+1$，$x_t=aP_t/[(a+1)N]$，于是式\eqref{eq:logistic2}又可改写为
+\begin{equation}\tag{4.27}\label{eq:map}
+x_{t+1}=bx_t(1-x_t)\triangleq f(x_t),\qquad t=0,1,2,\ldots.
+\end{equation}
+\begin{LectureEdit}{公式修正}{23}
+原课件微分方程左边的二次项漏印平方，并误写换元为 $P_{t+1}=a+1$、$x_t=1-aP_t/[(a+1)N]$。按（4.26）及第24页的反变换，正确换元是正文所列形式。
+\end{LectureEdit}
+\SourcePage{24}
+\subsection{平衡点与稳定性}
+虽然式\eqref{eq:map}是一个非线性差分方程，但对确定的初值 $x_0$，其后的 $x_1,x_2,\ldots$ 可利用方程确定的递推关系迭代求出。差分方程有两个平衡点，即 $x^*=0$ 和 $x^*=(b-1)/b$。
+
+类似于微分方程稳定性的讨论，非线性差分方程平衡点的稳定性也可通过对其线性近似方程平衡点稳定性的讨论部分地得到确定（$|\lambda|=1$ 时不能仅靠线性化确定）。例如，对 $x^*=(b-1)/b$，讨论 $x_{t+1}=f(x_t)$ 在 $x^*$ 处的线性近似方程
+\[x_{t+1}=x^*+f'(x^*)(x_t-x^*).\]
+可知当 $|\lambda|=|f'(x^*)|=|2-b|<1$（即 $1<b<3$）时平衡点是局部渐近稳定的。此时对在吸引域内的初值，
+\[P_t=\frac{(a+1)N}{a}x_t\ \longrightarrow\ \frac{(a+1)N}{a}\cdot\frac{b-1}{b}=N.\]
+若 $|\lambda|=|2-b|>1$，则平衡点 $(b-1)/b$ 不稳定。这与连续 Logistic 方程在 $a>0$ 时 $P^*=N$ 为稳定平衡点的情况不同。
+\begin{LectureEdit}{补充推导与条件}{24}
+$f'(x)=b(1-2x)$，在两个平衡点处分别为 $b$ 和 $2-b$。因此 $0<a<2$ 时正平衡点局部渐近稳定；$a>2$ 时不稳定。课件使用的线性化判别只给出局部结论，不保证任意初始人口均趋于 $N$。当 $|f'(x^*)|=1$ 时须进一步分析。
+\end{LectureEdit}

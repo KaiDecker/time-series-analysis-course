@@ -1,0 +1,21 @@
+\subsection{训练期模型诊断}
+先检查估计是否满足模型基本条件。训练期ARIMA(2,0,1)优化收敛，AR与MA滞后多项式根的最小模分别为3.511和2.610，均大于1；VAR(2)的伴随矩阵特征值模均小于1，满足稳定性条件。GARCH优化成功，$\hat\alpha+\hat\beta=\TrainGARCHSum<1$，满足二阶平稳条件。根条件保证递推的基本性质，但不能替代残差诊断。
+
+令$\hat e_t$为估计残差。Ljung--Box检验考察前$m$阶自相关是否同时为零，其统计量为
+\begin{equation}
+Q(m)=n(n+2)\sum_{k=1}^{m}\frac{\hat\rho_k^2}{n-k}.
+\end{equation}
+对ARIMA残差采用自由度$m-p-q$；对VAR系统则补充多元端口检验，不能把一个分量的单变量检验当成整个系统的白噪声检验。波动诊断使用平方残差相关及ARCH-LM辅助回归
+\begin{equation}
+\hat e_t^2=a_0+\sum_{j=1}^{m}a_j\hat e_{t-j}^2+v_t,
+\qquad H_0:a_1=\cdots=a_m=0.
+\end{equation}
+LM统计量采用$(n_m-d)R^2$，其中$n_m$为辅助回归有效样本数，$d$为均值模型的自由度修正，参照$\chi_m^2$分布。GARCH诊断用$\hat z_t=\hat u_t/\sqrt{\hat h_t}$，因为原始残差本就允许条件异方差。单序列诊断统一去掉最初20个训练观测，分别检查10阶和20阶；正文报告20阶摘要。
+\input{generated/diagnostics}
+
+ARIMA和VAR的Brent残差在常规检验下仍存在自相关与明显ARCH效应，说明原均值结构没有充分解释训练样本的动态特征。VAR系统20阶修正端口统计量为$\VARWhiteQ$，自由度$\VARWhiteDF$，$p$值\VARWhiteP，也不支持残差系统已经是白噪声。
+
+\Needspace{7\baselineskip}
+GARCH原始残差存在明显波动依赖，而标准化后，20阶残差LB、平方残差LB和ARCH-LM的$p$值分别为0.1837、0.9344和0.9316，10阶检验也未在5\%水平拒绝。这说明条件方差标准化明显减弱了残差中的波动聚集。不过，标准化残差的Jarque--Bera正态性检验仍有$p<0.0001$。
+
+还需区分二阶平稳与高阶矩条件。正态创新GARCH(1,1)的四阶矩条件为$3\alpha^2+2\alpha\beta+\beta^2<1$，训练估计对应值为$\TrainGARCHFourth>1$。这不否定上述二阶平稳性，但提示厚尾与高阶矩问题；涉及残差平方的常规渐近$p$值应作为诊断线索。诊断显示的异方差与非正态性，也解释了为何本文还需要单独检验样本外区间覆盖率。

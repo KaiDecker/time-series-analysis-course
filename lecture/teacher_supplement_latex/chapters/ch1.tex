@@ -1,0 +1,170 @@
+\Needspace{7\baselineskip}
+\subsection{动态性、系统记忆性与记忆函数}
+\SourcePage{6.1《平稳时序模型》第21--26页}
+\InsertAt{书本第1章关于“从系统意义理解时间序列”或“动态结构分析”的内容之后。}
+\TeacherOriginal{6.1 第21页}{动态性：就是指时间序列各观测值之间的相关性。 从系统的观点看：动态性即指系统的记忆性，也就是某一时刻进入系统的输入对系统后继行为的影响，图示如下：}
+\EditorText
+系统具有动态性，是因为某一时点的输入可能不仅影响当期输出，还可能继续影响后续若干期的输出；这种影响持续多久、衰减多快，体现了系统的记忆性。
+
+\Needspace{3\baselineskip}
+\subsubsection{输入与输出的关系}
+\MixedText
+设 $a_t$ 表示系统在时刻 $t$ 接收到的输入，$x_t$ 表示时刻 $t$ 的输出。系统输入与输出的关系可概括为：
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=2.4cm]
+  \node[draw,rounded corners,minimum width=2.1cm,minimum height=0.85cm] (in) {输入 $a_t$};
+  \node[draw,rounded corners,minimum width=2.6cm,minimum height=1.1cm,right=of in] (sys) {系统（记忆函数）};
+  \node[draw,rounded corners,minimum width=2.3cm,minimum height=0.85cm,right=of sys] (out) {输出 $x_t$};
+  \draw[->,thick] (in)--(sys);
+  \draw[->,thick] (sys)--(out);
+\end{tikzpicture}
+\end{center}
+\TeacherText
+教师课件以打针后当期疼痛或第二天红肿为例，说明系统的输入与输出响应关系：
+\begin{enumerate}[label=（\arabic*）]
+  \item 若输入只在当期产生响应，则可写为 $x_t=\psi_0 a_t$。
+  \item 若输入在下一期才产生响应，则可写为 $x_t=\psi_1 a_{t-1}$。
+  \item 若输入同时影响当期和下一期，则可写为
+  \[
+  x_t=\psi_0a_t+\psi_1a_{t-1}.
+  \]
+  \item 若输入会在多个后续时期持续产生影响，则输出可写成历史输入的加权和：
+  \[
+  x_t=\psi_0a_t+\psi_1a_{t-1}+\psi_2a_{t-2}+\cdots.
+  \]
+\end{enumerate}
+
+\TeacherText
+教师课件用同一组输入序列 $a_t=(0,1,0,0,0)$ 对上述情形作了表格说明：
+\begin{center}
+\small
+\begin{tabular}{c|ccccc}
+\toprule
+时间 $t$ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+输入 $a_t$ & 0 & 1 & 0 & 0 & 0\\
+情形（1）的输出 $x_t$ & 0 & $\psi_0$ & 0 & 0 & 0\\
+情形（2）的输出 $x_t$ & 0 & 0 & $\psi_1$ & 0 & 0\\
+情形（3）的输出 $x_t$ & 0 & $\psi_0$ & $\psi_1$ & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{3\baselineskip}
+\subsubsection{记忆函数}
+\TeacherText
+将系统对不同时滞输入的响应系数记为
+\[
+\{\psi_j:j=0,1,2,\ldots\},
+\]
+则称系数序列 $\{\psi_j\}$ 为系统的\textbf{记忆函数}。在常见的线性表示中，
+\begin{equation}
+  x_t=\sum_{j=0}^{\infty}\psi_j a_{t-j}.
+  \label{eq:memory-function}
+\end{equation}
+其中，$\psi_j$ 表示 $j$ 期以前的输入 $a_{t-j}$ 对当前输出 $x_t$ 的影响大小。
+
+\EditorText
+\begin{itemize}
+  \item 若 $\psi_j=0$（对所有 $j\geq 1$），则过去输入不再影响当前输出，系统没有跨期记忆。
+  \item 若 $\psi_j$ 随 $j$ 增大而逐渐衰减，则越久远的输入对当前输出影响越弱。
+  \item 若较远期的 $\psi_j$ 仍然较大，则系统对过去输入保留较强的记忆。
+\end{itemize}
+
+\TeacherNote{教师课件以“输入—输出响应”引出记忆函数，重点是解释为什么时间序列的历史信息会对当前值产生持续影响。这里保留其概念与表示，不扩展为课件未讲授的系统辨识理论。}
+\Needspace{7\baselineskip}
+\subsection{非参数游程检验：用符号序列辅助判断平稳性}
+\SourcePage{7.2.1《非平稳序列的确定性分析》第12--27页}
+\InsertAt{书本第1章关于平稳性图检验、白噪声检验或数据预处理的内容之后，作为一种非参数辅助检验方法。}
+\input{chapters/additions/nonparametric.tex}
+
+\Needspace{3\baselineskip}
+\subsubsection{游程的定义与检验思想}
+\MixedText
+对时间序列 $\{x_t\}$，先计算样本均值 $\bar{x}$，再把每个观测值转换为符号：
+\[
+s_t=\begin{cases}
++,&x_t\geq\bar{x},\\
+-,&x_t<\bar{x}.
+\end{cases}
+\]
+\TeacherText 由此得到一个由“$+$”和“$-$”组成的符号序列。一个游程（run）是指一段连续且符号相同的符号串，其前后相邻的符号不同，或位于序列的开头、结尾。
+\EditorText
+例如，符号序列
+\[
+++\;---\;++\;-
+\]
+共有4个游程。
+
+\MixedText
+游程检验的基本思想是：若符号序列中的“$+$”和“$-$”以随机方式出现，则游程数既不会过多，也不会过少。若游程数明显偏少，说明相同符号连续出现较多，序列可能存在趋势或持续性；若游程数明显偏多，则可能存在交替变化。
+
+\Needspace{3\baselineskip}
+\subsubsection{游程数的期望与方差}
+\TeacherText
+设序列长度为 $N$，其中“$+$”出现 $N_1$ 次，“$-$”出现 $N_2$ 次，且 $N=N_1+N_2$。记游程总数为 $r$。在符号随机的原假设下，教师课件给出的期望为
+\begin{equation}
+  \E(r)=\frac{2N_1N_2}{N_1+N_2}+1.
+  \label{eq:runs-mean}
+\end{equation}
+\ReviewText
+大样本近似所用的方差为
+\begin{equation}
+  \Var(r)=\frac{2N_1N_2\bigl(2N_1N_2-N\bigr)}{N^2(N-1)}.
+  \label{eq:runs-var}
+\end{equation}
+
+\CautionNote{教师课件第18页截图中的方差分子看起来写成 $2N_1N_2(2N_1N_2-1)$；这与游程数的标准方差式不一致。为避免把疑似笔误直接作为计算公式，本讲义采用与游程数定义相符的 $2N_1N_2-N$ 形式，并在工程的核对记录中保留了这一说明。}
+\Needspace{3\baselineskip}
+\subsubsection{小样本检验}
+\ReviewText
+当样本容量较小时，按给定显著性水平 $\alpha$ 查单样本游程检验临界值表，得到下临界值 $r_L$ 和上临界值 $r_U$。判定规则为：
+\begin{itemize}
+  \item 若 $r_L<r<r_U$，则不能拒绝原假设，认为符号序列没有显著偏离随机性；
+  \item 若 $r\leq r_L$ 或 $r\geq r_U$，则拒绝原假设，认为符号序列并非随机。
+\end{itemize}
+
+\CautionNote{教师课件第19页的拒绝域不等式方向与其文字判定不一致，疑似把上下临界值写反。这里按“游程数过少或过多均拒绝随机性”的判定逻辑列出拒绝域。课件没有附临界值表，实际计算时仍需查对应样本量和显著性水平的表。}
+\Needspace{3\baselineskip}
+\subsubsection{大样本检验}
+\ReviewText
+当 $N_1$ 和 $N_2$ 均较大（课件原文写作“$N_1$或$N_2$大于15”；此处采用两类样本均较大这一更稳妥的近似条件）时，可使用正态近似统计量：
+\begin{equation}
+  Z=\frac{r-\E(r)}{\sqrt{\Var(r)}}\ \dot\sim\ N(0,1).
+  \label{eq:runs-z}
+\end{equation}
+双侧检验时，若 $|Z|>z_{\alpha/2}$，则拒绝原假设；否则不能拒绝原假设。
+
+\Needspace{3\baselineskip}
+\subsubsection{教师课件中的SPSS操作实例}
+\TeacherText
+教师课件使用变量 \texttt{STPOOR} 演示游程检验，操作步骤如下：
+\begin{enumerate}
+  \item 在SPSS中打开数据文件；
+  \item 依次选择 \texttt{Analyze\;--\;Nonparametric Tests\;--\;Runs}；
+  \item 在 \texttt{Test Variable List} 中放入变量 \texttt{STPOOR}；
+  \item 在 \texttt{Cut Point} 中选择 \texttt{Mean}；
+  \item 单击 \texttt{OK}，查看统计结果。
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{SPSS输出项目} & \textbf{结果}\\
+\midrule
+Test Value（Mean） & 288.9746\\
+Cases $<$ Test Value & 102\\
+Cases $\geq$ Test Value & 92\\
+Total Cases & 194\\
+Number of Runs & 4\\
+$Z$ & $-13.532$\\
+Asymp. Sig.（2-tailed） & 0.000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\TeacherText
+由于 $p$ 值极小，教师课件据此拒绝“加号和减号以随机方式出现”的原假设，并判断该序列存在非随机结构。
+
+\TeacherText 教师课件还提到，可使用Spearman等级相关系数、Kendall $\tau$ 相关系数等其他非参数方法辅助判断序列特征。
+\TeacherNote{游程检验本身针对的是符号序列的随机性，不能替代对均值、方差及协方差平稳条件的完整判断。}

@@ -1,0 +1,465 @@
+\section{平稳分布与遍历性}
+\SourcePage{26}
+\subsection{平稳分布}
+\BodyHeading{定义1}
+设马氏链有转移矩阵$P=(p_{ij})$，若存在一个概率分布$\{\pi(i),\ i\in I\}$，其满足
+\[
+\pi(i)=\sum_{j\in I}\pi(j)p_{ji},
+\]
+则称$\{\pi(i),\ i\in I\}$为马氏链$\{X_n,n\ge0\}$的平稳分布
+
+\BodyHeading{绝对分布}
+\[
+p_n(i)=P\{X_n=i\},\qquad i\in I,\quad n\ge0.
+\]
+\BodyHeading{定态分布}
+\[
+p(i)=P\{X_n=i\},\qquad i\in I,\quad n\ge0.
+\]
+%% PAGE 026 END
+
+%% PAGE 027 BEGIN
+\SourcePage{27}
+\BodyHeading{绝对概率公式}
+绝对概率由初始分布和n维转移概率完全确定，即
+\[
+p_n(j)=\sum_{i\in I}p_0(i)p_{ij}^{(n)}.
+\]
+\BodyHeading{注}
+若对定态分布，则
+\[
+p(j)=\sum_{i\in I}p(i)p_{ij}.
+\]
+\BodyHeading{性质1}
+定态分布一定是平稳分布
+
+\BodyHeading{性质2}
+若初始分布是平稳分布，则绝对分布也是平稳分布
+
+\BodyHeading{证}
+如果马氏链$\{X_n,n\ge0\}$的初始分布
+\[
+p_0(i)=P\{X_0=i\}
+\]
+是平稳分布，则
+\[
+p_0(i)=\sum_{j\in I}p_0(j)p_{ji}.
+\]
+%% PAGE 027 END
+
+%% PAGE 028 BEGIN
+\SourcePage{28}
+从而得
+\begin{align*}
+p_n(i)&=P\{X_n=i\}=\sum_{j\in I}p_0(j)p_{ji}^{(n)}\\
+&=\sum_{j\in I}\left[\sum_{k\in I}p_0(k)p_{kj}\right]p_{ji}^{(n)}
+&&\text{（初始分布为平稳分布）}\\
+&=\sum_{k\in I}p_0(k)\sum_{j\in I}p_{kj}p_{ji}^{(n)}\\
+&=\sum_{k\in I}p_0(k)p_{ki}^{(n+1)}
+&&\text{（切普曼-{}-{}-可尔莫哥洛夫方程）}\\
+&=p_{n+1}(i).
+\end{align*}
+由上式得
+\[
+p_n(i)=p_{n-1}(i)=\cdots=p_1(i)
+=\sum_{j\in I}p_0(j)p_{ji}=p_0(i).
+\]
+于是这时绝对分布是定态分布，从而它也是平稳分布。
+
+\BodyHeading{说明}
+具有平稳分布的马氏链在每一时刻处在状态$i$的概率相等
+%% PAGE 028 END
+
+% REVISION M-03: 定态分布的归纳证明关键等式。
+\begin{LectureEdit}{补证}{28}
+用行向量记号，平稳分布条件为 $\pi P=\pi$。
+若初始分布 $p_0=\pi$，则对一切 $n\ge0$，
+\[
+p_n=p_0P^n=\pi P^n=\pi,
+\]
+其中最后一个等号可由 $\pi P=\pi$ 归纳得到。
+这既说明各时刻的绝对分布不变，也区分了“存在平稳分布”和
+“实际初始分布恰好是平稳分布”这两个不同条件。
+\end{LectureEdit}
+
+%% PAGE 029 BEGIN
+\SourcePage{29}
+\subsection{遍历性}
+\BodyHeading{定义2}
+设马氏链$\{X_n,n\ge0\}$的状态空间为$I$，若对一切$i,j\in I$，存在不依赖于$i$的常数$\pi(j)$，使得
+\[
+\lim_{n\to\infty}p_{ij}^{(n)}=\pi(j),
+\]
+则称此马氏链具有遍历性其中$p_{ij}^{(n)}$是马氏链的$n$步转移概率
+
+\BodyHeading{马氏链的遍历性表明}
+不论从哪一个状态$i$出发，当转移的步数$n$充分大时，转移到状态$j$的概率都接近于正常数$\pi(j)$
+%% PAGE 029 END
+
+%% PAGE 030 BEGIN
+\SourcePage{30}
+\BodyHeading{定理1}
+设有限马氏链$\{X_n,n\ge0\}$的状态空间为$I=\{0,1,2,\ldots,s\}$，如果存在正整数$n_0$，使对一切$i,j\in I$都有$p_{ij}^{(n_0)}>0$，则此马氏链是遍历的，且
+\[
+\lim_{n\to\infty}p_{ij}^{(n)}=\pi(j)
+\]
+中的$\pi(j)$是方程组
+\[
+\pi(j)=\sum_{i=0}^{s}\pi(i)p_{ij},\qquad j=0,1,2,\cdots,s
+\]
+的满足条件
+\[
+\pi(j)>0,\qquad \sum_{j=0}^{s}\pi(j)=1
+\]
+的唯一解
+
+\BodyHeading{注1}
+定理表明不论从链中哪一状态出发，都能以正概率经有限次转移到达链中预先指定的其它任一状态。
+
+\BodyHeading{注2}
+定理给出了求平稳分布$\pi(j)$的方法。
+%% PAGE 030 END
+
+% REVISION M-04: 正转移矩阵幂推出收敛的充分条件论证。
+\begin{LectureEdit}{补证}{30}
+记状态数为 $d=s+1$，并设 $Q=P^{n_0}$。
+由有限性和严格正性，可取 $\varepsilon=\min_{i,j}Q_{ij}>0$，
+并令 $\delta=d\varepsilon\le1$。于是每行都可写成
+\[
+Q(i,\cdot)=\delta\nu(\cdot)+(1-\delta)S(i,\cdot),
+\]
+其中 $\nu$ 是 $d$ 个状态上的均匀分布，$S$ 是某转移矩阵
+（$\delta=1$ 时直接有 $Q(i,\cdot)=\nu$）。
+因此任意两个概率行向量 $\alpha,\beta$ 满足
+\[
+\|\alpha Q-\beta Q\|_1\le(1-\delta)\|\alpha-\beta\|_1.
+\]
+迭代可见 $Q^k$ 的各行收敛到同一个概率向量 $\pi$，且 $\pi Q=\pi$。
+因 $P$ 与 $Q$ 可交换，$\pi P$ 同样是 $Q$ 的平稳分布；
+利用唯一性得 $\pi P=\pi$。再写 $n=kn_0+r$（$0\le r<n_0$），
+得 $P^n=Q^kP^r\to\boldsymbol1\pi$。
+这就证明了极限不依赖初态，且平稳分布唯一。
+\end{LectureEdit}
+
+%% PAGE 031 BEGIN
+\SourcePage{31}
+\LectureExample[例1]{}
+设马氏链$\{X_n,n\ge0\}$的状态空间$I=\{1,2,3\}$，其一步转移矩阵为
+\[
+P_1=\begin{bmatrix}
+\frac13&\frac23&0\\
+\frac13&0&\frac23\\
+0&\frac13&\frac23
+\end{bmatrix}.
+\]
+试证此链具有遍历性，并求出平稳分布。
+
+\BodyHeading{解}
+由于
+\[
+P_2=(P_1)^2=\begin{bmatrix}
+\frac13&\frac29&\frac49\\
+\frac19&\frac49&\frac49\\
+\frac19&\frac29&\frac23
+\end{bmatrix}.
+\]
+%% PAGE 031 END
+
+%% PAGE 032 BEGIN
+\SourcePage{32}
+所以当$n_0=2$时，对于一切$i,j\in I$，$p_{ij}^{(2)}>0$。
+
+因此，该马氏链具有遍历性。由定理1得
+\[
+\left\{\begin{aligned}
+\pi(1)&=\frac13\pi(1)+\frac13\pi(2),\\
+\pi(2)&=\frac23\pi(1)+\frac13\pi(3),\\
+\pi(3)&=\frac23\pi(2)+\frac23\pi(3),\\
+\pi(1)+\pi(2)+\pi(3)&=1.
+\end{aligned}\right.
+\]
+\[
+(\pi(1),\pi(2),\pi(3))=(\pi(1),\pi(2),\pi(3))P_1.
+\]
+\BodyHeading{解得}
+\[
+\pi(1)=\frac17,\qquad\pi(2)=\frac27,\qquad\pi(3)=\frac47.
+\]
+所以马氏链的平稳分布为
+\[
+\begin{array}{c|ccc}
+X&1&2&3\\\hline
+\pi(i)&\frac17&\frac27&\frac47
+\end{array}.
+\]
+%% PAGE 032 END
+
+%% PAGE 033 BEGIN
+\SourcePage{33}
+\BodyHeading{定理2}
+设$\{X_n,n\ge0\}$是状态空间为$I$的不可约非周期马氏链，
+
+（1）若状态是正常返，则该链存在平稳分布，且平稳分布
+\[
+\{\pi(j),\ j\in I\}=\left\{\frac1{\mu_j},\ j\in I\right\}
+\]
+（其中$\mu_j$是从状态$j$出发首次返回状态$j$的平均时间）
+
+（2）若所有状态是瞬时态，或所有状态是零常返态，则不存在平稳分布。
+
+（3）若是有限马氏链，则一定存在平稳分布。
+
+（4）绝对分布的极限是平稳分布，即
+\[
+\lim_{n\to\infty}p_n(j)=\pi(j),\qquad j\in I.
+\]
+%% PAGE 033 END
+
+% REVISION M-05: 正常返与极限收敛的区别。
+\begin{LectureEdit}{补充条件}{33}
+不可约链只要正常返便存在唯一平稳分布
+$\pi(j)=1/E_j[T_j^+]$；这一存在性结论本身不需要非周期。
+要进一步得到 $p_{ij}^{(n)}\to\pi(j)$，才需要排除周期振荡，
+即使用课件所给的非周期假设。
+\end{LectureEdit}
+
+%% PAGE 034 BEGIN
+\SourcePage{34}
+\LectureExample[例2]{}
+设有6个球（其中2个红球，4个白球）分放于甲、乙两个盒子中，每盒放3个，今每次从两个盒中各任取一球并进行交换，以$X_0$表示开始时甲盒中红球的个数，$X_n$（$n\ge1$）表示经$n$次交换后甲盒中的红球数。
+
+（1）求马氏链$\{X_n,n\ge1\}$的转移概率矩阵；
+
+（2）证明$\{X_n,n\ge1\}$是遍历的；
+
+（3）求$\displaystyle\lim_{n\to\infty}p_{ij}^{(n)}$，$i,j=0,1,2$
+
+（4）求$\displaystyle\lim_{n\to\infty}p_n(j)$，$j=0,1,2$
+%% PAGE 034 END
+
+%% PAGE 035 BEGIN
+\SourcePage{35}
+\BodyHeading{解}
+（1）因$X_n$表红球数，所以状态空间$I=\{0,1,2\}$。
+
+其一步转移矩阵为
+\[
+P_1=\begin{pmatrix}
+\frac13&\frac23&0\\
+\frac29&\frac59&\frac29\\
+0&\frac23&\frac13
+\end{pmatrix}.
+\]
+\begin{center}
+\begin{tabular}{c@{\qquad\qquad}c}
+\fbox{\strut\quad 甲\quad}&\fbox{\strut\quad 乙\quad}\\[4pt]
+红球0&红球2\\
+白球3&白球1\\[4pt]\midrule
+红球1&红球1\\
+白球2&白球2\\[4pt]\midrule
+红球2&红球0\\
+白球1&白球3
+\end{tabular}
+\end{center}
+%% PAGE 035 END
+
+%% PAGE 036 BEGIN
+\SourcePage{36}
+并作出状态传递图
+\begin{center}
+\begin{tikzpicture}[>=Stealth,shorten >=1.8pt,
+  every state/.style={draw,circle,minimum size=9mm,inner sep=1pt}]
+ \node[state] (s0) at (0,0) {0};
+ \node[state] (s1) at (3.3,0) {1};
+ \node[state] (s2) at (6.6,0) {2};
+ \path[->] (s0) edge[loop above] node {$1/3$} (s0)
+            (s0) edge[bend left=24] node[above] {$2/3$} (s1)
+            (s1) edge[bend left=24] node[below] {$2/9$} (s0)
+            (s1) edge[loop above] node {$5/9$} (s1)
+            (s1) edge[bend left=24] node[below] {$2/9$} (s2)
+            (s2) edge[bend left=24] node[above] {$2/3$} (s1)
+            (s2) edge[loop above] node {$1/3$} (s2);
+\end{tikzpicture}
+\end{center}
+（2）由于它是一个有限马氏链，故必有一个常返态，
+
+又链中三个状态0、1、2都相通，所以每个状态都是常返态。
+
+所以是一个不可约的有限马氏链，从而每个状态都是正常返的。
+
+又由$p_{00}=\dfrac13>0$，所以此链为非周期的。
+
+故此链是不可约非周期的正常返链，即此链是遍历的。
+%% PAGE 036 END
+
+%% PAGE 037 BEGIN
+\SourcePage{37}
+（2）可以利用定理证明遍历性
+\[
+P_2=P_1^2=\begin{pmatrix}
+\frac13&\frac23&0\\
+\frac29&\frac59&\frac29\\
+0&\frac23&\frac13
+\end{pmatrix}^{\!2}.
+\]
+（3）由于$\displaystyle\lim_{n\to\infty}p_{ij}^{(n)}=\pi(j)$（$j=0,1,2$），
+
+所以先求平稳分布$\pi(j)$
+%% PAGE 037 END
+
+% REVISION M-06: 展开严格正的二步矩阵。
+\begin{LectureEdit}{补证}{37}
+将前页的矩阵真正相乘，得到
+\[
+P_1^2=\begin{pmatrix}
+\frac7{27}&\frac{16}{27}&\frac4{27}\\
+\frac{16}{81}&\frac{49}{81}&\frac{16}{81}\\
+\frac4{27}&\frac{16}{27}&\frac7{27}
+\end{pmatrix}.
+\]
+九个元素全部严格大于零，所以取定理1中的 $n_0=2$ 即可。
+这一步同时验证了第（2）问所要求的遍历性。
+\end{LectureEdit}
+
+%% PAGE 038 BEGIN
+\SourcePage{38}
+\[
+\left\{\begin{aligned}
+\pi(0)&=\frac13\pi(0)+\frac29\pi(1),\\
+\pi(1)&=\frac23\pi(0)+\frac59\pi(1)+\frac23\pi(2),\\
+\pi(2)&=\frac29\pi(1)+\frac13\pi(2),\\
+\pi(0)+\pi(1)+\pi(2)&=1,\\
+\pi(j)&>0\quad(j=0,1,2).
+\end{aligned}\right.
+\]
+\BodyHeading{解之得}
+\[
+\pi(0)=\frac15,\qquad\pi(1)=\frac35,\qquad\pi(2)=\frac15.
+\]
+\BodyHeading{故得}
+\[
+\lim_{n\to\infty}p_{i0}^{(n)}=\frac1{\mu_0}=\pi(0)=\frac15,
+\]
+\[
+\lim_{n\to\infty}p_{i1}^{(n)}=\frac1{\mu_1}=\pi(1)=\frac35.
+\]
+%% PAGE 038 END
+
+%% PAGE 039 BEGIN
+\SourcePage{39}
+\[
+\lim_{n\to\infty}p_{i2}^{(n)}=\frac1{\mu_2}=\pi(2)=\frac15.
+\]
+（4）
+\[
+\lim_{n\to\infty}p_n(0)=\pi(0)=\frac15,
+\]
+\[
+\lim_{n\to\infty}p_n(1)=\pi(1)=\frac35,
+\]
+\[
+\lim_{n\to\infty}p_n(2)=\pi(2)=\frac15.
+\]
+%% PAGE 039 END
+
+%% PAGE 040 BEGIN
+\SourcePage{40}
+\LectureExample[例3]{市场占有率预测}
+设某地有1600户居民，某产品只有甲、乙、丙3厂家在该地销售。经调查，8月份买甲、乙、丙三厂的户数分别为480，320，800。9月份里，原买甲的有48户转买乙产品，有96户转买丙产品；原买乙的有32户转买甲产品，有64户转买丙产品；原买丙的有64户转买甲产品，有32户转买乙产品。用状态1、2、3分别表示甲、乙、丙三厂，试求
+
+（1）转移概率矩阵；
+
+（2）9月份市场占有率的分布；
+
+（3）12月份市场占有率的分布；
+
+（4）当顾客流如此长期稳定下去市场占有率的分布。
+%% PAGE 040 END
+
+%% PAGE 041 BEGIN
+\SourcePage{41}
+\BodyHeading{解}
+（1）由题意得频数转移矩阵为
+\[
+N=\begin{bmatrix}
+336&48&96\\
+32&224&64\\
+64&32&704
+\end{bmatrix}.
+\]
+再用频数估计概率，得转移概率矩阵为
+\[
+P_1=\begin{bmatrix}
+0.7&0.1&0.2\\
+0.1&0.7&0.2\\
+0.08&0.04&0.88
+\end{bmatrix}.
+\]
+（2）以1600除以$N$中各行元素之和，得初始概率分布（即初始市场占有率）
+\[
+P(0)=(p_1,p_2,p_3)=(0.3\quad0.2\quad0.5).
+\]
+%% PAGE 041 END
+
+%% PAGE 042 BEGIN
+\SourcePage{42}
+所以9月份市场占有率分布为
+\begin{align*}
+P(1)&=P(0)P_1\\
+&=(0.3\quad0.2\quad0.5)
+\begin{bmatrix}
+0.7&0.1&0.2\\
+0.1&0.7&0.2\\
+0.08&0.04&0.88
+\end{bmatrix}\\
+&=(0.27\quad0.19\quad0.54).
+\end{align*}
+（3）12月份市场占有率分布为
+\begin{align*}
+P(4)&=P(0)P_1^4\\
+&=(0.3\quad0.2\quad0.5)
+\begin{bmatrix}
+0.7&0.1&0.2\\
+0.1&0.7&0.2\\
+0.08&0.04&0.88
+\end{bmatrix}^{\!4}\\
+&=(0.2319\quad0.1698\quad0.5983).
+\end{align*}
+%% PAGE 042 END
+
+%% PAGE 043 BEGIN
+\SourcePage{43}
+（4）由于该链不可约、非周期、状态有限正常返的，所以是遍历的。
+
+\BodyHeading{解方程组}
+\[
+\left\{\begin{aligned}
+\pi_1&=0.7\pi_1+0.1\pi_2+0.08\pi_3,\\
+\pi_2&=0.1\pi_1+0.7\pi_2+0.04\pi_3,\\
+\pi_3&=0.2\pi_1+0.2\pi_2+0.88\pi_3,\\
+\pi_1+\pi_2+\pi_3&=1.
+\end{aligned}\right.
+\]
+即得当顾客流如此长期稳定下去是市场占有率的分布为
+\[
+(\pi_1,\pi_2,\pi_3)=(0.219\quad0.156\quad0.625).
+\]
+%% PAGE 043 END
+
+% REVISION M-07: 市场占有率极限的精确分数解。
+\begin{LectureEdit}{补证}{43}
+平稳方程前两式等价于
+\[
+30\pi_1=10\pi_2+8\pi_3,\qquad
+30\pi_2=10\pi_1+4\pi_3.
+\]
+联立 $\pi_1+\pi_2+\pi_3=1$，求得精确值
+\[
+(\pi_1,\pi_2,\pi_3)
+=\left(\frac7{32},\frac5{32},\frac{20}{32}\right)
+=(0.21875,0.15625,0.625).
+\]
+原课件的 $(0.219,0.156,0.625)$ 是上述数值的三位小数近似，
+并非另一组不同的解。矩阵各对角元为正且三状态互达，
+故该有限链不可约、非周期，极限分布确为上式。
+\end{LectureEdit}

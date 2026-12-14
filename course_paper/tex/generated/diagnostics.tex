@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering\zihao{-5}\linespread{1}\selectfont
+\tablecaption{训练期残差诊断摘要（20阶）}{Training-sample residual diagnostics at lag 20}{tab:diagnostics}
+\begin{tabular}{lrrrr}
+\toprule
+残差序列 & $Q(20)$ & $p_{\mathrm{LB}}$ & $p_{\mathrm{LB}^2}$ & $p_{\mathrm{ARCH}}$ \\
+\midrule
+ARIMA残差 & 60.224 & $<0.0001$ & $<0.0001$ & $<0.0001$ \\
+VAR中Brent残差 & 58.512 & $<0.0001$ & $<0.0001$ & $<0.0001$ \\
+GARCH原始残差 & 78.435 & $<0.0001$ & $<0.0001$ & $<0.0001$ \\
+GARCH标准化残差 & 25.480 & 0.1837 & 0.9344 & 0.9316 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.97\linewidth}\zihao{-5} 注：统一从第21个训练观测起诊断。ARIMA残差LB自由度为17，其余单序列筛查采用20；平方残差LB与ARCH-LM采用20。数值为常规渐近近似，异方差与厚尾下需谨慎解释。\end{minipage}
+\end{table}

@@ -1,0 +1,169 @@
+\section{马尔可夫链的状态分类}
+\SourcePage{17}
+\subsection{相通与闭集}
+\subsubsection{相通}
+如果对状态$i$和$j$，存在某个$n\ge0$，使$p_{ij}^{(n)}>0$，则称自状态$i$可到达状态$j$，记为$i\to j$。
+
+如果$i\to j$且$j\to i$，则称状态$i$和状态$j$相通，记为$i\leftrightarrow j$。
+
+\BodyHeading{说明}
+如果自状态$i$不能到达状态$j$，则意味着对于一切$n\ge0$，有$p_{ij}^{(n)}=0$。
+%% PAGE 017 END
+
+%% PAGE 018 BEGIN
+\SourcePage{18}
+\BodyHeading{定理1}
+在状态空间$I$中，相通关系“$\leftrightarrow$”是等价关系，即它满足
+
+（1）自反性 $i\to i$，（$p_{ii}^{(0)}=1$）
+
+（2）对称性 若$i\leftrightarrow j$，则$j\leftrightarrow i$
+
+（3）传递性 若$i\leftrightarrow k$，$k\leftrightarrow j$，则$i\leftrightarrow j$
+
+\BodyHeading{证}
+（1），（2）显然，下证（3）
+%% PAGE 018 END
+
+%% PAGE 019 BEGIN
+\SourcePage{19}
+\BodyHeading{证3}
+若$i\to k$，$k\to j$，则由相通定义，存在$m\ge0$和$n\ge0$，使$p_{ik}^{(m)}>0$，$p_{kj}^{(n)}>0$。
+
+根据切普曼-{}-{}-柯尔莫哥洛夫方程，有
+\[
+p_{ij}^{(m+n)}=\sum_{r\in I}p_{ir}^{(m)}p_{rj}^{(n)}
+\ge p_{ik}^{(m)}p_{kj}^{(n)}>0,\qquad k\in I.
+\]
+即存在$m+n\ge0$，使$p_{ij}^{(m+n)}>0$，所以有$i\to j$。
+
+\BodyHeading{同理可证}
+若$j\to k$，$k\to i$，则$j\to i$。
+%% PAGE 019 END
+
+%% PAGE 020 BEGIN
+\SourcePage{20}
+\BodyHeading{说明}
+按相通关系是等价关系，可以把状态空间$I$划分为若干个不相交的集合（或者说等价类），并称之为状态类。
+
+若两个状态相通，则这两个状态属于同一类。
+
+任意两个类或不相交或者相同。
+
+\subsubsection{闭集}
+设$C$为状态空间$I$的一个子集，若对任意$i\in C$和任意$j\notin C$有$p_{ij}^{(n)}=0$（$n\ge0$），则$C$称为闭集。
+
+\BodyHeading{注1}
+若$C$为闭集，则表示自$C$内任意状态$i$出发，始终不能到达$C$以外的任何状态$j$。
+
+显然，整个状态空间构成一个闭集。
+%% PAGE 020 END
+
+%% PAGE 021 BEGIN
+\SourcePage{21}
+\BodyHeading{吸收态}
+指一个闭集中只含一个状态
+
+\BodyHeading{注2}
+若状态空间含有吸收状态，那么这个吸收状态构成一个最小的闭集。
+
+\subsubsection{不可约的}
+若除整个状态空间$I$以外没有其它的闭集，则称此马氏链是不可约的。
+
+如果闭集$C$的状态都是相通的，则称闭集$C$是不可约的。
+%% PAGE 021 END
+
+%% PAGE 022 BEGIN
+\SourcePage{22}
+\LectureExample[例1]{}
+设马氏链$\{X_n,n\ge0\}$的状态空间$I=\{0,1,2\}$，其一步转移矩阵为
+\[
+P_1=\begin{bmatrix}
+\frac12&\frac12&0\\
+\frac12&\frac14&\frac14\\
+0&\frac13&\frac23
+\end{bmatrix}.
+\]
+试研究各状态间的关系，并画出状态传递图。
+
+\BodyHeading{解}
+先按一步转移概率，画出各状态间的传递图
+%% PAGE 022 END
+
+%% PAGE 023 BEGIN
+\SourcePage{23}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,shorten >=1.5pt,on grid,auto,
+   every state/.style={draw,circle,minimum size=9mm,inner sep=1.2pt}]
+  \node[state] (a) at (0,0) {0};
+  \node[state] (b) at (3.5,0) {1};
+  \node[state] (c) at (7,0) {2};
+  \path[->] (a) edge[loop above] node {$1/2$} (a)
+             (a) edge[bend left=26] node[above] {$1/2$} (b)
+             (b) edge[bend left=26] node[below] {$1/2$} (a)
+             (b) edge[loop below] node {$1/4$} (b)
+             (b) edge[bend left=26] node[below] {$1/4$} (c)
+             (c) edge[bend left=26] node[above] {$1/3$} (b)
+             (c) edge[loop above] node {$2/3$} (c);
+\end{tikzpicture}
+
+图3-{}-{}-1
+\end{center}
+由图可知，状态0可到达状态1，经过状态1又可到达状态2；反之，从状态2出发经状态1也可到达状态0。
+
+因此，状态空间$I$的各状态都是互通的。
+
+又由于$I$的任意状态$i$（$i=0,1,2$）不能到达$I$以外的任何状态，所以$I$是一个闭集，而且$I$中没有其它闭集所以此马氏链是不可约的。
+%% PAGE 023 END
+
+%% PAGE 024 BEGIN
+\SourcePage{24}
+\LectureExample[例2]{}
+设马氏链的状态空间为$I=\{1,2,3,4,5\}$，其一步转移矩阵为
+\[
+P_1=\begin{bmatrix}
+\frac12&0&0&\frac12&0\\
+\frac12&0&\frac12&0&0\\
+0&0&1&0&0\\
+1&0&0&0&0\\
+0&1&0&0&0
+\end{bmatrix}.
+\]
+试讨论哪些状态是吸收态、闭集及不可约链。
+
+\BodyHeading{解}
+先按一步转移概率，画出各状态间的传递图
+%% PAGE 024 END
+
+%% PAGE 025 BEGIN
+\SourcePage{25}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,shorten >=2pt,
+  every state/.style={draw,circle,minimum size=9mm,inner sep=1pt}]
+ \node[state] (s4) at (0,0) {4};
+ \node[state] (s1) at (2.4,0) {1};
+ \node[state] (s2) at (5,0) {2};
+ \node[state] (s3) at (7,1) {3};
+ \node[state] (s5) at (7,-1) {5};
+ \path[->] (s1) edge[loop above] node {$1/2$} (s1)
+            (s1) edge[bend left=20] node[pos=.5,below=8pt] {$1/2$} (s4)
+            (s4) edge[bend left=20] node[pos=.5,above=8pt] {$1$} (s1)
+            (s2) edge node[above] {$1/2$} (s1)
+            (s2) edge node[above] {$1/2$} (s3)
+            (s3) edge[loop above] node {$1$} (s3)
+            (s5) edge node[below] {$1$} (s2);
+\end{tikzpicture}
+
+图3-{}-{}-2
+\end{center}
+\BodyHeading{由图可知}
+状态3为吸收态，故$C_1=\{3\}$为闭集
+
+且$C_2=\{1,4\}$闭集，$C_3=\{1,3,4\}$闭集，$C_4=\{1,2,3,4\}$闭集，
+
+其中$C_1$，$C_2$是不可约的。
+
+又因状态空间$I$有闭子集，故此链为非不可约链。
+%% PAGE 025 END
+
+%% PAGE 026 BEGIN

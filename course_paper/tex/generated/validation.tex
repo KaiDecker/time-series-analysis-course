@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\zihao{-5}\linespread{1}\selectfont
+\tablecaption{2025年验证期模型比较}{Model comparison for the 2025 validation period}{tab:validation}
+\begin{tabular}{lrrrrrr}
+\toprule
+模型 & RMSE & MAE & QLIKE & 覆盖率 & 平均宽度 & 区间评分 \\
+\midrule
+VAR(2) & 1.9218 & 1.4940 & 2.4687 & 97.54\% & 10.318 & 11.229 \\
+TAR(2) & 1.9461 & 1.4963 & 2.5055 & 97.54\% & 10.579 & 11.614 \\
+ARIMA(2,0,1) & 1.9527 & 1.5012 & 2.5093 & 97.54\% & 10.580 & 11.621 \\
+频域谐波+ARIMA & 1.9550 & 1.5087 & 2.5100 & 97.54\% & 10.575 & 11.621 \\
+指数平滑 & 1.9553 & 1.4984 & 2.5116 & 97.54\% & 10.591 & 11.714 \\
+GARCH(1,1) & 1.9554 & 1.4985 & 2.3406 & 95.08\% & 7.942 & 10.411 \\
+MLP & 1.9590 & 1.5037 & 2.4755 & 97.54\% & 10.154 & 11.264 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.97\linewidth}\zihao{-5} 注：参数只用1987—2024年估计；95\%区间使用正态近似，GARCH 使用递推条件方差。\end{minipage}
+\end{table}

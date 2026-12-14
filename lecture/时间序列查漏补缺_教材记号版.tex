@@ -1,0 +1,244 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=19mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,fancyhdr,xcolor,enumitem,hyperref}
+\hypersetup{hidelinks}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\pagestyle{fancy}\fancyhf{}\lhead{时间序列分析｜查漏补缺}\rhead{开卷考试补充材料}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlist{nosep,leftmargin=2em}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\src}[1]{{\small\color{black!70} 来源与定位：#1}\par}
+\newcommand{\E}{\operatorname{E}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\note}[1]{\textbf{核对说明：}#1}
+\begin{document}
+\begin{center}{\LARGE\bfseries 时间序列分析：查漏补缺与往年试题}\\[4pt]
+{\large 已打印资料的增补版（教材记号统一版）}\end{center}
+\smallskip
+\textbf{使用范围：}以朋友的《时间序列分析期末复习总结》（110页）为对照，核对自己整理的8份 main 系列 PDF、教材第1--8章及习题题干。按本人说明，另有完整习题解答，且不考代码；因此不收录习题解答、程序或公式速查表。所有页码均为原 PDF 的实际页码，不是本补充材料的页码。往年试题来自朋友第十五章（非官方来源），题面和分值按该资料保留，解答重排；发现疑点时单独标注。补充内容使用教材原记号，往年题面保留原符号；Brown 方法教材未专门展开，沿用 main(7) 的记号。
+\section*{一、再次核对：哪些真的需要补？}
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X p{3.4cm}}
+\toprule 对照项目 & 已有资料与核对结果 & 本文处理 \\ \midrule
+差分方程与随机过程 & 教材第2章第4页明确说明联系，第28--30页有 Green 函数；第3章有预测；main、main(1) 有差分方程与稳定性。不是新知识，缺综合答题串联。 & 综合归纳（第2页）\\
+Holt--Winters & 教材第4章第56--66页有模型、初值、预测和软件例题；main(7) 第41--43页有加乘模型选择及比较图。 & 补教材公式勘误及朋友电视机例题（第3页）\\
+方差齐性变换 & 教材第8章第10--11页有一般推导和对数变换；未见其余常见变换的同等集中表述及 Box--Cox 公式。 & 仅补其他变换（第4页）\\
+ARCH 性质 & 第8章第17--21页已有构造、条件均值、方差和残差平方 AR 结构；第22--35页有估计、检验、案例。未见明确的二阶平稳条件、无条件方差及峰度公式。 & 仅补缺项、LM 勘误（第4页）\\
+GARCH 性质 & 第8章第37--50页已有模型结构、AR-GARCH、估计、检验和实例；未见无条件方差、平稳条件、四阶矩条件和多步条件方差递推公式。第50页只提扩展模型名称。 & 补性质、例题及扩展（第5页）\\
+往年试题 & 朋友第98--105页共8题；本人习题另有16题及答案。 & 保留8道题及解答（第6页起）\\ \bottomrule
+\end{tabularx}
+\normalsize
+\textbf{核对边界：}核查了相关原页及全部资料的可提取文本；不能保证所有图片或不同记号的零散公式都被穷尽。教材已覆盖的公式仅在勘误或解题需要时重列。朋友原文并非官方标准答案，以下明确区分来源内容与复算或补充条件。
+\newpage
+\section*{二、差分方程与随机过程的关系（综合简答）}
+\src{朋友第32--33页（4.6节）；教材第2章第4页及 Green 函数、AR 性质各节；第3章预测、第5章 ARIMA；main(1) 稳定性。}
+\textbf{1. 时间序列模型是随机差分方程。} 设 $B$ 为滞后算子，中心化的 ARMA 模型为
+\[\Phi(B)x_t=\Theta(B)\varepsilon_t,\quad \Phi(B)=1-\phi_1B-\cdots-\phi_pB^p.\]
+其中 $\Theta(B)=1-\theta_1B-\cdots-\theta_qB^q$（教材 MA 项取负号）。
+AR 模型是以白噪声为非齐次项的线性差分方程。一般解为齐次解加特解。在因果平稳条件下，特解可写为 $x_t=\sum_{j=0}^{\infty}G_j\varepsilon_{t-j}$。若递推特征根互异，齐次解为 $\sum_i c_i\lambda_i^t$；重根需乘相应的 $t$ 的多项式。
+
+\textbf{2. 差分方程稳定性与因果平稳性。} 对 $x_t-\sum_{i=1}^p\phi_i x_{t-i}=0$，递推特征方程
+\[\lambda^p-\phi_1\lambda^{p-1}-\cdots-\phi_p=0.\]
+齐次解渐近衰减的充要条件为所有 $|\lambda_i|<1$，等价于滞后多项式 $\Phi(z)=0$ 的所有有限根 $|z_i|>1$（非零根互为倒数）。这是通常课堂所用的因果 AR 平稳条件。ARMA 先约去公共因子；MA 的可逆性同理检查 $\Theta(z)$ 的根在单位圆外。
+
+\textbf{3. 自协方差、自相关函数的递推。} 对中心化的因果 AR($p$)，将模型乘 $x_{t-k}$ 后取期望，利用新息与过去不相关，可得
+\[\gamma(k)=\sum_{i=1}^p\phi_i\gamma(k-i),\qquad \rho(k)=\sum_{i=1}^p\phi_i\rho(k-i),\quad k\ge1.\]
+负滞后使用对称性。相同的特征根解释 ACF 拖尾：实根对应指数衰减或正负交替，复根对应衰减振荡。ARMA 的齐次递推一般在 $k>q$ 时成立。
+
+\textbf{4. Green 函数的递推。} 对 AR($p$)，$\Phi(B)G(B)=1$，逐项比较系数：
+\[G_0=1,\quad G_j=\sum_{i=1}^p\phi_iG_{j-i}\quad(j\ge1),\qquad G_j=0\ (j<0).\]
+ARMA 则令 $\Phi(B)G(B)=\Theta(B)$；当 $j>q$ 时满足上述齐次递推。
+
+\textbf{5. 预测同样可递推。} 令 $\widehat x_{t+l}=\E(x_{t+l}\mid\Theta_t)$，中心化 ARMA 在 $l>q$ 时有
+\[\widehat x_{t+l}=\sum_{i=1}^p\phi_i\widehat x_{t+l-i}.\]
+已知历史值作为初值。因果平稳模型的长期预测趋于无条件均值；未中心化时需加回均值。
+
+\textbf{6. 单位根、差分与随机过程实例。} 若 $\Phi(B)=\phi(B)(1-B)^d$，且其余 AR 根满足平稳条件，则对序列作 $d$ 阶差分后可建 ARMA。季节单位根对应季节差分 $1-B^s$。随机游走 $x_t=x_{t-1}+\varepsilon_t$（$x_0=0$）有 $\Var(x_t)=t\sigma_\varepsilon^2$，故非宽平稳；一阶差分为白噪声。马尔可夫链吸收概率也可用递推差分方程求解，如 $u_j=pu_{j+1}+(1-p)u_{j-1}$，结合边界条件求解。
+
+\note{原总结将“平稳”与“稳定”直接等同，此处补上因果解条件；齐次解公式也区分重根。以上大多可从已有教材推出，仅作为跨章节综合答题材料。}
+\newpage
+\section*{三、Holt--Winters：勘误及手算例题}
+\src{朋友第86--88页（12.7节）；教材第4章第57--60页；main(7) 第41--43页。}
+令 $a_t,b_t,s_t$ 为水平、趋势、季节项，$\pi$ 为季节周期长度。按教材第4章记号，$\alpha,\beta,\gamma$ 分别是水平、趋势、季节平滑系数。
+
+\small
+\begin{tabularx}{\textwidth}{p{1.5cm} X X}\toprule & 加法 & 乘法\\ \midrule
+水平 & $\begin{aligned}a_t&=\alpha(x_t-s_{t-\pi})\\&\quad+(1-\alpha)(a_{t-1}+b_{t-1})\end{aligned}$ & $\begin{aligned}a_t&=\alpha x_t/s_{t-\pi}\\&\quad+(1-\alpha)(a_{t-1}+b_{t-1})\end{aligned}$\\
+趋势 & \multicolumn{2}{l}{$b_t=\beta(a_t-a_{t-1})+(1-\beta)b_{t-1}$}\\
+季节 & $s_t=\gamma(x_t-a_t)+(1-\gamma)s_{t-\pi}$ & $s_t=\gamma x_t/a_t+(1-\gamma)s_{t-\pi}$\\
+预测 & $\widehat x_{t+l}=a_t+lb_t+s_{t-\pi+l}$ & $\widehat x_{t+l}=(a_t+lb_t)s_{t-\pi+l}$\\\bottomrule\end{tabularx}\par
+\normalsize
+上表预测式用于 $1\le l\le \pi$，更远期按周期复用最后一轮季节项。加法适合绝对季节幅度近似固定；乘法适合季节幅度随水平成比例变化。初始水平和趋势可用早期数据回归拟合；季节初值用分解法求季节增减量（加法，和约为0）或季节指数（乘法，均值约为1，不能设为0）。
+\textbf{勘误：}教材第57--59页的 $a_t-a_{t-\pi}$ 应为相邻期水平差 $a_t-a_{t-1}$；第60页预测公式正确，文字中的季节项下标应为 $t+l-\pi$。
+
+\textbf{例：某地区电视机季度销售量（万台）}（朋友第87--88页）。
+\begin{center}\small
+\begin{tabular}{c*{7}{r}}\toprule 季度 &1996&1997&1998&1999&2000&2001&2002\\\midrule
+一&115&109.9&110.1&136.6&151.6&212.2&218\\
+二&69.9&68.2&90.3&93&94.6&97.6&103\\
+三&64.5&84.2&117.3&51.7&123.6&99.6&105.6\\
+四&92.7&89.4&90.9&74&144.8&156.6&135.2\\\bottomrule\end{tabular}\end{center}
+取 $\pi=4,a_0=77.254,b_0=2.335,\alpha=\beta=0.2,\gamma=0.3$。两模型分别计算。
+
+\textbf{乘法：} $(s_{-3},s_{-2},s_{-1},s_0)=(1.37,0.81,0.851,0.964)$。
+第一期 $a_1=0.2\times115/1.37+0.8(77.254+2.335)=80.45952$，$b_1=0.2(a_1-a_0)+0.8b_0=2.50910$，$s_1=0.3(115/a_1)+0.7(1.37)=1.38779$。按季度顺序递推至第28期。
+
+\textbf{加法：} $(s_{-3},s_{-2},s_{-1},s_0)=(39.76786,-22.6321,-18.3607,1.225)$。第一期 $a_1=0.2(115-39.76786)+0.8(77.254+2.335)=78.71763$，$b_1=2.16073$，$s_1=0.3(115-a_1)+0.7(39.76786)=38.72221$。
+\begin{center}\small
+\begin{tabular}{crrrrrr}\toprule 模型 &$a_{28}$&$b_{28}$&$s_{25}$&$s_{26}$&$s_{27}$&$s_{28}$\\\midrule
+乘法&146.81425&1.89306&1.41830&0.77610&0.79907&0.97369\\
+加法&146.83554&1.90833&53.07893&-29.32063&-25.61519&-0.70304\\\bottomrule\end{tabular}\end{center}
+乘法 $\widehat x_{29}=(146.81425+1.89306)\times1.41830\approx210.9116$；同法 $\widehat x_{30}\approx116.8813, \widehat x_{31}\approx121.8530$。加法 $\widehat x_{29}=146.83554+1.90833+53.07893\approx201.8228$；$\widehat x_{30}\approx121.3316,\widehat x_{31}\approx126.9454$。
+
+\note{以上均按题给初值和原数据、不逐期舍入复算。朋友乘法原值 $\widehat x_{30}=117.4681,\widehat x_{31}=121.9946$ 与递推不一致，故标明复算值；加法原资料已指出季节项错位。}
+\newpage
+\section*{四、方差齐性变换与 ARCH 补充性质}
+\src{朋友第90--92页；教材第8章第10--11、19--27页。}
+\subsection*{4.1 方差齐性变换（只补具体形式）}
+若 $\Var(x_t)=f(\mu_t)$，由一阶泰勒展开，取 $g'(u)\propto1/\sqrt{f(u)}$，使变换后的方差近似为常数。
+\begin{center}\begin{tabular}{ll}\toprule 方差与均值的关系 & 常用变换（正值数据）\\\midrule
+$\sigma_t\propto\mu_t$ & $\log x_t$（教材已有）\\
+$\sigma_t^2\propto\mu_t$ & $\sqrt{x_t}$\\
+$\sigma_t\propto\mu_t^2$ & $1/x_t$\\
+一般情形 & Box--Cox：$g_\lambda(x)=(x^\lambda-1)/\lambda$（$\lambda\ne0$）\\
+ & $g_0(x)=\log x$\\\bottomrule\end{tabular}\end{center}
+\subsection*{4.2 ARCH($q$) 的二阶矩和四阶矩}
+按教材第8章第20--21页记号：$\mu_t=\sqrt{h_t}\varepsilon_t$，$\varepsilon_t$ 独立同分布且均值0、方差1（峰度公式另假设正态），$h_t=\Var(\mu_t\mid\Omega_{t-1})$。模型为
+\[h_t=\beta_0+\sum_{j=1}^q\beta_j\mu_{t-j}^2,\qquad \beta_0>0,\ \beta_j\ge0.\]
+若 $\sum_{j=1}^q\beta_j<1$，则存在有限二阶矩的平稳解。因为 $\E(\mu_t^2\mid\Omega_{t-1})=h_t$，两边取期望并令 $\E\mu_t^2=\sigma^2$，得到
+\[\boxed{\sigma^2=\Var(\mu_t)=\frac{\beta_0}{1-\sum_{j=1}^q\beta_j}}.\]
+条件均值为零，故无条件均值为零，并且 $\Cov(\mu_t,\mu_{t-k})=0$（$k\ne0$）；在上述条件下为弱白噪声，但非零 ARCH 效应时一般不独立，条件方差随时间变化。令 $v_t=\mu_t^2-h_t$，则 $\mu_t^2=\beta_0+\sum_j\beta_j\mu_{t-j}^2+v_t$，$v_t$ 为鞅差。若四阶矩有限，平方序列具有 AR($q$) 的二阶性质，可用其 PACF 辅助定阶。
+
+正态创新的 ARCH(1)：$h_t=\beta_0+\beta_1\mu_{t-1}^2$，四阶矩存在需 $3\beta_1^2<1$。记 $m_4=\E\mu_t^4$，由 $\E \varepsilon_t^4=3$ 得 $m_4=3(\beta_0^2+2\beta_0\beta_1\sigma^2+\beta_1^2m_4)$，于是
+\[\text{峰度}=\frac{m_4}{\sigma^4}=\frac{3(1-\beta_1^2)}{1-3\beta_1^2}.\]
+当 $\beta_1>0$ 且四阶矩有限时峰度大于3。例：$h_t=0.2+0.5\mu_{t-1}^2$，无条件方差 $0.2/(1-0.5)=0.4$，峰度 $3(1-0.25)/(1-0.75)=9$；若 $\mu_T=1$，下一期条件方差为 $0.7$。
+\subsection*{4.3 ARCH--LM 检验勘误（教材第25--26页）}
+对残差平方作含截距的 $q$ 阶辅助回归，检验所有滞后项系数为0。若 $N$ 为有效样本量，则标准统计量为 $LM=NR^2\overset{a}{\sim}\chi^2(q)$；常用辅助回归 F 统计量是 $F=(SSR/q)/(SSE/(N-q-1))$，不能直接当成同一个卡方统计量。原教材标注 $q-1$，与第31--32页软件输出的自由度 $q$ 不一致。残差平方的 $Q_{LB}$ 检验通常使用相应检验滞后阶数的自由度（特定调整须注明）。
+\newpage
+\section*{五、GARCH 补充性质与计算}
+\src{朋友第93--94页；教材第8章第37--50页。}
+\subsection*{5.1 无条件方差、平稳条件与波动持续性}
+按教材第8章第38页，残差 $\mu_t=\sqrt{h_t}\varepsilon_t$，标准化创新 $\varepsilon_t\sim N(0,1)$；系数记号与阶数定义为：$p$ 是条件方差滞后阶数，$q$ 是残差平方滞后阶数：
+\[h_t=\alpha_0+\sum_{i=1}^q\alpha_i\mu_{t-i}^2+\sum_{j=1}^p\beta_j h_{t-j},\quad \alpha_0>0,\ \alpha_i,\beta_j\ge0.\]
+在标准模型下，有限二阶矩的平稳条件与无条件方差为
+\[\boxed{\sum_i\alpha_i+\sum_j\beta_j<1,\qquad \sigma^2=\frac{\alpha_0}{1-\sum_i\alpha_i-\sum_j\beta_j}}.\]
+推导：平稳时 $\E h_t=\E\mu_t^2=\sigma^2$，对方差方程取期望并移项即可。
+对 GARCH(1,1)， $\alpha_1+\beta_1$ 为波动持续性，越接近1冲击衰减越慢；$\alpha_1+\beta_1=1$ 对应 IGARCH，不满足上述有限无条件方差条件。令 $v_t=\mu_t^2-h_t$，有
+\[\mu_t^2=\alpha_0+(\alpha_1+\beta_1)\mu_{t-1}^2+v_t-\beta_1v_{t-1}.\]
+当四阶矩有限时，平方序列具有 ARMA(1,1) 的二阶性质。正态创新下四阶矩存在条件为 $3\alpha_1^2+2\alpha_1\beta_1+\beta_1^2<1$，峰度为
+\[\frac{3[1-(\alpha_1+\beta_1)^2]}{1-(\alpha_1+\beta_1)^2-2\alpha_1^2}\quad(\alpha_1>0\text{ 时大于 }3).\]
+\subsection*{5.2 多步条件方差预测（GARCH(1,1)）}
+\[\widehat h_{T+1}=\alpha_0+\alpha_1\mu_T^2+\beta_1h_T,\qquad \widehat h_{T+l}=\alpha_0+(\alpha_1+\beta_1)\widehat h_{T+l-1}\quad(l\ge2).\]
+故 $\widehat h_{T+l}=\sigma^2+(\alpha_1+\beta_1)^{l-1}(\widehat h_{T+1}-\sigma^2)$，预测逐渐回到长期无条件方差。例：$h_t=0.1+0.1\mu_{t-1}^2+0.8h_{t-1}$，$\sigma^2=1$；若 $\mu_T^2=4,h_T=2$，则 $\widehat h_{T+1}=2.1,\widehat h_{T+2}=1.99,\widehat h_{T+3}=1.891$。
+\subsection*{5.3 建模逻辑及扩展（了解）}
+先拟合均值模型（ARMA/ARIMA 等）并检验残差相关性，再检验残差平方（LM 或 Q）；有 ARCH 效应时拟合 ARCH/GARCH，检验参数、平稳条件、标准化残差 $\widehat\varepsilon_t=\widehat\mu_t/\sqrt{\widehat h_t}$ 及其平方的剩余自相关，最后分别预测均值与方差。条件正态下一步预测区间可用 $\widehat x_{T+1}\pm z_{1-\alpha/2}\sqrt{\widehat h_{T+1}}$（更远期须考虑均值模型的误差传播）。ARMA 描述条件均值，ARCH/GARCH 描述条件方差；二者可组合，而不是互相替代。
+
+GARCH-M 在均值方程中加入 $\delta h_t$ 或 $\delta\sqrt{h_t}$ 反映风险溢价；EGARCH 对 $\log h_t$ 建模，可描述正负冲击的非对称性；GJR/TGARCH 增加 $\gamma\mu_{t-1}^2\mathbf1_{\{\mu_{t-1}<0\}}$ 刻画坏消息冲击；IGARCH 为持续性系数和等于1的情形。教材第50页已提到部分名称，具体形式仅供了解。
+\note{第8章第50页的拟合结果未写截距，按第47页参数表，方差方程应含 $1.694\times10^{-5}$。本文仅补明确缺项，不复述教材的估计推导。}
+\newpage
+\section*{六、往年试题详解（非官方来源，仅供参考）}
+\src{朋友第十五章，第98--105页。原8题，总分100分。以下按原题顺序及分值重排。}
+\subsection*{第1题（10分）}
+\textbf{按照概率结构，随机过程有哪些常见的类别，它们有何区别？}
+
+答：按本课程分类（main(6) 第4--5页），有以下四类。
+\begin{enumerate}
+\item 独立随机过程：任意不同的 $t_1,\ldots,t_n$，$X(t_1),\ldots,X(t_n)$ 相互独立，有限维分布为一维分布之积。例：独立同分布序列。
+\item 独立增量过程：任意 $t_1<\cdots<t_n$，$X(t_2)-X(t_1),\ldots,X(t_n)-X(t_{n-1})$ 相互独立。不要求各时刻的状态独立；若增量分布只取决于时间差，称平稳增量。例：泊松过程、维纳过程。
+\item 马尔可夫过程：给定现在的状态，未来与过去条件独立，即
+\[P(X(t_n)\le x_n\mid X(t_{n-1}),\ldots,X(t_1))=P(X(t_n)\le x_n\mid X(t_{n-1})).\]
+初始分布和转移规律决定有限维分布；齐次马氏链满足 $P^{(n)}=P^n$。
+\item 平稳随机过程：统计规律不随时间平移变化。严平稳要求任意有限维分布对共同时间平移不变；宽平稳要求 $\E X_t=\mu$、二阶矩有限、$\Cov(X_t,X_s)=\gamma(t-s)$。可以具有长期依赖。
+\end{enumerate}
+区别：独立过程强调各状态独立，独立增量强调不相交区间增量独立，马尔可夫过程强调无后效性，平稳过程强调统计规律的时间不变性。四类并不互斥；独立同分布序列既独立又严平稳且具马尔可夫性；以固定初值开始的独立增量过程通常具马尔可夫性。泊松和维纳过程的方差随时间增长，非宽平稳，但增量平稳。
+\subsection*{第2题（15分）}
+\textbf{(1) 已知随机过程 $y_t=ct+\pi a$，其中 $\E c=0,\Var c=1$，$a\sim U(-1,1)$，$a$ 与 $c$ 独立，问 $y_t$ 是否满足宽平稳？}
+
+由 $\E a=0,\Var a=1/3$ 以及独立性，得
+\[\E y_t=0,\quad \Cov(y_t,y_s)=ts+\pi^2/3,\quad \Var(y_t)=t^2+\pi^2/3.\]
+方差随时间改变，协方差也不只依赖时间差，故不是宽平稳过程。
+
+\note{朋友注明题面可能误写为线性形式。若实际原题为 $y_t=c\cos(t+\pi a)$，则 $\E y_t=0$，由积化和差及均匀随机相位可得 $\Cov(y_t,y_s)=\tfrac12\cos(t-s)$，方差为 $1/2$，此时宽平稳。以考场实际题面为准。}
+
+\textbf{(2) 求 AR(1) 模型 $y_t=0.6y_{t-1}+\varepsilon_t$ 的方差，$\sigma_\varepsilon^2=\Var\varepsilon_t$。}
+
+$|0.6|<1$，因果平稳。法一：$y_t=\sum_{j=0}^\infty0.6^j\varepsilon_{t-j}$，所以 $\Var(y_t)=\sigma_\varepsilon^2\sum_{j=0}^\infty0.36^j=\sigma_\varepsilon^2/0.64=1.5625\sigma_\varepsilon^2$。法二：$\gamma(0)=0.36\gamma(0)+\sigma_\varepsilon^2$，移项得同一答案。进一步 $\gamma(k)=0.6^{|k|}\gamma(0)$，$\rho(k)=0.6^{|k|}$。
+\newpage
+\subsection*{第3题（15分）}
+\textbf{解下列差分方程。}
+
+\textbf{(1) $3y_t+13y_{t-1}-11y_{t-2}-5y_{t-3}=0$。}
+
+代入 $y_t=\lambda^t$，得到特征方程
+\[3\lambda^3+13\lambda^2-11\lambda-5=(\lambda-1)(3\lambda^2+16\lambda+5)=(\lambda-1)(3\lambda+1)(\lambda+5)=0.\]
+三个互异实根 $1,-1/3,-5$，所以通解为
+\[\boxed{y_t=C_1+C_2(-1/3)^t+C_3(-5)^t}.\]
+存在模大于1的根且有单位根，方程不满足渐近稳定条件。
+
+\textbf{(2) $y_t-8y_{t-1}+21y_{t-2}-18y_{t-3}=0$。}
+
+特征方程 $\lambda^3-8\lambda^2+21\lambda-18=(\lambda-2)(\lambda-3)^2=0$，根2为单根、根3为二重根。因此通解为
+\[\boxed{y_t=C_1 2^t+(C_2+C_3t)3^t}.\]
+根模均大于1，方程不稳定。题目没有初值，任意常数无需确定。
+\subsection*{第4题（10分）}
+\textbf{如果时间序列数据本身非平稳，仍想使用 ARMA 模型分析数据，有哪些策略可以使用，其中有什么原则？}
+
+核心思想：识别非平稳来源，经过适当变换或去除确定性成分，得到平稳序列，再利用 ARMA 描述线性相关结构。常见策略：
+\begin{enumerate}
+\item 随机趋势：普通差分使序列平稳，建立 ARIMA($p,d,q$)，$\Phi(B)(1-B)^d x_t=\Theta(B)\varepsilon_t$。
+\item 季节非平稳：周期 $s$ 的季节差分 $1-B^s$；必要时与普通差分结合，使用乘积季节模型 SARIMA。
+\item 确定性趋势：用关于 $t$ 的线性或非线性回归、季节指数去除趋势/季节，检验残差相关性（DW、Durbin $h$ 等按适用条件使用），对平稳残差拟合 AR/ARMA。
+\item 方差非平稳：若方差随水平变化，作对数、平方根、Box--Cox 等方差齐性变换；条件异方差则在均值模型之外用 ARCH/GARCH 刻画条件方差。
+\item 分解方法：移动平均、X--11 等提取趋势季节成分，对剩余平稳随机部分建模。
+\end{enumerate}
+原则：按非平稳类型选择方法；差分阶数尽量低（按本课程考试范围，一般普通差分不超过两阶、季节差分一次）；避免过差分引入不可逆 MA 单位根并放大方差。若 $x_t$ 是方差 $\sigma^2$ 的白噪声，则 $\Var(\nabla x_t)=2\sigma^2$、$\Var(\nabla^2 x_t)=6\sigma^2$，一阶差分后 $\rho(1)=-1/2$，可作为过差分警示，但不是充分判据。
+
+每次处理后检验平稳性和纯随机性；若平稳但非白噪声，则识别模型、估计、检验残差及参数；在候选合格模型中按 AIC/SBC 等选择简约模型。预测时需逆差分或逆变换还原原序列尺度。
+
+\note{朋友原答案用 Cramer 分解作说明。不要将“任意非平稳序列必能写成有限多项式趋势加平稳部分”作为无条件定理；差分阶数也须由数据与模型判定。}
+\newpage
+\subsection*{第5题（15分）}
+\textbf{验证下面两个模型的平稳性和可逆性。}
+
+按本课程通常的因果平稳定义：AR 滞后多项式的根都在单位圆外；MA 滞后多项式的根都在单位圆外则可逆。若用递推特征根，则相应根都在单位圆内。
+
+\textbf{(1) $y_t=0.7y_{t-1}+\varepsilon_t+1.3\varepsilon_{t-1}$。}
+\[(1-0.7B)y_t=(1+1.3B)\varepsilon_t.\]
+按教材 MA 项负号写法，$\theta_1=-1.3$。AR 特征根 $\lambda=0.7$，$|\lambda|<1$；MA 递推特征根 $\lambda=-1.3$，$|\lambda|>1$。等价地，滞后多项式 MA 的根为 $-1/1.3$，在单位圆内。故模型\textbf{平稳但不可逆}。若需可逆化，则取教材记号下 MA 系数 $\theta_1=-1/1.3$、新息方差 $1.69\sigma_\varepsilon^2$，保持二阶性质。
+
+\textbf{(2) $y_t+0.4y_{t-1}-2y_{t-2}=\varepsilon_t-1.3\varepsilon_{t-1}+3.5\varepsilon_{t-2}$。}
+按教材负号记法，$\phi_1=-0.4,\phi_2=2,\theta_1=1.3,\theta_2=-3.5$。AR 递推特征方程 $\lambda^2+0.4\lambda-2=0$，
+\[\lambda_{1,2}=\frac{-0.4\pm\sqrt{8.16}}2\approx1.2283,\ -1.6283.\]
+两个根的模均大于1，不符合因果平稳条件。MA 递推特征方程 $\lambda^2-1.3\lambda+3.5=0$，
+\[\lambda_{1,2}=\frac{1.3\pm i\sqrt{12.31}}2\approx0.65\pm1.7543i,\quad |\lambda|=\sqrt{3.5}>1.\]
+故按课堂判别，\textbf{既不平稳（因果意义）也不可逆}。严格数学上无单位圆根时可能存在非因果平稳解；考试通常采用因果模型判别。两例均无 AR、MA 公共因子。
+\subsection*{第6题（11分）}
+\textbf{阐述纯随机性检验的原理和过程，在什么情况下会使用随机性检验？}
+
+白噪声：$\E x_t=\mu$，$\Var(x_t)=\sigma^2$，$\Cov(x_t,x_s)=0$（$t\ne s$）。在经典白噪声检验条件下（如独立同分布白噪声），Bartlett 近似给出非零滞后样本 ACF：$\widehat\rho(k)\overset{a}{\sim}N(0,1/n)$，从而构造统计量检验前 $m$ 阶自相关是否均为零。
+\[H_0:\rho(1)=\cdots=\rho(m)=0,\quad H_1:\text{至少一项非零}.\]
+\[Q_{BP}=n\sum_{k=1}^m\widehat\rho^2(k),\qquad Q_{LB}=n(n+2)\sum_{k=1}^m\frac{\widehat\rho^2(k)}{n-k}.\]
+在原假设及常规条件下，原序列的两统计量渐近服从 $\chi^2(m)$。$Q_{LB}$ 对有限样本作修正，通常更常用。对拟合 ARMA($p,q$) 的残差，常用自由度 $m-p-q$（需为正，其他模型依具体情况调整）。
+
+步骤：计算样本 ACF；选择 $m$（如6或12，并结合季节周期）；计算 $Q_{BP}$ 或 $Q_{LB}$；若统计量超过临界值或 $p$ 值小于显著性水平，则拒绝原假设；否则不能拒绝。使用场合：建模前平稳性检验之后，判断是否有可利用的线性相关；建模后检查残差是否仍存在相关；差分、季节或残差自回归模型的残差诊断；残差平方的检验可用于发现 ARCH 效应。
+
+\note{不拒绝白噪声假设不等于证明完全独立；弱白噪声仍可能存在非线性依赖，例如 ARCH。}
+\newpage
+\small\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\subsection*{第7题（11分）}
+\textbf{详细描述样本偏自相关系数的抽样分布，常见的形态和不同模型下表现的特性和作用，并阐述如何理解偏相关。}
+
+偏自相关 PACF 衡量剔除中间 $k-1$ 个观测值的线性作用之后，$x_t$ 与 $x_{t-k}$ 的线性相关程度。等价地，将中心化的 $x_t$ 对 $x_{t-1},\ldots,x_{t-k}$ 作线性回归，最后一个回归系数 $\phi_{kk}$ 即为 $k$ 阶 PACF。ACF 则包含直接及间接的相关。例：AR(1) 的 $\rho(2)=\phi_1^2$，但 $\phi_{22}=0$。由 Yule--Walker 方程或 Durbin--Levinson 递推计算，前两阶：
+\[\phi_{11}=\rho(1),\qquad \phi_{22}=\frac{\rho(2)-\rho(1)^2}{1-\rho(1)^2}.\]
+样本 PACF 用样本 ACF 代入；Quenouille 定理：对于因果 AR($p$)，在通常渐近条件下，$k>p$ 时 $\widehat\phi_{kk}\overset{a}{\sim}N(0,1/n)$。因此约95\%的点落在 $\pm1.96/\sqrt n$ 内（常简写为 $\pm2/\sqrt n$）。
+\begin{center}\begin{tabular}{lll}\toprule 模型 & ACF & PACF\\\midrule AR($p$)&拖尾&$p$阶截尾\\ MA($q$)&$q$阶截尾&拖尾\\ ARMA($p,q$)&拖尾&拖尾\\ 白噪声&非零滞后为0&非零滞后为0\\\bottomrule\end{tabular}\end{center}
+截尾是某阶之后理论值为0，样本仅在零附近随机波动；拖尾则逐渐衰减而不突然为零。用于模型识别和定阶，应结合 AIC/SBC、参数显著性、残差检验；季节模型考察季节倍数滞后，ARCH 可参考残差平方 PACF（四阶矩有限时）。实际样本截尾不必每一点都在置信界内；上述模型性质针对非退化、最简、平稳可逆模型。
+\subsection*{第8题（13分）}
+\textbf{分别阐述霍特二次指数平滑和布朗二次指数平滑的原理和过程，它们之间有何区别和联系？}
+
+共同原理：一次指数平滑对线性趋势有滞后，稳态滞后量约为 $(1-\alpha)b/\alpha$，故需要估计并修正趋势，进行线性外推。
+
+\textbf{Brown 单参数：}对原始序列平滑一次，再对所得序列平滑一次。给定相同初值（如 $y_1$）及 $0<\alpha<1$，
+\[\begin{aligned}S_t^{(1)}&=\alpha y_t+(1-\alpha)S_{t-1}^{(1)},\\S_t^{(2)}&=\alpha S_t^{(1)}+(1-\alpha)S_{t-1}^{(2)},\\a_t&=2S_t^{(1)}-S_t^{(2)},\quad b_t=\frac{\alpha}{1-\alpha}(S_t^{(1)}-S_t^{(2)}),\\F_{t+m}&=a_t+mb_t.\end{aligned}\]
+\textbf{Holt 双参数：}分别平滑水平和趋势。取 $\widetilde{x}_0,r_0$（可用初期均值差估计趋势），以及 $0<\alpha,\beta<1$，
+\[\begin{aligned}\widetilde{x}_t&=\alpha x_t+(1-\alpha)(\widetilde{x}_{t-1}+r_{t-1}),\\r_t&=\beta(\widetilde{x}_t-\widetilde{x}_{t-1})+(1-\beta)r_{t-1},\qquad \widehat{x}_{t+l}=\widetilde{x}_t+lr_t.\end{aligned}\]
+区别：Brown 用一个参数连续平滑，计算简单；Holt 用两个参数分别控制水平和趋势，更灵活，但选参工作较多，不保证任何数据上都更准确。联系：均为线性趋势的短期预测，预测形式均为水平加超前期数乘趋势。若 Brown 参数为 $\alpha_B$，Holt 取 $\alpha_H=1-(1-\alpha_B)^2$、$\beta=\alpha_B/(2-\alpha_B)$，且初始状态匹配，则 Brown 是 Holt 的特例；在相应创新模型设定下均与某类 ARIMA(0,2,2) 相联系。Brown 采用 main(7) 的符号（其中 $y_t$ 对应教材 $x_t$）；课件储蓄存款例中 Brown $F_{26}\approx263.27$，Holt $F_{26}\approx266.693$（参数不同，见 main(7) 第39--41页）。
+\end{document}

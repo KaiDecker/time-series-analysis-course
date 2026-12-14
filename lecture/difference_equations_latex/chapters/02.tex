@@ -1,0 +1,477 @@
+\section{差分方程}
+\SourcePage{14}
+在经济与管理及其他实际问题中，许多数据都是以等间隔时间周期统计的。例如，银行中的定期存款按所设定的时间间隔计息，外贸出口额按月统计，国民收入按年统计，产品产量按月统计等。这些量是变量，通常称这类变量为离散型变量。描述离散型变量之间关系的数学模型称为离散型模型。对取值离散化的经济变量，差分方程是研究它们之间变化规律的有效方法。
+\begin{LectureEdit}{文字修正}{14}
+原页“数学模型成为离散型模型”按语义整理为“数学模型称为离散型模型”。
+\end{LectureEdit}
+%% PAGE 014 END
+
+%% PAGE 015 BEGIN
+\SourcePage{15}
+\BodyHeading{差分的定义}
+对离散型变量，差分是一个重要概念。设自变量 $t$ 取离散的等间隔整数值：
+\[
+t=0,\pm1,\pm2,\ldots,
+\]
+$y_t$ 是 $t$ 的函数，记作 $y_t=f(t)$。显然，$y_t$ 的取值是一个序列。当自变量由 $t$ 改变到 $t+1$ 时，相应的函数值之差称为函数 $y_t=f(t)$ 在 $t$ 的一阶差分，记作 $\Delta y_t$，即
+\[
+\Delta y_t=y_{t+1}-y_t=f(t+1)-f(t).
+\]
+由于函数值是一个序列，按一阶差分的定义，差分就是序列的相邻值之差。当一阶差分为正值时，表明序列增加，而且其值越大，表明序列增加得越快；当一阶差分为负值时，表明序列减少。
+%% PAGE 015 END
+
+%% PAGE 016 BEGIN
+\SourcePage{16}
+含有自变量、未知函数以及未知函数差分的函数方程，称为差分方程。由于差分方程中必须含有未知函数的差分（自变量、未知函数可以不显含），因此差分方程也可称为含有未知函数差分的函数方程。
+
+例如，
+\[
+\Delta^2y_t-3\Delta y_t-3y_t-t=0
+\]
+就是一个差分方程。按差分定义，任意阶差分都可以表示为函数 $y_t=f(t)$ 在不同点的函数值的线性组合，因此上式又可表示为
+\[
+y_{t+2}-5y_{t+1}+y_t-t=0.
+\]
+正因如此，差分方程又可定义为含有自变量和多个点的未知函数值的函数方程。差分方程中实际所含差分的最高阶数，称为差分方程的阶数；或者说，差分方程中未知函数下标的最大差数称为差分方程的阶数。上例为二阶差分方程。
+\BodyHeading{$n$ 阶差分方程的一般形式}
+\begin{align}
+\Phi(t,y_t,\Delta y_t,\Delta^2y_t,\ldots,\Delta^ny_t)&=0,\tag{1-4}\\
+F(t,y_t,y_{t+1},\ldots,y_{t+n})&=0.\tag{1-5}
+\end{align}
+由于经济学中经常遇到形如式（1-5）的差分方程，所以以后只讨论由式（1-5）表示的差分方程。
+
+若把一个函数 $y_t=\phi(t)$ 代入差分方程中，使其成为恒等式，则称 $y_t=\phi(t)$ 为差分方程的解。含有任意常数的个数等于差分方程阶数的解，称为差分方程的通解；给任意常数以确定值的解，称为差分方程的特解。用以确定通解中任意常数的条件称为初始条件。
+%% PAGE 016 END
+
+%% PAGE 017 BEGIN
+\SourcePage{17}
+\BodyHeading{差分运算}
+\begin{itemize}
+\item 一阶差分：
+\[
+\nabla x_t=x_t-x_{t-1}.
+\]
+\item $p$ 阶差分：
+\[
+\nabla^p x_t=\nabla^{p-1}x_t-\nabla^{p-1}x_{t-1}.
+\]
+\item $k$ 步差分：
+\[
+\nabla_kx_t=x_t-x_{t-k}.
+\]
+\end{itemize}
+\begin{LectureEdit}{记号补全}{17}
+原页第三式的下标在排版中不够完整，按“一步差分”的同一记号体系写为 $\nabla_kx_t=x_t-x_{t-k}$。
+\end{LectureEdit}
+%% PAGE 017 END
+
+%% PAGE 018 BEGIN
+\subsection{延迟算子}
+\SourcePage{18}
+延迟算子类似于一个时间指针：当前序列值乘以一个延迟算子，就相当于把当前序列值的时间向过去拨了一个时刻。记 $B$ 为延迟算子，有
+\[
+x_{t-p}=B^p x_t,\qquad p\ge1.
+\]
+%% PAGE 018 END
+
+%% PAGE 019 BEGIN
+\SourcePage{19}
+延迟算子类似于一个时间指针：当前序列值乘以一个延迟算子，就相当于把当前序列值的时间向过去拨了一个时刻。记 $B$ 为延迟算子，有
+\[
+x_{t-p}=B^p x_t,\qquad p\ge1.
+\]
+%% PAGE 019 END
+
+%% PAGE 020 BEGIN
+\SourcePage{20}
+\BodyHeading{延迟算子的性质}
+\begin{align*}
+B^0&=1,\\
+B(cx_t)&=cB(x_t)=cx_{t-1},\qquad c\text{ 为任意常数},\\
+B(x_t\pm y_t)&=x_{t-1}\pm y_{t-1},\\
+B^n x_t&=x_{t-n},\\
+(1-B)^n&=\sum_{i=0}^{n}(-1)^i\binom{n}{i}B^i,
+\qquad \binom{n}{i}=\frac{n!}{i!(n-i)!}.
+\end{align*}
+%% PAGE 020 END
+
+%% PAGE 021 BEGIN
+\SourcePage{21}
+\BodyHeading{用延迟算子表示差分运算}
+\begin{itemize}
+\item $p$ 阶差分：
+\[
+\nabla^p x_t=(1-B)^p x_t
+=\sum_{i=0}^{p}(-1)^i\binom{p}{i}x_{t-i}.
+\]
+\item $k$ 步差分：
+\[
+\nabla_kx_t=x_t-x_{t-k}=(1-B^k)x_t.
+\]
+\end{itemize}
+\begin{LectureEdit}{公式规范}{21}
+按二项式定理展开 $(1-B)^p$ 时，交替符号应为 $(-1)^i$，组合数为 $\binom pi$，对应项为 $x_{t-i}$；此处统一写成标准形式。
+\end{LectureEdit}
+%% PAGE 021 END
+
+%% PAGE 022 BEGIN
+\subsection{线性差分方程}
+\SourcePage{22}
+线性差分方程：
+\[
+z_t+a_1z_{t-1}+a_2z_{t-2}+\cdots+a_pz_{t-p}=h(t).
+\]
+齐次线性差分方程：
+\[
+z_t+a_1z_{t-1}+a_2z_{t-2}+\cdots+a_pz_{t-p}=0.
+\]
+%% PAGE 022 END
+
+%% PAGE 023 BEGIN
+\SourcePage{23}
+\BodyHeading{线性差分方程解的基本定理}
+以二阶线性差分方程为例。任意阶线性差分方程也有类似结论。
+\BodyHeading{二阶线性差分方程的一般形式}
+\begin{equation}
+y_{t+2}+a(t)y_{t+1}+b(t)y_t=f(t).
+\tag{1-6}
+\end{equation}
+其中 $a(t),b(t),f(t)$ 均为已知函数，且 $b(t)\ne0$。若 $f(t)\ne0$，则式（1-6）称为二阶非齐次线性差分方程；若 $f(t)=0$，则式（1-6）称为
+\begin{equation}
+y_{t+2}+a(t)y_{t+1}+b(t)y_t=0.
+\tag{1-7}
+\end{equation}
+\BodyHeading{定理1}
+若函数 $y_1(t),y_2(t)$ 是二阶齐次线性差分方程（1-7）的解，则
+\[
+y(t)=C_1y_1(t)+C_2y_2(t)
+\]
+也是该方程的解，其中 $C_1,C_2$ 是任意常数。
+\BodyHeading{定理2（二阶齐次线性差分方程解的结构定理）}
+若函数 $y_1(t),y_2(t)$ 是方程（1-7）的线性无关特解，则
+\[
+y_c(t)=C_1y_1(t)+C_2y_2(t)
+\]
+是该方程的通解，其中 $C_1,C_2$ 是任意常数。
+%% PAGE 023 END
+
+%% PAGE 024 BEGIN
+\SourcePage{24}
+\BodyHeading{定理3（非齐次线性差分方程解的结构定理）}
+若 $y^*(t)$ 是二阶非齐次线性差分方程（1-6）的一个特解，$y_c(t)$ 是齐次线性差分方程（1-7）的通解，则差分方程（1-6）的通解为
+\[
+y_t=y_c(t)+y^*(t).
+\]
+\BodyHeading{定理4（解的叠加原理）}
+若函数 $y_1^*(t),y_2^*(t)$ 分别是二阶非齐次线性差分方程
+\[
+y_{t+2}+a(t)y_{t+1}+b(t)y_t=f_1(t),
+\]
+\[
+y_{t+2}+a(t)y_{t+1}+b(t)y_t=f_2(t)
+\]
+的特解，则 $y_1^*(t)+y_2^*(t)$ 是差分方程
+\[
+y_{t+2}+a(t)y_{t+1}+b(t)y_t=f_1(t)+f_2(t)
+\]
+的特解。
+%% PAGE 024 END
+
+%% PAGE 025 BEGIN
+\subsection{一阶常系数线性差分方程的解法}
+\SourcePage{25}
+一阶常系数线性差分方程的一般形式为
+\begin{equation}
+y_{t+1}+ay_t=f(t).
+\tag{3-1}
+\end{equation}
+与之对应的一阶齐次线性差分方程为
+\begin{equation}
+y_{t+1}+ay_t=0.
+\tag{3-2}
+\end{equation}
+\BodyHeading{1. 求齐次线性差分方程的通解}
+为求出方程（3-2）的通解，只要求出其一个非零特解即可。注意到方程（3-2）的特点，$y_{t+1}$ 与 $y_t$ 的关系是常数倍，因此设特解为
+\[
+y_t=\lambda^t,
+\]
+其中 $\lambda$ 是非零待定常数。代入方程（3-2），有
+\[
+\lambda^{t+1}+a\lambda^t=0,
+\qquad \lambda^t(\lambda+a)=0.
+\]
+由于 $\lambda^t\ne0$，所以 $\lambda=-a$。因此齐次方程的通解为
+\[
+y_c=C(-a)^t,\qquad C\text{ 为任意常数}.
+\]
+%% PAGE 025 END
+
+%% PAGE 026 BEGIN
+\SourcePage{26}
+\BodyHeading{一阶非齐次方程的待定特解形式}
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{0.27\linewidth}>{\centering\arraybackslash}p{0.30\linewidth}X}
+\toprule
+$f(t)$ 的形式 & 确定待定特解的条件 & 待定特解的形式\\
+\midrule
+$\rho^tP_m(t)$，$\rho>0$，$P_m$ 为 $m$ 次多项式 & $\rho$ 不是特征根 & $y^*(t)=\rho^tQ_m(t)$\\
+$\rho^tP_m(t)$ & $\rho$ 是特征根 & $y^*(t)=t\rho^tQ_m(t)$\\
+$\rho^t(a\cos\theta t+b\sin\theta t)$ & $\delta=\rho(\cos\theta+i\sin\theta)$ 不是特征根 & $y^*(t)=\rho^t(A\cos\theta t+B\sin\theta t)$\\
+同上 & $\delta$ 是特征根 & $y^*(t)=t\rho^t(A\cos\theta t+B\sin\theta t)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+其中 $Q_m(t)$ 为 $m$ 次多项式，$A,B$ 为待定常数。
+%% PAGE 026 END
+
+%% PAGE 027 BEGIN
+\SourcePage{27}
+\LectureExample[例1]{}
+求差分方程
+\[
+y_{t+1}+y_t=2^t
+\]
+的通解。
+\BodyHeading{解}
+特征方程为 $\lambda+1=0$，特征根 $\lambda=-1$。齐次差分方程的通解为
+\[
+y_c=C(-1)^t.
+\]
+由于 $f(t)=2^t=\rho^tP_0(t)$，其中 $\rho=2$ 不是特征根，设非齐次方程特解为 $y^*(t)=B2^t$。代入原方程：
+\[
+B2^{t+1}+B2^t=2^t,
+\qquad 3B=1.
+\]
+解得 $B=\frac13$。所以
+\[
+\boxed{y_t=C(-1)^t+\frac13 2^t},\qquad C\text{ 为任意常数}.
+\]
+%% PAGE 027 END
+
+%% PAGE 028 BEGIN
+\SourcePage{28}
+\LectureExample[例2]{}
+求差分方程
+\[
+y_{t+1}-y_t=3+2t
+\]
+的通解。
+\BodyHeading{解}
+特征方程为 $\lambda-1=0$，特征根 $\lambda=1$，齐次差分方程的通解为 $y_c=C$。
+
+由于 $f(t)=3+2t=1^tP_1(t)$，且 $\rho=1$ 是特征根，因此设非齐次方程特解为
+\[
+y^*(t)=t(B_0+B_1t).
+\]
+代入已知差分方程，得
+\[
+(t+1)[B_0+B_1(t+1)]-t(B_0+B_1t)=3+2t,
+\]
+即
+\[
+B_0+B_1(2t+1)=3+2t.
+\]
+比较同次幂系数，得 $B_1=1$、$B_0=2$，故 $y^*(t)=2t+t^2$。于是通解为
+\[
+\boxed{y_t=C+2t+t^2},\qquad C\text{ 为任意常数}.
+\]
+%% PAGE 028 END
+
+%% PAGE 029 BEGIN
+\subsection{二阶常系数线性差分方程的解法}
+\SourcePage{29}
+二阶常系数线性差分方程的一般形式为
+\begin{equation}
+y_{t+2}+ay_{t+1}+by_t=f(t).
+\tag{3-6}
+\end{equation}
+其中 $a,b$ 为已知常数，且 $b\ne0$，$f(t)$ 为已知函数。与方程（3-6）对应的二阶齐次线性差分方程为
+\begin{equation}
+y_{t+2}+ay_{t+1}+by_t=0.
+\tag{3-7}
+\end{equation}
+\BodyHeading{1. 求齐次线性差分方程的通解}
+设方程（3-7）有形如
+\[
+y_t=\lambda^t
+\]
+的特解，其中 $\lambda$ 是非零待定常数。代入方程有
+\[
+\lambda^{t+2}+a\lambda^{t+1}+b\lambda^t=0,
+\]
+即
+\[
+\lambda^t(\lambda^2+a\lambda+b)=0.
+\]
+因为 $\lambda^t\ne0$，所以解的充要条件为
+\begin{equation}
+\lambda^2+a\lambda+b=0.
+\tag{3-8}
+\end{equation}
+称式（3-8）为差分方程（3-7）的特征方程，其根称为特征根。
+%% PAGE 029 END
+
+%% PAGE 030 BEGIN
+\SourcePage{30}
+\BodyHeading{特征根的三种情况}
+\begin{enumerate}[label=（\arabic*）]
+\item \textbf{特征方程有相异实根 $\lambda_1$ 与 $\lambda_2$。} 此时两个特解为 $y_1(t)=\lambda_1^t$、$y_2(t)=\lambda_2^t$，线性无关，通解为
+\[
+y_c(t)=C_1\lambda_1^t+C_2\lambda_2^t.
+\]
+\item \textbf{特征方程有同根 $\lambda_1=\lambda_2=\lambda$。} 此时 $y_1(t)=\lambda^t$，另一个线性无关特解为 $y_2(t)=t\lambda^t$，通解为
+\[
+y_c(t)=(C_1+C_2t)\lambda^t.
+\]
+\item \textbf{特征方程有共轭复根 $\alpha\pm i\beta$。} 令
+\[
+r=\sqrt{\alpha^2+\beta^2}=\sqrt b,
+\qquad \cos\omega=\frac{\alpha}{r},\quad \sin\omega=\frac{\beta}{r},
+\]
+则通解为
+\[
+y_c(t)=r^t(C_1\cos\omega t+C_2\sin\omega t).
+\]
+对于 $\lambda^2+a\lambda+b=0$，此时 $\alpha=-a/2$、$\beta=\sqrt{4b-a^2}/2$。
+\end{enumerate}
+%% PAGE 030 END
+
+%% PAGE 031 BEGIN
+\SourcePage{31}
+\LectureExample[例5]{}
+求差分方程
+\[
+y_{t+2}-6y_{t+1}+9y_t=0
+\]
+的通解。
+
+特征方程为 $\lambda^2-6\lambda+9=0$，特征根为二重根 $\lambda_1=\lambda_2=3$，于是
+\[
+\boxed{y_t=(C_1+C_2t)3^t}.
+\]
+\LectureExample[例6]{}
+求差分方程
+\[
+y_{t+2}-4y_{t+1}+16y_t=0
+\]
+满足初值条件 $y_0=1$、$y_1=2+2\sqrt3$ 的特解。
+
+特征方程为 $\lambda^2-4\lambda+16=0$，有一对共轭复根 $\lambda_{1,2}=2\pm2\sqrt3 i$。因此 $r=4$、$\omega=\pi/3$，通解为
+\[
+y_t=4^t\left(C_1\cos\frac{\pi t}{3}+C_2\sin\frac{\pi t}{3}\right).
+\]
+由 $y_0=1$ 得 $C_1=1$；由 $y_1=2+2\sqrt3$ 得 $C_2=1$。所以特解为
+\[
+\boxed{y_t=4^t\left(\cos\frac{\pi t}{3}+\sin\frac{\pi t}{3}\right)}.
+\]
+%% PAGE 031 END
+
+%% PAGE 032 BEGIN
+\SourcePage{32}
+\BodyHeading{二阶常系数非齐次线性差分方程的待定特解形式}
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.38}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{0.26\linewidth}>{\centering\arraybackslash}p{0.26\linewidth}X}
+\toprule
+$f(t)$ 的形式 & 确定待定特解的条件 & 待定特解的形式\\
+\midrule
+$\rho^tP_m(t)$，$\rho>0$ & $\rho$ 不是特征根 & $\rho^tQ_m(t)$\\
+$\rho^tP_m(t)$ & $\rho$ 是单特征根 & $t\rho^tP_m(t)$\\
+$\rho^tP_m(t)$ & $\rho$ 是二重特征根 & $t^2\rho^tP_m(t)$\\
+$\rho^t(a\cos\theta t+b\sin\theta t)$ & $\delta=\rho(\cos\theta+i\sin\theta)$ 不是特征根 & $\rho^t(A\cos\theta t+B\sin\theta t)$\\
+同上 & $\delta$ 是单特征根 & $t\rho^t(A\cos\theta t+B\sin\theta t)$\\
+同上 & $\delta$ 是二重特征根 & $t^2\rho^t(A\cos\theta t+B\sin\theta t)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+其中 $P_m(t)$、$Q_m(t)$ 为 $m$ 次多项式，$A,B$ 为待定常数。
+%% PAGE 032 END
+
+%% PAGE 033 BEGIN
+\SourcePage{33}
+\LectureExample[例7]{}
+求差分方程
+\[
+y_{t+2}-y_{t+1}-6y_t=3^t(2t+1)
+\]
+的通解。
+\BodyHeading{解}
+特征根为 $\lambda_1=-2$、$\lambda_2=3$，齐次通解为
+\[
+y_c=C_1(-2)^t+C_2 3^t.
+\]
+右端 $f(t)=3^t(2t+1)$，其中 $\rho=3$ 是单特征根，设特解为
+\[
+y^*(t)=t3^t(B_0+B_1t).
+\]
+代入差分方程并整理，得
+\[
+(30B_1t+15B_0+33B_1)3^t=(2t+1)3^t.
+\]
+比较系数，得 $B_1=\frac1{15}$、$B_0=-\frac2{25}$，所以
+\[
+y^*(t)=3^t\left(\frac{t^2}{15}-\frac{2t}{25}\right).
+\]
+因此通解为
+\[
+\boxed{y_t=C_1(-2)^t+C_2 3^t+3^t\left(\frac{t^2}{15}-\frac{2t}{25}\right)}.
+\]
+%% PAGE 033 END
+
+%% PAGE 034 BEGIN
+\SourcePage{34}
+\LectureExample[例8]{}
+求差分方程
+\[
+y_{t+2}-6y_{t+1}+9y_t=3^t
+\]
+的通解。
+\BodyHeading{解}
+特征根为二重根 $\lambda_1=\lambda_2=3$，齐次通解为
+\[
+y_c=(C_1+C_2t)3^t.
+\]
+由于 $f(t)=3^t$，且 $\rho=3$ 为二重特征根，设特解为
+\[
+y^*(t)=Bt^2 3^t.
+\]
+代入方程得
+\[
+B(t+2)^2 3^{t+2}-6B(t+1)^2 3^{t+1}+9Bt^2 3^t=3^t,
+\]
+化简为 $18B=1$，故 $B=\frac1{18}$。通解为
+\[
+\boxed{y_t=(C_1+C_2t)3^t+\frac1{18}t^2 3^t}.
+\]
+\begin{LectureEdit}{系数修正}{34}
+原页推导中得到 $B=1/18$，但最后一行把特解系数写成 $1/15$。代回差分方程可得左端为 $18B\cdot3^t$，故正确系数应为 $1/18$。
+\end{LectureEdit}
+%% PAGE 034 END
+
+%% PAGE 035 BEGIN
+\SourcePage{35}
+\LectureExample[例9]{}
+求差分方程
+\[
+y_{t+2}-3y_{t+1}+3y_t=5
+\]
+满足初值条件 $y_0=5$、$y_1=8$ 的特解。
+\BodyHeading{解}
+特征方程为 $\lambda^2-3\lambda+3=0$，特征根为
+\[
+\lambda_{1,2}=\frac32\pm\frac{\sqrt3}{2}i.
+\]
+因此 $r=\sqrt3$、$\omega=\pi/6$，齐次通解为
+\[
+y_c(t)=(\sqrt3)^t\left(C_1\cos\frac{\pi t}{6}+C_2\sin\frac{\pi t}{6}\right).
+\]
+右端为常数5，设特解 $y^*(t)=B$。代入得 $B-3B+3B=5$，所以 $B=5$。
+
+由 $y_0=5$ 得 $C_1=0$；由 $y_1=8$ 得 $C_2=2\sqrt3$。故所求特解为
+\[
+\boxed{y_t=2(\sqrt3)^{t+1}\sin\frac{\pi t}{6}+5}.
+\]
+%% PAGE 035 END
+
+%% PAGE 036 BEGIN

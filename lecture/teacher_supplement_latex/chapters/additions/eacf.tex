@@ -1,0 +1,55 @@
+\Needspace{9\baselineskip}
+\subsection{延伸自相关函数（EACF）法：ARMA模型阶数识别}
+\SourcePage{6.3《平稳时序建模》第19、87页}
+\InsertAt{书本第3章“ARMA模型识别”中，ACF/PACF初步识别之后、模型估计之前；与Pandit--Wu方法并列作为混合模型定阶的补充。}
+\TeacherOriginal{6.3 第19页}{ARMA序列的阶数，直接通过自相关图较难确定，较常用的方法有Pandit-Wu方法(后将介绍)或延伸自相关函数(EACF)法。}
+\TeacherOriginal{6.3 第87页}{1984年Tiao(刁锦寰)和Tsay提出了可鉴定ARMA模型阶数的延伸自相关函数法（EACF）。}
+\ReviewText
+教师课件在第19、87页只介绍了EACF的名称、提出者及其用途，没有给出EACF表、计算步骤或配套例题。因此，下面的操作说明和示意表属于整理者补充，不是老师课件原文，也不应误认为老师在这批课件中完整讲授过EACF算法。
+
+\Needspace{4\baselineskip}
+\subsubsection{基本思想与表格结构}
+\EditorText
+EACF（extended autocorrelation function，延伸自相关函数）的目的，是把混合模型ARMA$(p,q)$的阶数识别转化为观察一张二维表。表的行对应候选AR阶数 $p$，列对应候选MA阶数 $q$。对不同候选AR阶数进行滤波/估计后，计算相应延伸序列的样本自相关，并根据其是否显著异于零，将表中元素编码为：
+\begin{itemize}
+  \item $O$：该位置的延伸样本自相关在选定显著性水平下不显著异于零；
+  \item $X$：该位置的延伸样本自相关显著异于零；
+  \item $*$：该位置可能为 $O$，也可能为 $X$，不作为识别三角形顶点的关键依据。
+\end{itemize}
+常见做法是以约两倍标准误作为显著性判断的参考界限；具体标准误及表格编码应以所用软件的实现为准。
+
+\Needspace{5\baselineskip}
+\subsubsection[如何从EACF表读出(p,q)]{如何从EACF表读出$(p,q)$}
+\EditorText
+若数据近似来自ARMA$(p,q)$，理论上EACF表会在位置 $(p,q)$ 附近出现一个由不显著元素 $O$ 组成的右下三角形。识别时寻找较清晰、较大的 $O$ 三角形，其左上顶点的行、列位置分别给出候选AR阶数和MA阶数。下面是ARMA$(1,1)$的理论形态示意（不是本课程某组数据的计算结果）：
+\begin{center}
+\small
+\begin{tabular}{c|cccccc}
+\toprule
+候选AR阶数 $p$ $\backslash$ MA阶数 $q$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+0 & $X$ & $X$ & $X$ & $X$ & $X$ & $X$\\
+1 & $X$ & $O$ & $O$ & $O$ & $O$ & $O$\\
+2 & $*$ & $X$ & $O$ & $O$ & $O$ & $O$\\
+3 & $*$ & $*$ & $X$ & $O$ & $O$ & $O$\\
+4 & $*$ & $*$ & $*$ & $X$ & $O$ & $O$\\
+5 & $*$ & $*$ & $*$ & $*$ & $X$ & $O$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\small 图表说明：$O$三角形的左上顶点位于$(1,1)$，故该示意表提示ARMA$(1,1)$。\normalsize
+
+\Needspace{4\baselineskip}
+\subsubsection{考试中的使用步骤与注意事项}
+\EditorText
+\begin{enumerate}
+  \item 先检查序列是否平稳；若存在趋势或季节性，先按题意进行差分或季节差分，并处理均值。
+  \item 选择候选AR阶数和MA阶数的最大范围，计算EACF表。
+  \item 将不显著的延伸自相关标为 $O$，显著的标为 $X$，寻找 $O$ 三角形的左上顶点，得到候选 $(p,q)$。
+  \item 对候选ARMA模型进行参数估计，检查参数显著性、残差白噪声性，并结合AIC、SBC/BIC等准则比较模型。
+\end{enumerate}
+\ReviewText
+EACF是辅助定阶工具，不是唯一判据。有限样本、异常值、差分阶数选择、模型参数接近边界或多个模型近似等情况，都可能使表格中的 $O$ 三角形不清晰；若出现多个候选顶点，应保留多个候选模型并继续做估计与诊断，不能只凭一张EACF表直接断言模型唯一正确。
+
+\EditorText
+方法说明参考：Tsay与Tiao（1984）关于EACF的原始论文；SAS/ETS《The ESACF Method》对滤波序列、EACF表及三角形顶点判读的说明。此处为便于开卷查阅的概念性步骤，不展开软件内部的迭代最小二乘计算。

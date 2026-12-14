@@ -1,0 +1,57 @@
+\subsection{AR(2)自相关函数的三类衰减形态}
+\SourcePage{6.2《平稳时序模型性质》第44--50页}
+\InsertAt{书本第2章AR(2)的自相关函数部分，在平稳性判别之后。}
+\TeacherText 对零均值因果平稳AR(2)模型 $x_t=\phi_1x_{t-1}+\phi_2x_{t-2}+\varepsilon_t$，用 $x_{t-k}$ 乘两边再取期望，由 $\E(x_{t-k}\varepsilon_t)=0$（$k\ge1$），得到
+\begin{align*}
+\gamma_k&=\E(x_{t-k}x_t)=\phi_1\gamma_{k-1}+\phi_2\gamma_{k-2},\
+\rho_k&=\phi_1\rho_{k-1}+\phi_2\rho_{k-2},\qquad k\ge1.
+\end{align*}
+利用 $\rho_{-1}=\rho_1$ 和 $\rho_0=1$，初始条件是
+\[
+\rho_1=\phi_1+\phi_2\rho_1,\qquad \rho_2=\phi_1\rho_1+\phi_2.
+\]
+特征方程 $\lambda^2-\phi_1\lambda-\phi_2=0$，判别式 $D=\phi_1^2+4\phi_2$。以下依特征根分类。
+\TeacherText \textbf{（1）$D>0$：两个不同实根。}
+\[
+\lambda_{1,2}=\frac{\phi_1\pm\sqrt{D}}{2},\qquad
+\rho_k=b_1\lambda_1^k+b_2\lambda_2^k.
+\]
+常数 $b_1,b_2$ 由上述初始条件确定，自相关函数呈混合指数衰减。
+\EditorText 也可用 $\rho_0=1$ 和 $\rho_1=\phi_1/(1-\phi_2)$ 直接计算
+\[
+b_1=\frac{\rho_1-\lambda_2}{\lambda_1-\lambda_2},\qquad b_2=1-b_1.
+\]
+实根为负时可以出现正负交替，不能把“指数衰减”理解为必然单调。
+
+\TeacherText \textbf{（2）$D=0$：二重实根。} $\lambda_1=\lambda_2=\lambda=\phi_1/2$，对应形式为
+\[
+\rho_k=(b_1+b_2 k)\lambda^k.
+\]
+\EditorText 当 $\lambda\ne0$ 时，$b_1=1,\ b_2=\rho_1/\lambda-1$；若两根均为零，模型退化为白噪声，$\rho_k=0$（$k\ge1$）。重根多出一个关于 $k$ 的因子，但平稳时仍然衰减。
+
+\TeacherText \textbf{（3）$D<0$：一对共轭复根。} 特征根为
+\[
+\lambda_{1,2}=\frac{\phi_1\pm i\sqrt{-D}}{2}=r e^{\pm i\omega}.
+\]
+课件指出ACF呈阻尼正弦波衰减。
+\ReviewText 第47页将两项均写成余弦、把复根的模写成 $-\phi_2$。按复根形式核对，正确表达为
+\[
+r=\sqrt{-\phi_2},\quad \omega=\arg(\lambda_1),\quad
+\rho_k=r^k\{b_1\cos(k\omega)+b_2\sin(k\omega)\}.
+\]
+\EditorText 由初始条件 $b_1=1$，$b_2=(\rho_1/r-\cos\omega)/\sin\omega$。对于因果平稳模型，$r<1$，所以振幅随滞后阶数衰减。
+
+\subsubsection{例3.5：两组复根模型的自相关图}
+\SourcePage{6.2 第49--50页}
+\TeacherOriginal{6.2 第49页}{自相关系数呈现出“伪周期”性。}
+\TeacherText 课件例3.5（3）为 $x_t=x_{t-1}-0.5x_{t-2}+\varepsilon_t$；（4）为 $x_t=-x_{t-1}-0.5x_{t-2}+\varepsilon_t$，第50页将后者描述为“自相关系数不规则衰减”。
+\TeacherText
+\PairFig{src_62_49_1.png}{src_62_50_1.png}{课件例3.5（3）、（4）原自相关图（第49、50页，依次从左到右）。}
+\EditorText 两例的根模均为 $1/\sqrt{2}$，但根的幅角分别为 $\pi/4$ 与 $3\pi/4$。由 $\rho_0=1,\rho_1=\pm 2/3$ 递推，可得
+\begin{center}\small
+\begin{tabular}{crrrrrrr}\toprule
+$k$&0&1&2&3&4&5&6\\\midrule
+例（3）&1&$2/3$&$1/6$&$-1/6$&$-1/4$&$-1/6$&$-1/24$\\
+例（4）&1&$-2/3$&$1/6$&$1/6$&$-1/4$&$1/6$&$-1/24$\\\bottomrule
+\end{tabular}\end{center}
+两组都是有阻尼的振荡；原图的描述并非指第二组不存在周期性的三角成分。

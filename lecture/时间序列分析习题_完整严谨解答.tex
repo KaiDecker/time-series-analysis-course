@@ -1,0 +1,1069 @@
+% !TeX program = xelatex
+% 自包含文件。使用 XeLaTeX 编译两遍；不需要外部图片或自带字体文件。
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=22mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,array,tabularx}
+\usepackage{xcolor,enumitem,setspace,needspace,caption,fancyhdr,tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+\setmainfont{DejaVu Serif}
+\xeCJKsetup{CJKmath=true}
+\definecolor{headink}{HTML}{18354F}
+\definecolor{sourcegray}{HTML}{65707C}
+\definecolor{reviewink}{HTML}{754C21}
+\hypersetup{pdftitle={时间序列分析习题：完整严谨解答},pdfsubject={原习题16题及解答},bookmarksopen=true}
+\setstretch{1.065}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2.5em}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}\setlength{\abovedisplayshortskip}{4pt plus 2pt}\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+\setlist{leftmargin=2em,topsep=3pt,itemsep=1pt,parsep=0pt}
+\setcounter{tocdepth}{1}
+\ctexset{section={format=\Large\bfseries\color{headink},beforeskip=16pt,afterskip=7pt},subsection={format=\large\bfseries\color{headink},beforeskip=10pt,afterskip=4pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 时间序列分析｜习题与解答}
+\fancyhead[R]{\small 开卷考试查阅版}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{第\thesection 题\quad #1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Step}[1]{\par\Needspace{3\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Problem}[1]{\par\noindent\textbf{题目（原习题第#1页）}\par\nobreak}
+\newcommand{\Solution}{\par\Needspace{3\baselineskip}\noindent\textbf{解答}\par\nobreak}
+\newcommand{\Review}[1]{\par\noindent{\color{reviewink}\textbf{【题面核对】}}#1\par}
+\newcommand{\Conclusion}[1]{\par\noindent\textbf{结论：}#1\par}
+\newcommand{\TeacherReq}[1]{\par\noindent\textbf{【答题要求】}#1\par}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\FigCap}[1]{\par\smallskip{\small #1}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 时间序列分析习题：完整解答}\par\smallskip
+{\small 原习题16题 · 按原题顺序 · 定义、条件、推导、结论 · 开卷查阅用}
+\end{center}
+\noindent 本讲义以《时间序列分析习题.pdf》（5页）为题目来源。题面转录仅统一数学符号、明显排版错字和标点；解答为整理者推导，遵照课堂答题要求（由使用者提供），不冒称老师原话。题面不充分、矛盾或图示不正确的地方以“题面核对”标明。$D X$ 与 $\Var(X)$ 同义；白噪声创新的方差记为 $\sigma_\varepsilon^2>0$。AR 模型的平稳判据采用课程中的因果、创新与过去正交的模型口径。\par
+\noindent 原题第1--5页依次对应第1--6、7--13、14、15、16题。第12题对应课堂作业1；第2题对应课堂作业2；第1、3题对应家庭作业1、2；第4--6题对应课堂作业3--5。其余题保留原题序号，不擅自指定作业类别。
+{\small\tableofcontents}
+\clearpage
+\Needspace{10\baselineskip}
+\section{集邮问题}
+\Problem{1}
+设有一套邮票，共 $n$ 张，收集到每一张的概率相等，而且独立。
+\begin{enumerate}[label=(\arabic*)]
+\item 假设你收集了 $m$ 张，其中不同邮票张数 $X$，求 $X$ 的均值。
+\item 假如你想收集到全部邮票，你总共需要收集 $Y$ 张，求 $Y$ 的均值。
+\end{enumerate}
+\Solution
+\Step{（1）已收集的不同邮票张数。}设 $n\ge1$，每次抽取独立、等概率地得到 $n$ 种邮票之一，允许重复。记第 $j$ 次抽得的种类为 $U_j$，则 $U_j$ 独立同分布，且 $\Prob(U_j=i)=1/n$。
+
+对固定种类 $i$，先定义
+\[
+I_{ij}=\begin{cases}1,&U_j=i,\\0,&U_j\ne i.\end{cases}
+\]
+每个 $I_{ij}$ 服从两点分布（伯努利分布）$\operatorname{Bern}(1/n)$。\textbf{固定 $i$ 时，不同抽取次数 $j$ 的指示变量相互独立}，这是题设独立性的直接结果。
+
+再令 $X_i=\ind\{\text{前 $m$ 次至少收集到一张第 $i$ 种邮票}\}$，$i=1,\ldots,n$。由于 $X_i$ 是取值为0或1的随机变量，它服从伯努利分布。由各次抽取的独立性，
+\begin{align*}
+\Prob(X_i=0)&=\Prob(I_{i1}=0,\ldots,I_{im}=0)
+=\left(1-\frac1n\right)^m,\\
+\Prob(X_i=1)&=1-\left(1-\frac1n\right)^m=:p_m,\\
+\E X_i&=p_m,\qquad \Var(X_i)=p_m(1-p_m).
+\end{align*}
+由于某一类无论出现多少次都只计一次，不同种类总数 $X=\sum_{i=1}^nX_i$。利用期望的线性性（不要求 $X_i$ 独立），得到
+\[
+\boxed{\E X=n\left[1-\left(1-\frac1n\right)^m\right].}
+\]
+当 $m=0$ 时直接有 $X=0$；当 $n=1,m\ge1$ 时 $X=1$。
+\Review{老师要求写清独立性。在本题中独立的是各次抽取；不同种类是否出现的 $X_i$ 一般并不独立。例如 $m=1,n>1$ 时，$\Prob(X_1=1,X_2=1)=0$，而 $\Prob(X_1=1)\Prob(X_2=1)=1/n^2>0$。不可将两类指示变量混淆。}
+
+\Step{（2）收集齐全所需的总次数。}令 $T_k$ 为已经收齐 $k-1$ 种以后，再等到首次抽中一种新邮票所需要的抽取次数（包含成功那一次），$k=1,\ldots,n$。于是
+\[
+Y=T_1+T_2+\cdots+T_n.
+\]
+在第 $k$ 个阶段，已有 $k-1$ 种，尚缺 $n-k+1$ 种，每次独立抽取获得新种类的概率为 $p_k=(n-k+1)/n>0$。在成功之前，已收集种类集合不变。给定进入阶段时的任意历史，每次后续抽取仍然独立且等概率；因此对整数 $r\ge1$，
+\[
+\Prob(T_k=r\mid\text{进入第 $k$ 阶段的历史})=(1-p_k)^{r-1}p_k.
+\]
+条件分布不依赖于该历史，故 $T_k\sim\operatorname{Geom}(p_k)$，其尾概率 $\Prob(T_k>r)=(1-p_k)^r$。这也保证每阶段在有限时间内完成的概率为1。用非负整数随机变量的尾和公式，
+\[
+\E T_k=\sum_{r=0}^\infty\Prob(T_k>r)=\sum_{r=0}^\infty(1-p_k)^r=\frac1{p_k}=\frac{n}{n-k+1}.
+\]
+逐段条件分布只依赖 $k$，所以各阶段等待时间事实上相互独立；不过求期望只需线性性。于是
+\[
+\boxed{\E Y=\sum_{k=1}^n\frac{n}{n-k+1}=n\left(1+\frac12+\cdots+\frac1n\right).}
+\]
+\Conclusion{第一问统计固定次数中出现的种类数；第二问统计收齐全部种类的随机等待次数。二者不能混用。}
+
+\Needspace{10\baselineskip}
+\section{随机取帽子的均值与方差}
+\Problem{1}
+在一次集会上，$n$ 个人把他们的帽子放到房间的中央混合到一起，而后每个人随机地选取一顶，求每人拿到自己的帽子的人数 $X$ 的均值和方差。
+\Solution
+\Step{第一步：定义指示变量和分布。}设帽子无放回分配，$n!$ 种排列等可能。令
+\[
+X_i=\begin{cases}1,&\text{第 $i$ 个人拿到自己的帽子},\\0,&\text{否则},\end{cases}
+\quad i=1,\ldots,n;\qquad X=\sum_{i=1}^nX_i.
+\]
+对 $n\ge2$，固定第 $i$ 人拿对帽子后，剩余有 $(n-1)!$ 种排列。故
+\[
+\Prob(X_i=1)=\frac{(n-1)!}{n!}=\frac1n,\quad
+\Prob(X_i=0)=1-\frac1n,
+\]
+即 $X_i\sim\operatorname{Bern}(1/n)$（两点式分布）。由 $X_i^2=X_i$，
+\[
+\E X_i=\frac1n,\qquad
+D X_i=\E X_i^2-(\E X_i)^2=\frac1n\left(1-\frac1n\right).
+\]
+\Step{第二步：求总人数的均值。}利用期望的线性性，
+\[
+\boxed{\E X=\sum_{i=1}^n\E X_i=n\cdot\frac1n=1.}
+\]
+\Step{第三步：说明不独立，并计算协方差。}对于 $i\ne j$，两人都拿对后只剩 $(n-2)!$ 种排列。因此
+\[
+\E(X_iX_j)=\Prob(X_i=1,X_j=1)=\frac{1}{n(n-1)}\ne\frac1{n^2}.
+\]
+所以 $X_i,X_j$ 不独立，不能直接将方差相加。按协方差定义，
+\[
+\Cov(X_i,X_j)=\frac1{n(n-1)}-\frac1{n^2}=\frac1{n^2(n-1)}.
+\]
+\Step{第四步：展开总人数的方差。}
+\begin{align*}
+D X&=D\left(\sum_{i=1}^nX_i\right)
+=\sum_{i=1}^nD X_i+2\sum_{1\le i<j\le n}\Cov(X_i,X_j)\\
+&=n\frac1n\left(1-\frac1n\right)+2\binom n2\frac1{n^2(n-1)}\\
+&=1-\frac1n+\frac1n=1.
+\end{align*}
+\Conclusion{当 $n\ge2$ 时，$\boxed{\E X=1,\ D X=1}$。当 $n=1$ 时，$X\equiv1$，$\E X=1,D X=0$。严谨作答必须先写出两点分布，再计算协方差，不能误认为每个人拿对帽子的事件独立。}
+
+\Needspace{10\baselineskip}
+\section{联合正态随机向量的线性变换}
+\Problem{1}
+$X,Y$ 为联合正态分布，$X\sim N(0,\sigma_1^2)$，$Y\sim N(0,\sigma_2^2)$，$X,Y$ 的协方差为 $\sigma_{XY}$，求 $Z_1=X+Y+a$，$Z_2=X-Y+b$ 的联合分布。
+\Solution
+\Step{第一步：写出随机向量及其联合分布。}记
+\[
+\bm U=\begin{pmatrix}X\\Y\end{pmatrix},\quad
+\Sigma=\begin{pmatrix}\sigma_1^2&\sigma_{XY}\\\sigma_{XY}&\sigma_2^2\end{pmatrix}.
+\]
+由题设 $X,Y$ 联合正态，均值为零，协方差矩阵为 $\Sigma$，所以 $\bm U\sim N_2(\bm0,\Sigma)$。$\Sigma$ 半正定，满足 $\sigma_{XY}^2\le\sigma_1^2\sigma_2^2$。
+
+联合正态的性质：任意线性组合服从一维正态（允许退化）；任意边缘子向量仍为正态；在条件变量协方差非奇异时，其条件分布亦为正态。此题使用第一条确定变换后的联合分布，用后两条可进一步核对边缘及条件分布。
+
+\Step{第二步：将题目写成仿射变换。}令
+\[
+\bm Z=\begin{pmatrix}Z_1\\Z_2\end{pmatrix},\quad
+M=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+\bm c=\begin{pmatrix}a\\b\end{pmatrix},\qquad \bm Z=M\bm U+\bm c.
+\]
+对任意实数 $u,v$，有
+\[
+u Z_1+v Z_2=(u+v)X+(u-v)Y+ua+vb.
+\]
+由于右端是联合正态向量的线性组合再加常数，故服从正态分布。任意线性组合均正态，按多元正态的等价定义，$\bm Z$ 联合正态。这一步不能只用两个边缘各自正态来代替。
+
+\Step{第三步：计算均值向量、协方差矩阵。}利用仿射变换公式，$\E\bm Z=M\E\bm U+\bm c=\bm c$，且 $\Cov(\bm Z)=M\Sigma M^{\mathsf T}$。逐项计算：
+\begin{align*}
+\Var(Z_1)&=\Var(X+Y)=\sigma_1^2+\sigma_2^2+2\sigma_{XY}=:v_1,\\
+\Var(Z_2)&=\Var(X-Y)=\sigma_1^2+\sigma_2^2-2\sigma_{XY}=:v_2,\\
+\Cov(Z_1,Z_2)&=\Cov(X+Y,X-Y)\\
+&=\Var(X)-\Cov(X,Y)+\Cov(Y,X)-\Var(Y)\\
+&=\sigma_1^2-\sigma_2^2=:c_{12}.
+\end{align*}
+由联合正态分布由均值和协方差唯一确定，得到所求分布
+\[
+\boxed{\begin{pmatrix}Z_1\\Z_2\end{pmatrix}\sim N_2\!\left(
+\begin{pmatrix}a\\b\end{pmatrix},
+\begin{pmatrix}
+\sigma_1^2+\sigma_2^2+2\sigma_{XY}&\sigma_1^2-\sigma_2^2\\
+\sigma_1^2-\sigma_2^2&\sigma_1^2+\sigma_2^2-2\sigma_{XY}
+\end{pmatrix}\right).}
+\]
+\Step{第四步：边缘及条件分布核对。}由联合正态的边缘性质，$Z_1\sim N(a,v_1)$，$Z_2\sim N(b,v_2)$。若 $v_2>0$，则
+\[
+Z_1\mid (Z_2=z)\sim N\left(a+\frac{c_{12}}{v_2}(z-b),\ v_1-\frac{c_{12}^2}{v_2}\right).
+\]
+同理当 $v_1>0$ 时，$Z_2\mid(Z_1=z)\sim N(b+c_{12}(z-a)/v_1,\ v_2-c_{12}^2/v_1)$。这里的条件分布是正态向量的正规条件分布，不用零概率事件的普通条件概率商式。
+\Conclusion{联合分布已如上确定；$Z_1,Z_2$ 独立当且仅当 $\sigma_1^2=\sigma_2^2$（联合正态时零协方差等价于独立）。若 $\Sigma$ 奇异，仍可用退化二元正态描述，不应无条件写含 $\det\Sigma$ 分母的密度公式。}
+
+\Needspace{10\baselineskip}
+\section{两个均匀变量的最大值分布}
+\Problem{1}
+$X_1\sim U(0,1),\ X_2\sim U(0,1),\ Z=\max(X_1,X_2)$，求 $Z$ 的分布。
+\Solution
+\Step{第一步：随机变量性质与取值范围。}最大值是 $(X_1,X_2)$ 的连续函数，故 $Z$ 是随机变量。由边缘分布，$\Prob(0<X_1<1)=\Prob(0<X_2<1)=1$，两事件同时成立的概率为1，所以 $0<Z<1$ 几乎必然。设共同边缘分布函数为
+\[
+F(x)=\begin{cases}0,&x\le0,\\x,&0<x<1,\\1,&x\ge1.\end{cases}
+\]
+\Step{第二步：先不假定独立，按定义计算。}对任意 $z\in\R$，
+\[
+F_Z(z)=\Prob(Z\le z)=\Prob(X_1\le z,X_2\le z)=F_{X_1,X_2}(z,z).
+\]
+当 $0<z<1$ 时，该联合概率由联合分布决定。题目只给边缘分布，没有说明 $X_1,X_2$ 独立，故不能直接写成 $z^2$。利用交事件的概率界，还可知
+\[
+\max(0,2z-1)\le F_Z(z)\le z,\qquad 0<z<1.
+\]
+\Step{第三步：若题目补充相互独立条件。}此时才有
+\[
+F_Z(z)=\Prob(X_1\le z)\Prob(X_2\le z)=F(z)^2,
+\]
+所以
+\[
+\boxed{F_Z(z)=\begin{cases}0,&z\le0,\\z^2,&0<z<1,\\1,&z\ge1,\end{cases}\qquad
+f_Z(z)=2z\,\ind_{(0,1)}(z).}
+\]
+\Step{第四步：给出不独立的反例。}设 $U\sim U(0,1)$。若 $X_1=X_2=U$，则 $Z=U$，在 $0<z<1$ 时 $F_Z(z)=z$，不是 $z^2$。若 $X_1=U,X_2=1-U$，则最大值至少为 $1/2$，有 $F_Z(z)=0$（$z<1/2$），$F_Z(z)=2z-1$（$1/2\le z<1$），$z\ge1$ 时为1。这两组变量均具有题设的边缘分布。
+\Conclusion{原题条件不足，$Z$ 的分布不唯一。只有补充独立性后才能得到 $F_Z(z)=z^2$（$0<z<1$）。}
+
+\Needspace{10\baselineskip}
+\section{两个均匀变量的最小值分布}
+\Problem{1}
+$X_1\sim U(0,1),\ X_2\sim U(0,1),\ Z=\min(X_1,X_2)$，求 $Z$ 的分布。
+\Solution
+\Step{第一步：随机变量性质与取值范围。}最小值是随机向量 $(X_1,X_2)$ 的连续函数，故为随机变量；$0<Z<1$ 几乎必然。两者边缘分布函数均为上题的 $F$。
+\Step{第二步：用对立事件表达分布函数。}对任意实数 $z$，
+\begin{align*}
+F_Z(z)&=\Prob(Z\le z)=1-\Prob(Z>z)\\
+&=1-\Prob(X_1>z,X_2>z)\\
+&=F(z)+F(z)-F_{X_1,X_2}(z,z).
+\end{align*}
+最后一式由容斥公式得到。由于联合分布未知，最小值分布也不能唯一确定；对 $0<z<1$，其概率界为 $z\le F_Z(z)\le\min(1,2z)$。
+\Step{第三步：补充独立性时计算。}若 $X_1,X_2$ 相互独立，则
+\[
+F_Z(z)=1-[1-F(z)]^2.
+\]
+所以
+\[
+\boxed{F_Z(z)=\begin{cases}0,&z\le0,\\2z-z^2,&0<z<1,\\1,&z\ge1,\end{cases}\qquad
+f_Z(z)=2(1-z)\,\ind_{(0,1)}(z).}
+\]
+\Step{第四步：不独立反例。}若 $X_1=X_2=U\sim U(0,1)$，则 $Z=U$，分布函数在 $(0,1)$ 上是 $z$。若 $X_1=U,X_2=1-U$，则 $Z\le1/2$，分布函数在 $0<z<1/2$ 时是 $2z$，$z\ge1/2$ 时是1，$z\le0$ 时是0。
+\Conclusion{题设未给独立性，不能得到唯一分布。独立情形才有 $F_Z(z)=2z-z^2$（$0<z<1$）。最大值用“都不超过”，最小值常用补事件“都超过”，两者不能混写。}
+
+\Needspace{16\baselineskip}
+\section{一维与二维随机游走回到原点}
+\Problem{1}
+\begin{enumerate}[label=(\arabic*)]
+\item 设某人在数轴上从原点 $O$ 出发，每一步独立地以概率 $p$ 向右移动一个单位，以概率 $1-p$ 向左移动1个单位（$0<p<1$），求该人移动 $n$ 步后仍回到原点的概率。
+\item 设某人在平面直角坐标系中从原点 $O$ 出发，每一步独立地向四个方向移动，概率分别为：向右移动1个单位的概率为 $p_1$，向上为 $p_2$，向左为 $p_3$，向下为 $p_4$，其中 $p_1+p_2+p_3+p_4=1$ 且 $p_i>0$（$i=1,2,3,4$），求该人移动 $n$ 步后仍回到原点的概率。
+\end{enumerate}
+\Solution
+\subsection*{（1）一维随机游走}
+\Step{第一步：建立马尔可夫链，写一步转移矩阵。}令 $S_k$ 为第 $k$ 步后的位置，$S_0=0$，状态空间为 $\Z$。设步进变量 $\xi_k\in\{-1,1\}$ 独立同分布，且 $\Prob(\xi_k=1)=p,\ \Prob(\xi_k=-1)=q=1-p$。于是
+\[
+S_{k+1}=S_k+\xi_{k+1},\qquad S_n=\sum_{k=1}^n\xi_k.
+\]
+给定当前状态 $S_k=i$，下一步只由独立于过去的 $\xi_{k+1}$ 决定，故为齐次马尔可夫链。一步转移矩阵 $P=(p_{ij})_{i,j\in\Z}$ 的每个元素为
+\[
+p_{ij}=\Prob(S_{k+1}=j\mid S_k=i)=
+\begin{cases}p,&j=i+1,\\q,&j=i-1,\\0,&\text{其他}.
+\end{cases}
+\]
+按 $\ldots,-2,-1,0,1,2,\ldots$ 的状态次序，矩阵的中央部分为
+\[
+\begin{array}{c|ccccc}
+ &-2&-1&0&1&2\\\hline
+-2&0&p&0&0&0\\
+-1&q&0&p&0&0\\
+0&0&q&0&p&0\\
+1&0&0&q&0&p\\
+2&0&0&0&q&0
+\end{array}
+\quad\text{（边界外仍有相应 $q,p$，为双向无限矩阵。）}
+\]
+完整矩阵的每行恰有两个非零元素，行和 $p+q=1$。初始分布为 $\Prob(S_0=0)=1$；所求是 $(P^n)_{00}$。
+\Step{第二步：转化为二项分布，先讨论奇偶性。}定义 $B_k=\ind\{\xi_k=1\}$，则 $B_k$ 为相互独立的 $\operatorname{Bern}(p)$ 随机变量。向右总步数 $R_n=\sum_{k=1}^nB_k\sim\operatorname{Bin}(n,p)$，向左步数为 $n-R_n$。因此
+\[
+S_n=R_n-(n-R_n)=2R_n-n,\qquad S_n=0\Longleftrightarrow R_n=n/2.
+\]
+若 $n$ 为奇数，不可能回到原点。按老师建议，在偶数情形把总步数设为 $2m$（$m\ge0$），则左右各走 $m$ 步：
+\[
+\Prob(S_{2m}=0)=\Prob(R_{2m}=m)=\binom{2m}{m}p^m q^m.
+\]
+\Conclusion{$\displaystyle\boxed{\Prob(S_n=0)=\begin{cases}0,&n\text{ 为奇数},\\\binom{2m}{m}[p(1-p)]^m,&n=2m.\end{cases}}$}
+
+\subsection*{（2）二维随机游走}
+\Step{第一步：状态空间及一步转移概率矩阵。}记 $\bm S_k=(U_k,V_k)$ 为第 $k$ 步的位置，$\bm S_0=(0,0)$，状态空间 $\Z^2$。由独立步进，下一步的条件分布只依赖当前位置，故为齐次马尔可夫链。以所有格点为矩阵行、列下标，完整一步转移矩阵由以下元素唯一确定：
+\[
+P_{(i,j),(r,s)}=\begin{cases}
+p_1,&(r,s)=(i+1,j),\\
+p_2,&(r,s)=(i,j+1),\\
+p_3,&(r,s)=(i-1,j),\\
+p_4,&(r,s)=(i,j-1),\\
+0,&\text{其他}.
+\end{cases}
+\]
+每行和为 $p_1+p_2+p_3+p_4=1$。二维状态空间无限，按上述元素定义矩阵比写任意有限截块更加完整；所求为 $(P^n)_{(0,0),(0,0)}$。
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=.8]
+\draw[->,gray] (-2.5,0)--(2.6,0) node[right]{$x$};\draw[->,gray] (0,-2.1)--(0,2.2) node[above]{$y$};
+\fill (0,0) circle (2pt) node[below left]{$O$};
+\draw[->,very thick] (0,0)--(1.65,0) node[midway,above]{$p_1$};
+\draw[->,very thick] (0,0)--(0,1.65) node[midway,right]{$p_2$};
+\draw[->,very thick] (0,0)--(-1.65,0) node[midway,above]{$p_3$};
+\draw[->,very thick] (0,0)--(0,-1.65) node[midway,right]{$p_4$};
+\end{tikzpicture}\FigCap{二维随机游走的一步转移（依据题图重绘）}
+\end{center}
+\Step{第二步：讨论返回原点的必要条件。}令 $R,L,U,D$ 分别为向右、左、上、下的步数，则
+\[
+R+L+U+D=n,\qquad \bm S_n=(R-L,U-D).
+\]
+返回原点当且仅当 $R=L$ 且 $U=D$。因此 $n=2(R+U)$ 必为偶数。以下设总步数 $n=2N$。设左右方向共走 $2r$ 步，上下方向共走 $2s$ 步，其中 $r+s=N$，$r,s\ge0$，这样回到原点就要求 $R=L=r,\ U=D=s$。
+
+\Step{第三步：利用两个二项分布的联合概率（按老师要求）。}令 $h=p_1+p_3$，$v=p_2+p_4=1-h$，$H$ 为 $2N$ 步中水平方向的总步数。由于每一步的水平指示变量独立同分布为 $\operatorname{Bern}(h)$，故
+\[
+H\sim\operatorname{Bin}(2N,h),\quad
+\Prob(H=2r)=\binom{2N}{2r}h^{2r}v^{2s}.
+\]
+给定哪些步是水平、哪些步是竖直，水平子序列中向右的条件概率为 $p_1/h$，向左为 $p_3/h$；竖直子序列中向上的条件概率为 $p_2/v$，向下为 $p_4/v$。原来各步独立，所以给定该方向类别序列后，两组步进仍分别独立，两组之间也独立。上述计数的条件分布只依赖组的长度，不依赖这些步所在的具体位置。因此只给定 $H=2r$ 也得到
+\[
+R\mid H=2r\sim\operatorname{Bin}(2r,p_1/h),\qquad
+U\mid H=2r\sim\operatorname{Bin}(2s,p_2/v),
+\]
+且两者在此条件下独立。于是给定 $H=2r$ 时回到原点的联合概率为
+\[
+\Prob(R=r,U=s\mid H=2r)
+=\binom{2r}{r}\left(\frac{p_1p_3}{h^2}\right)^r
+ \binom{2s}{s}\left(\frac{p_2p_4}{v^2}\right)^s.
+\]
+由全概率公式，乘以水平步数的概率并对 $r$ 求和（$s=N-r$）：
+\begin{align*}
+\Prob(\bm S_{2N}=(0,0))
+&=\sum_{r=0}^N\binom{2N}{2r}h^{2r}v^{2(N-r)}\\[-2pt]
+&\quad\cdot\binom{2r}{r}\frac{(p_1p_3)^r}{h^{2r}}
+ \binom{2(N-r)}{N-r}\frac{(p_2p_4)^{N-r}}{v^{2(N-r)}}\\
+&=\sum_{r=0}^N\frac{(2N)!}{(r!)^2[(N-r)!]^2}
+(p_1p_3)^r(p_2p_4)^{N-r}.
+\end{align*}
+\Step{第四步：用多项分布复核。}四方向计数共同服从多项分布。固定 $R=L=r,U=D=s$ 的路径数为 $(2N)!/(r!r!s!s!)$，每条路径的概率为 $(p_1p_3)^r(p_2p_4)^s$。不同 $r$ 的事件互斥，故得到同一结果。
+\Conclusion{奇数步返回概率为0；偶数 $n=2N$ 时，}
+\[
+\boxed{\Prob(\bm S_{2N}=(0,0))=\sum_{r=0}^N\frac{(2N)!}{(r!)^2[(N-r)!]^2}(p_1p_3)^r(p_2p_4)^{N-r}.}
+\]
+\TeacherReq{“两个二项分布的联合”需要先条件于水平步数；不能在总步数固定时把水平、竖直的无条件计数直接当作相互独立。}
+
+\Needspace{16\baselineskip}
+\section{反射壁、吸收壁与蚂蚁最终被吸收}
+\Problem{2}
+一只蚂蚁在直线上的位置 $1,2,\ldots,n$ 上进行随机游走，其中 $n\ge2$ 为固定正整数。蚂蚁每一步独立地以概率 $p$（$0<p<1$）向左移动一个单位，以概率 $1-p$ 向右移动一个单位。位置1为反射壁，到达位置1后下一步必定向右移动（从1只能转移到2）；位置 $n$ 为吸收壁（蜘蛛所在位置），到达后永远停留在 $n$。设 $X_t$ 表示时刻 $t$ 的位置。
+\begin{enumerate}[label=(\arabic*)]
+\item 写出该马尔科夫链的一步转移概率矩阵 $P=(p_{ij})_{n\times n}$。
+\item 证明：无论从哪个初始位置 $i\in\{1,2,\ldots,n-1\}$ 出发，最终被蜘蛛吃掉的概率均为1，即
+\[\lim_{t\to\infty}\Prob(X_t=n\mid X_0=i)=1.\]
+\end{enumerate}
+\Solution
+\Step{（1）写状态空间及转移概率。}记 $q=1-p$。状态空间 $I=\{1,\ldots,n\}$；由题设每次转移的条件分布只取决于当前位置，故 $\{X_t\}$ 为齐次马尔可夫链。对 $n\ge3$，非零元素为
+\[
+p_{12}=1,\quad p_{i,i-1}=p,\quad p_{i,i+1}=q\quad(2\le i\le n-1),\quad p_{nn}=1.
+\]
+其余元素均为0。一般三对角结构（$n\ge6$ 时示意；较小阶数按上述元素规则填写）为
+\[
+P=\begin{pmatrix}
+0&1&0&\cdots&0&0\\
+p&0&q&\cdots&0&0\\
+0&p&0&\ddots&0&0\\
+\vdots&\ddots&\ddots&\ddots&\ddots&\vdots\\
+0&\cdots&0&p&0&q\\
+0&\cdots&0&0&0&1
+\end{pmatrix}.
+\]
+当 $n=2$ 时，$P=\begin{pmatrix}0&1\\0&1\end{pmatrix}$；当 $n=3$ 时，$P=\begin{pmatrix}0&1&0\\p&0&q\\0&0&1\end{pmatrix}$。每个矩阵元素非负，每行和为1；状态 $n$ 是吸收态，状态1不是吸收态。
+
+\Step{（2）方法一：从任意起点给出统一的吸收概率下界。}固定 $X_0=i$，记 $\Prob_i(\cdot)=\Prob(\cdot\mid X_0=i)$，首次到达吸收态的时间为
+\[
+T=\inf\{t\ge0:X_t=n\},
+\]
+约定从未到达时 $T=\infty$。设 $L=n-1$，$\delta=q^{n-2}>0$。从任一未吸收位置 $j<n$ 出发，只要连续向右，在至多 $L$ 步内必到达 $n$。若 $j=1$，第一步必到2，只需之后 $n-2$ 次向右，概率为 $q^{n-2}$；若 $2\le j<n$，只需 $n-j\le n-2$ 次向右，概率为 $q^{n-j}\ge\delta$。当 $n=2$ 时 $\delta=1$，同样成立。
+
+所以对任意未吸收起点，$\Prob_j(T\le L)\ge\delta$。利用马尔可夫性并按第 $kL$ 步状态分解，有
+\begin{align*}
+\Prob_i(T>(k+1)L)
+&=\sum_{j=1}^{n-1}\Prob_i(T>kL,X_{kL}=j)\Prob_j(T>L)\\
+&\le(1-\delta)\Prob_i(T>kL).
+\end{align*}
+归纳可得 $\Prob_i(T>kL)\le(1-\delta)^k\to0$。事件 $\{T>kL\}$ 递减到 $\{T=\infty\}$，由概率的连续性，$\Prob_i(T=\infty)=0$。由于状态 $n$ 一旦到达便永不离开，对任意 $t$，$\{X_t=n\}=\{T\le t\}$，故
+\[
+\boxed{\lim_{t\to\infty}\Prob(X_t=n\mid X_0=i)=\Prob_i(T<\infty)=1.}
+\]
+\Step{方法二：对最终吸收概率建立差分方程。}令 $u_i=\Prob_i(T<\infty)$。按第一步条件化，得到
+\[
+u_1=u_2,\qquad u_n=1,\qquad u_i=p u_{i-1}+q u_{i+1}\quad(2\le i\le n-1).
+\]
+令 $d_i=u_{i+1}-u_i$，则 $q d_i=p d_{i-1}$（$2\le i\le n-1$）。边界 $u_1=u_2$ 给出 $d_1=0$，逐项递推所有 $d_i=0$，因此 $u_1=\cdots=u_n=1$。$n=2$ 时直接由边界成立。这是对实际吸收概率建立的必要方程，其唯一解为1，故证明成立。
+\Conclusion{任意确定初始位置均以概率1最终被吸收，进而任意初始分布也如此。不能凭“存在平稳分布”直接断言吸收，且不需要假设起点均匀。若进一步求平稳分布，则 $\pi=(0,\ldots,0,1)$ 是唯一平稳分布。}
+
+\Needspace{10\baselineskip}
+\section{随机振幅与随机相位的正弦过程}
+\Problem{2}
+$y_t=A\sin(\omega t+\theta t)$，其中 $\E A=0,\ D A=1,\ \theta\sim U(0,2\pi)$，$A$ 和 $\theta$ 独立，证明：$y_t$ 满足平稳。
+\Review{PDF 第2页确实写的是 $\omega t+\theta t$，不是 $\omega t+\theta$，也没有注明时间指标集。两种写法的协方差不同。此前综合资料采用的修正式为 $A\sin(\omega t+\theta)$；下面先解该常见随机相位题，再严格讨论PDF字面式，避免悄悄改题。若最后一项实际指随时间变化的随机变量 $\theta_t$，仅给单个边缘分布还不足以确定跨时刻联合分布。}
+\Solution
+\TeacherReq{只问“平稳”而未指定严平稳时，以下按宽平稳回答。三步：二阶矩存在（并求均值）；计算二阶矩或相关函数，检查是否仅与时差有关；明确总结。}
+\subsection*{情形A：随机相位 $y_t=A\sin(\omega t+\theta)$}
+\Step{第一步：说明随机变量性质和二阶矩存在，并计算均值。}固定 $t$，$y_t$ 是随机向量 $(A,\theta)$ 的连续函数，故为随机变量。由题设
+\[
+\E(A^2)=D A+(\E A)^2=1,
+\qquad 0\le y_t^2=A^2\sin^2(\omega t+\theta)\le A^2.
+\]
+因此 $\E y_t^2\le1<\infty$；由 Cauchy--Schwarz 不等式，$\E|y_t|<\infty$。由 $A$ 与 $\theta$ 独立，
+\[
+m_y(t)=\E y_t=\E A\cdot\E[\sin(\omega t+\theta)]=0,
+\]
+与时间起点 $t$ 无关。实际上 $\theta$ 在一整周期均匀，也有 $\E\sin(\omega t+\theta)=0$。
+\Step{第二步：计算二阶矩与相关函数。}用独立性和 $\E A^2=1$，
+\begin{align*}
+R_y(t,t+\tau)
+&=\E[y_t y_{t+\tau}]\\
+&=\frac1{2\pi}\int_0^{2\pi}\sin(\omega t+x)\sin(\omega(t+\tau)+x)\dd x\\
+&=\frac1{4\pi}\int_0^{2\pi}\bigl[\cos(\omega\tau)-\cos(2\omega t+\omega\tau+2x)\bigr]\dd x\\
+&=\frac12\cos(\omega\tau).
+\end{align*}
+最后一项在整数个周期上的积分为0。取 $\tau=0$，得到 $\E y_t^2=1/2$，$D y_t=1/2$；又均值为0，$\Cov(y_t,y_{t+\tau})=R_y(t,t+\tau)$。结果只依赖时差 $\tau$，与时间起点 $t$ 无关。
+\Step{第三步：总结。}该过程二阶矩存在、均值为常数、二阶相关仅依赖时差，故
+\[
+\boxed{\{y_t\}\text{ 宽平稳},\quad \E y_t=0,\quad \gamma(\tau)=\tfrac12\cos(\omega\tau).}
+\]
+若额外要求严平稳：对任意共同平移 $h$，把随机相位替换为 $(\theta+\omega h)\bmod 2\pi$，其分布仍为 $U(0,2\pi)$ 且与 $A$ 独立，所以所有有限维联合分布不变。这一修正式还满足严平稳。
+
+\subsection*{情形B：按原PDF字面式 $y_t=A\sin((\omega+\theta)t)$}
+\Step{第一步：二阶矩与均值。}同样有 $\E y_t^2\le \E A^2=1$，由独立性及 $\E A=0$ 可得 $\E y_t=0$，二阶矩存在。
+\Step{第二步：在正整数时间集上计算。}若 $t,s\in\{1,2,\ldots\}$，则
+\begin{align*}
+R_y(t,s)&=\frac1{2\pi}\int_0^{2\pi}\sin((\omega+x)t)\sin((\omega+x)s)\dd x\\
+&=\frac1{4\pi}\int_0^{2\pi}\bigl[\cos((t-s)(\omega+x))-\cos((t+s)(\omega+x))\bigr]\dd x\\
+&=\begin{cases}1/2,&t=s,\\0,&t\ne s.\end{cases}
+\end{align*}
+因为对非零整数 $k$，$\int_0^{2\pi}\cos(k(\omega+x))\dd x=0$；当 $t=s$ 时，第一项恒为1，且 $t+s\ne0$。
+\Step{第三步：按时间指标集总结。}若 $t=1,2,\ldots$，上述结果只依赖时差，故宽平稳。若时间集包含 $0$ 和 $1$，则 $y_0=0$，$D y_0=0$，而 $D y_1=1/2$，方差不恒定，故不宽平稳。若时间连续且包括所有正实数，则由有界收敛 $\E y_t^2\to0$（$t\downarrow0$），但 $\E y_1^2=1/2$，亦不宽平稳。
+\Conclusion{考试务必先确认题式中的 $\theta$ 是随机相位还是随机频率，并写出时间指标集；情形A与情形B不能用同一套相关函数。}
+
+\Needspace{10\baselineskip}
+\section{随机频率余弦过程的平稳性}
+\Problem{2}
+$y_t=\cos\theta t$，其中 $\theta\sim U(0,2\pi)$，讨论 $y_t$ 的平稳性。
+\Solution
+\Step{第一步：二阶矩存在及均值。}对固定 $t$，$y_t$ 是 $\theta$ 的连续函数，故为随机变量。由于 $|\cos(\theta t)|\le1$，有 $\E y_t^2\le1<\infty$。先按正整数时间集 $t=1,2,\ldots$ 讨论：
+\[
+\E y_t=\frac1{2\pi}\int_0^{2\pi}\cos(tx)\dd x
+=\left.\frac{\sin(tx)}{2\pi t}\right|_0^{2\pi}=0.
+\]
+\Step{第二步：计算二阶相关函数，判断是否依赖时间起点。}对正整数 $s,t$，用积化和差公式，
+\begin{align*}
+R_y(t,s)&=\frac1{2\pi}\int_0^{2\pi}\cos(tx)\cos(sx)\dd x\\
+&=\frac1{4\pi}\int_0^{2\pi}[\cos((t-s)x)+\cos((t+s)x)]\dd x\\
+&=\begin{cases}1/2,&t=s,\\0,&t\ne s.\end{cases}
+\end{align*}
+这是由于 $t+s$ 为非零整数、$t-s$ 为整数。于是 $D y_t=1/2$，且均值为0，$\gamma(\tau)=\tfrac12\ind_{\{0\}}(\tau)$ 仅依赖整数时差 $\tau=s-t$。
+\Step{第三步：讨论宽平稳结论及其他时间集。}在 $t=1,2,\ldots$ 上，二阶矩存在、均值不变、协方差仅依赖时间差，故宽平稳。若允许 $t=0$，则 $y_0=1$，$\E y_0=1\ne \E y_1=0$，因此在非负整数或全体整数时间集上不宽平稳。若时间为全部正实数，$\E y_t=\sin(2\pi t)/(2\pi t)$ 一般不是常数（例如 $t=1/4$ 与 $t=1$），故不宽平稳。
+
+\Step{补充：正整数时间集上是否严平稳？}不能仅说“宽平稳不一定严平稳”，而应构造一个实际反例。严平稳要求将同一组时刻共同平移后联合分布不变；因此对应的有界联合矩必须相同。取 $(1,2)$ 与其平移 $(2,3)$，
+\begin{align*}
+\E(y_1^2 y_2)
+&=\frac1{2\pi}\int_0^{2\pi}\cos^2 x\cos 2x\dd x=\frac14,\\
+\E(y_2^2 y_3)
+&=\frac1{2\pi}\int_0^{2\pi}\cos^2(2x)\cos(3x)\dd x=0.
+\end{align*}
+第一式用 $\cos^2 x=(1+\cos 2x)/2$；第二式中频率3与4的余弦积分正交。两组相同相对时刻的联合矩不同，故不严平稳。
+\Conclusion{$t=1,2,\ldots$：宽平稳但不严平稳；$t=0,1,2,\ldots$ 或全部正实数：不宽平稳。题面未指定时间集，因此应按这些情形讨论。}
+
+\Needspace{10\baselineskip}
+\section{三阶常系数齐次差分方程}
+\Problem{2}
+求解 $y_{t+3}-y_{t+2}+2y_{t+1}-8y_t=0$。
+\Solution
+\Step{第一步：判定方程类型，建立特征方程。}这是三阶常系数线性齐次差分方程。按通常约定 $t=0,1,\ldots$，任意初值 $(y_0,y_1,y_2)$ 都可通过递推唯一确定解，所以齐次解空间是三维实线性空间。设试探解 $y_t=\lambda^t$（先取 $\lambda\ne0$），代回原方程得到
+\[
+\lambda^t(\lambda^3-\lambda^2+2\lambda-8)=0.
+\]
+因此特征方程为
+\[
+\lambda^3-\lambda^2+2\lambda-8=(\lambda-2)(\lambda^2+\lambda+4)=0.
+\]
+常数项为 $-8\ne0$，故不存在零特征根，不会因约去 $\lambda^t$ 遗漏特征根。
+\Step{第二步：求出全部特征根及幅角。}一实根为 $\lambda_1=2$；其余为
+\[
+\lambda_{2,3}=\frac{-1\pm\sqrt{1-16}}2=\frac{-1\pm i\sqrt{15}}2.
+\]
+两复根的模 $\rho=\sqrt{(1/2)^2+(\sqrt{15}/2)^2}=2$。取上半平面根的辐角 $\varphi\in(0,\pi)$，则
+\[
+\cos\varphi=-\frac14,\quad \sin\varphi=\frac{\sqrt{15}}4,
+\qquad \varphi=\arccos\left(-\frac14\right)\in(\pi/2,\pi).
+\]
+因此 $\lambda_2=2e^{i\varphi},\ \lambda_3=2e^{-i\varphi}$。注意不能直接用反正切得到错误象限。
+\Step{第三步：构造齐次通解并说明完整性。}三个不同非零特征根分别给出解 $\lambda_j^t$。它们的初值矩阵（取 $t=0,1,2$）为 Vandermonde 矩阵，其行列式 $\prod_{i<j}(\lambda_j-\lambda_i)\ne0$，因此线性无关。对共轭根取实部、虚部，得到实值线性无关解 $2^t\cos(t\varphi)$ 和 $2^t\sin(t\varphi)$，与 $2^t$ 共同构成三维齐次解空间的基。故实数形式通解为
+\[
+\boxed{y_t=2^t\bigl[C_1+C_2\cos(t\varphi)+C_3\sin(t\varphi)\bigr],\quad
+\varphi=\arccos(-1/4).}
+\]
+\Step{第四步：验算与总结。}每个复指数项代回原式都乘以其特征多项式值0；实部和虚部由于线性性也满足原方程，故其线性组合满足原式。未给初值，$C_1,C_2,C_3$ 为三个独立任意实常数，不再求值。所有根的模均为2，若另问渐近稳定性，则该齐次系统不渐近稳定。
+
+\Needspace{10\baselineskip}
+\section{二阶非齐次差分方程：共振与待定系数}
+\Problem{2}
+求解 $y_{t+2}-2y_{t+1}-3y_t=3^t(2t^2+t-6)$。
+\Solution
+\Step{第一步：先求对应齐次方程。}令线性算子 $(Ly)_t=y_{t+2}-2y_{t+1}-3y_t$。对应齐次方程 $Ly=0$ 的特征方程是
+\[
+\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)=0,
+\]
+两互异非零实根为 $3,-1$。取初值 $t=0,1$ 的矩阵
+$\begin{pmatrix}1&1\\3&-1\end{pmatrix}$ 行列式 $-4\ne0$，故两解线性无关；二阶递推由两个初值唯一确定，所以齐次通解为
+\[
+y_t^{(h)}=C_1 3^t+C_2(-1)^t.
+\]
+\Step{第二步：判断共振并设非齐次特解。}右端为 $3^t$ 乘二次多项式，$3$ 是特征多项式的单根。按待定系数法，必须额外乘一次 $t$，故设
+\[
+y_t^{(p)}=t3^t(At^2+Bt+C)=3^t P(t),\quad P(t)=At^3+Bt^2+Ct.
+\]
+说明：若直接设 $3^t$ 乘二次多项式，其最高次项在代入时由于特征根3而抵消，不能匹配右端的二次项。乘 $t$ 正是消除一次共振的要求。
+\Step{第三步：代回原方程，展开各项并比较系数。}将 $y^{(p)}$ 代入，利用 $3^{t+2}=9\cdot3^t$、$3^{t+1}=3\cdot3^t$，约去 $3^t\ne0$：
+\[
+9P(t+2)-6P(t+1)-3P(t)=2t^2+t-6.
+\]
+其中
+\begin{align*}
+P(t+1)&=At^3+(3A+B)t^2+(3A+2B+C)t+(A+B+C),\\
+P(t+2)&=At^3+(6A+B)t^2+(12A+4B+C)t+(8A+4B+2C).
+\end{align*}
+代入上式并合并同类项得
+\[
+36At^2+(90A+24B)t+(66A+30B+12C)=2t^2+t-6.
+\]
+比较二次、一次、常数项的系数：
+\[
+\begin{cases}
+36A=2,\\
+90A+24B=1,\\
+66A+30B+12C=-6.
+\end{cases}
+\]
+顺次求得 $A=1/18$，$5+24B=1$ 即 $B=-1/6$，$11/3-5+12C=-6$ 即 $C=-7/18$。所以一个特解为
+\[
+y_t^{(p)}=\frac{3^t}{18}(t^3-3t^2-7t).
+\]
+\Step{第四步：写完整通解并证明结构。}由于 $L$ 是线性算子，$Ly^{(h)}=0$，$Ly^{(p)}=3^t(2t^2+t-6)$，因此 $L(y^{(h)}+y^{(p)})=3^t(2t^2+t-6)$。反之，任意原方程的解 $y$ 满足 $L(y-y^{(p)})=0$，故 $y-y^{(p)}$ 必属于前述齐次解空间。因而
+\[
+\boxed{y_t=C_1 3^t+C_2(-1)^t+\frac{3^t}{18}(t^3-3t^2-7t).}
+\]
+验算：$36A=2$，$90A+24B=1$，$66A+30B+12C=-6$，故特解确实使左端等于原右端；两个齐次项使左端为0。未给初值，保留 $C_1,C_2$ 两个任意实常数。
+
+\Needspace{10\baselineskip}
+\section{概率积分变换：\texorpdfstring{$Y=F_X(X)$}{Y=F(X)} 的分布}
+\Problem{2}
+$X$ 为任意分布的随机变量，$y=F(x)$ 是 $X$ 的分布函数，证明：$y\sim U(0,1)$。
+\Review{将原题中的随机变量写为 $Y=F_X(X)$，函数记为 $F_X(x)$。若“任意分布”包括离散或有跳跃的分布，原结论并不成立；需要增加分布函数连续这一条件。普通反函数存在还需要严格单调（至少在有效取值区间上）。分布函数本来右连续，但仅凭右连续不能推出反函数存在，也不能推出均匀分布。}
+\Solution
+\Step{第一步：首先证明 $Y$ 是随机变量。}设 $X$ 是实值随机变量，$F_X(x)=\Prob(X\le x)$。分布函数 $F_X$ 单调不减且右连续，因此是 Borel 可测函数。随机变量的 Borel 可测函数仍是随机变量，所以 $Y=F_X(X)$ 是随机变量。不能把任意非可测函数也包括在这个结论中。
+\Step{第二步：讨论取值范围。}任意 $x\in\R$，有 $0\le F_X(x)\le1$，故 $0\le Y\le1$。记 $G(y)=\Prob(Y\le y)$，则 $y<0$ 时 $G(y)=0$，$y\ge1$ 时 $G(y)=1$。关键是证明在 $0<y<1$ 上 $G(y)=y$，并处理端点。
+
+\Step{第三步（老师所述反函数方法）：若 $F_X$ 连续且严格递增。}若 $F_X$ 在整个实数轴严格递增且连续，则由两端极限0、1及介值定理，对每个 $0<y<1$ 存在唯一 $x_y=F_X^{-1}(y)$，满足 $F_X(x_y)=y$。对在有效区间严格递增、区间外取0或1的常见分布，同样可在有效区间取逆。由单调性，
+\begin{align*}
+G(y)&=\Prob(F_X(X)\le y)\\
+&=\Prob(X\le F_X^{-1}(y))\\
+&=F_X(F_X^{-1}(y))=y.
+\end{align*}
+第一行是分布函数定义，第二行依赖严格单调与正确的取逆条件，第三行用到 $F_X$ 是 $X$ 的分布函数。
+
+\Step{第四步（一般连续情形）：无需额外假设严格递增。}若 $F_X$ 连续但有平坦区间，普通反函数可能不存在。对 $0<y<1$ 定义广义阈值
+\[
+b_y=\sup\{x\in\R:F_X(x)\le y\}.
+\]
+因为 $\lim_{x\to-\infty}F_X(x)=0$、$\lim_{x\to+\infty}F_X(x)=1$，该集合非空且有上界，故 $b_y$ 有限。由单调性和连续性（包含右连续性），$F_X(b_y)=y$：左侧可取集合中的点趋向上确界，得 $F_X(b_y)\le y$；若严格小于 $y$，由右连续性可在 $b_y$ 右侧找到仍小于 $y$ 的点，矛盾。单调性进一步给出
+\[
+\{x:F_X(x)\le y\}=(-\infty,b_y],\quad
+G(y)=\Prob(X\le b_y)=F_X(b_y)=y.
+\]
+由 $G$ 本身的右连续性，$G(0)=\lim_{y\downarrow0}G(y)=0$；由 $y\uparrow1$ 可得 $\Prob(Y<1)=1$，而 $G(1)=1$。结合第二步，
+\[
+\boxed{G(y)=\begin{cases}0,&y\le0,\\y,&0<y<1,\\1,&y\ge1,\end{cases}\qquad Y\sim U(0,1).}
+\]
+\Step{第五步：说明为什么“任意分布”不成立。}例如 $X$ 以各 $1/2$ 的概率取0与1，则 $F_X(0)=1/2$、$F_X(1)=1$。此时 $Y=F_X(X)$ 也只以各 $1/2$ 的概率取 $1/2$ 和1，显然不是连续均匀分布。更一般地，如果 $F_X$ 在 $x_0$ 有正跳跃，那么 $\Prob(X=x_0)>0$，从而 $\Prob(Y=F_X(x_0))\ge\Prob(X=x_0)>0$，均匀分布不可能有这种点质量。
+\Conclusion{原题在分布函数连续时成立（而且这也是 $F_X(X)$ 服从连续均匀分布的必要条件）。答题顺序必须包括可测性、范围、取逆所需条件、分布函数定义、右连续性与最终结论。}
+
+\Needspace{10\baselineskip}
+\section{不用格林函数证明 AR(2) 协方差递推}
+\Problem{2}
+不利用格林公式证明下述结论：平稳 AR(2) 模型的协方差函数递推公式为
+\[
+\begin{cases}
+\displaystyle\gamma_0=\frac{1-\phi_2}{(1+\phi_2)(1-\phi_1-\phi_2)(1+\phi_1-\phi_2)}\sigma_\varepsilon^2,\\[4pt]
+\displaystyle\gamma_1=\frac{\phi_1\gamma_0}{1-\phi_2},\\[4pt]
+\gamma_k=\phi_1\gamma_{k-1}+\phi_2\gamma_{k-2},\quad k\ge2.
+\end{cases}
+\]
+\Solution
+\Step{第一步：写出模型、平稳条件与创新的正交性质。}考虑因果平稳 AR(2)
+\[
+X_t=\phi_1 X_{t-1}+\phi_2 X_{t-2}+\varepsilon_t,
+\quad \E\varepsilon_t=0,\quad \Var(\varepsilon_t)=\sigma_\varepsilon^2.
+\]
+白噪声与过去的序列值正交，即 $\Cov(\varepsilon_t,X_{t-j})=0$（$j\ge1$）。这是因果创新模型的条件；仅说白噪声各时刻不相关，并不能自动推出与任意非因果解的过去正交。按课程平稳 AR 口径，$\phi_1+\phi_2<1$，$\phi_2-\phi_1<1$，$-1<\phi_2<1$（下一题证明）。取期望，$\mu=(\phi_1+\phi_2)\mu$，故 $\mu=0$。若模型另含常数项，先中心化即可，不改变协方差函数。
+
+定义 $\gamma_k=\Cov(X_t,X_{t-k})$，宽平稳保证与时间起点无关，且 $\gamma_{-k}=\gamma_k$。下面直接使用协方差运算，不展开格林函数。
+\Step{第二步：先求 $k\ge2$ 的递推及 $k=1$ 的特殊关系。}对 $k\ge1$，两边与 $X_{t-k}$ 求协方差，得
+\[
+\gamma_k=\phi_1\gamma_{k-1}+\phi_2\gamma_{k-2}
++\Cov(\varepsilon_t,X_{t-k}).
+\]
+最后一项为0。$k\ge2$ 时立即得到
+\[
+\boxed{\gamma_k=\phi_1\gamma_{k-1}+\phi_2\gamma_{k-2},\quad k\ge2.}
+\]
+当 $k=1$ 时，$\gamma_{-1}=\gamma_1$，于是 $\gamma_1=\phi_1\gamma_0+\phi_2\gamma_1$。平稳条件保证 $1-\phi_2>0$，所以
+\[
+\boxed{\gamma_1=\frac{\phi_1}{1-\phi_2}\gamma_0.}
+\]
+再令 $k=2$：
+\[
+\gamma_2=\phi_1\gamma_1+\phi_2\gamma_0
+=\left(\frac{\phi_1^2}{1-\phi_2}+\phi_2\right)\gamma_0.
+\]
+\Step{第三步：利用 $k=0$ 的方程求 $\gamma_0$。}注意 $\varepsilon_t$ 与当前 $X_t$ 不正交。由原模型及创新与过去正交，
+\[
+\Cov(\varepsilon_t,X_t)=\Cov(\varepsilon_t,\phi_1X_{t-1}+\phi_2X_{t-2}+\varepsilon_t)=\sigma_\varepsilon^2.
+\]
+因此原方程两边与 $X_t$ 求协方差得到
+\[
+\gamma_0=\phi_1\gamma_1+\phi_2\gamma_2+\sigma_\varepsilon^2.
+\]
+将上面的 $\gamma_1,\gamma_2$ 代入，
+\begin{align*}
+\sigma_\varepsilon^2
+&=\gamma_0-\phi_1\gamma_1-\phi_2\gamma_2\\
+&=\left[1-\phi_2^2-\frac{\phi_1^2(1+\phi_2)}{1-\phi_2}\right]\gamma_0\\
+&=\frac{1+\phi_2}{1-\phi_2}\bigl[(1-\phi_2)^2-\phi_1^2\bigr]\gamma_0\\
+&=\frac{(1+\phi_2)(1-\phi_1-\phi_2)(1+\phi_1-\phi_2)}{1-\phi_2}\gamma_0.
+\end{align*}
+平稳域内所有三个分母因子均为正，故可除得
+\[
+\boxed{\gamma_0=\frac{(1-\phi_2)\sigma_\varepsilon^2}{(1+\phi_2)(1-\phi_1-\phi_2)(1+\phi_1-\phi_2)}.}
+\]
+\Conclusion{三个式子全部由 Yule--Walker 协方差方程推出，未使用格林函数。特别要区分 $k=0$、$k=1$、$k\ge2$，不能在 $k=0$ 时误把 $\Cov(\varepsilon_t,X_t)$ 写成0。}
+
+\Needspace{16\baselineskip}
+\section{AR(2) 平稳域及三种参数平面的映射}
+\Problem{3}
+考虑二阶自回归模型 $AR(2)$：$X_t=\phi_1X_{t-1}+\phi_2X_{t-2}+\varepsilon_t$，其中 $\{\varepsilon_t\}$ 为白噪声序列。
+\begin{enumerate}[label=(\arabic*)]
+\item 写出该模型平稳的充要条件（用系数 $\phi_1,\phi_2$ 表示），并说明平稳域在 $(\phi_1,\phi_2)$ 平面上的几何形状。
+\item 设特征方程 $1-\phi_1\lambda-\phi_2\lambda^2=0$ 的根为 $\lambda_1,\lambda_2$。推导从 $(\lambda_1,\lambda_2)$ 平面到 $(\phi_1,\phi_2)$ 平面的映射关系；说明当 $|\lambda_i|<1$（$i=1,2$）时，对应的 $(\phi_1,\phi_2)$ 区域如何由方形区域映射为三角形区域。
+\item 利用 Yule--Walker 方程，将上述平稳域映射到自相关系数 $(\rho_1,\rho_2)$ 平面，写出完整的推导过程并画出相应区域。
+\end{enumerate}
+\Review{原题第(2)问把滞后多项式的根与递推特征根混用。前者的模应大于1，后者（倒数根）的模应小于1。即使使用倒数根，实根方形也只映射到三角形的实根部分；共轭复根补足其余部分。原PDF的第三幅图不是精确的ACF域，必须由不等式重新确定。}
+\Solution
+\subsection*{（1）推导平稳条件及三角形平稳域}
+\Step{第一步：统一两套特征根。}写滞后算子 $BX_t=X_{t-1}$，则 $\Phi(B)X_t=\varepsilon_t$，其中
+\[
+\Phi(z)=1-\phi_1z-\phi_2 z^2.
+\]
+记该多项式的根为 $z_1,z_2$，而将齐次递推 $x_t=\phi_1 x_{t-1}+\phi_2x_{t-2}$ 的特征方程记为
+\[
+Q(\lambda)=\lambda^2-\phi_1\lambda-\phi_2=0,
+\quad\text{根为 }\lambda_1,\lambda_2.
+\]
+因为 $Q(\lambda)=\lambda^2\Phi(1/\lambda)$，非零递推根满足 $z_i=1/\lambda_i$。若阶数降低而出现零递推根，对应滞后多项式缺少该根（可理解为无穷远根），不影响以下判别。因果平稳 AR 模型要求 $\Phi(z)$ 无单位圆内及圆上零点，等价于 $|\lambda_i|<1$。这是课程中线性因果模型的根判据，不能推广为允许任意非因果解时的充要条件。
+
+\Step{第二步：由根判据推出系数不等式。}由韦达定理，
+\[
+\lambda_1+\lambda_2=\phi_1,\qquad \lambda_1\lambda_2=-\phi_2.
+\]
+若两根的模均小于1，则 $|\phi_2|=|\lambda_1\lambda_2|<1$，并且
+\begin{align*}
+Q(1)&=(1-\lambda_1)(1-\lambda_2)=1-\phi_1-\phi_2>0,\\
+Q(-1)&=(1+\lambda_1)(1+\lambda_2)=1+\phi_1-\phi_2>0.
+\end{align*}
+对实根，乘积中两因子均正；对非实根，由于实系数保证两根共轭，乘积分别为 $|1-\lambda_1|^2$、$|1+\lambda_1|^2$，均严格为正。
+
+\Step{第三步：证明逆命题，保证是充要条件。}假设 $|\phi_2|<1$，$Q(1)>0$ 且 $Q(-1)>0$。
+\begin{itemize}
+\item 若根为共轭非实根，则 $|\lambda_1|^2=\lambda_1\lambda_2=-\phi_2<1$，两根模均小于1。
+\item 若两根为实数，$Q(1)>0$ 意味着两根同在1的某一侧；若均大于1，则乘积绝对值大于1，与 $|\phi_2|<1$ 矛盾，故两根均小于1。类似地，$Q(-1)>0$ 意味着两根同在 $-1$ 的某一侧；均小于 $-1$ 也与乘积约束矛盾，因此两根均大于 $-1$。
+\end{itemize}
+综上，$|\lambda_i|<1$ 成立。于是平稳条件为
+\[
+\boxed{\begin{cases}
+-1<\phi_2<1,\\
+\phi_1+\phi_2<1,\\
+\phi_2-\phi_1<1,
+\end{cases}\quad\Longleftrightarrow\quad -1<\phi_2<1-|\phi_1|.}
+\]
+三条边界为 $\phi_2=-1$、$\phi_2=1-\phi_1$、$\phi_2=1+\phi_1$，构成顶点 $(-2,-1),(2,-1),(0,1)$ 的\textbf{开三角形}。所有边界均排除。根模小于1时各一阶逆滤波器的系数绝对可和，其卷积仍绝对可和，因而确实给出二阶矩有限的因果宽平稳解。
+
+\subsection*{（2）从根平面到系数平面}
+\Step{第一步：写出准确的映射公式。}将滞后多项式分解为
+\[
+\Phi(z)=(1-\lambda_1z)(1-\lambda_2z)
+=1-(\lambda_1+\lambda_2)z+\lambda_1\lambda_2 z^2.
+\]
+比较系数得倒数根到参数的映射
+\[
+\boxed{\phi_1=\lambda_1+\lambda_2,\qquad\phi_2=-\lambda_1\lambda_2.}
+\]
+如果直接用原题滞后多项式的有限根 $z_1,z_2$，则是
+\[
+\phi_1=\frac1{z_1}+\frac1{z_2},\qquad \phi_2=-\frac1{z_1z_2},
+\quad |z_1|,|z_2|>1.
+\]
+本映射含乘积项，\textbf{不是线性映射}；交换两根得到同一组系数。
+
+\Step{第二步：解释实根方形与完整三角形的区别。}当 $\lambda_1,\lambda_2\in(-1,1)$ 都为实数时，它们构成开方形。由第(1)问，像必在平稳三角形中；又因为实根要求判别式
+\[
+\Delta=\phi_1^2+4\phi_2=(\lambda_1-\lambda_2)^2\ge0,
+\]
+所以方形的像恰为三角形中 $\phi_2\ge-\phi_1^2/4$ 的部分（反过来，该区域内的两实根由第(1)问知均在 $(-1,1)$）。方形对角线 $\lambda_1=\lambda_2$ 映射为抛物线 $\phi_2=-\phi_1^2/4$；外边界 $\lambda_i=\pm1$ 映射到两条斜边，角点 $(1,-1)$、$(-1,1)$ 均映射到 $(0,1)$。
+
+当 $\lambda_{1,2}=a\pm ib$，$b\ne0$，$a^2+b^2<1$ 时，
+\[
+\phi_1=2a,\qquad \phi_2=-(a^2+b^2),\qquad
+\phi_1^2+4\phi_2=-4b^2<0.
+\]
+故共轭复根映射到三角形中 $\phi_2<-\phi_1^2/4$ 的部分。实根和共轭复根两类合起来才得到全部平稳域。这才是题目所说的从根到三角形的完整解释。
+
+\subsection*{（3）从系数平面到自相关系数平面}
+\Step{第一步：用 Yule--Walker 方程求映射。}由第13题，$\gamma_0>0$，$\gamma_1=\phi_1\gamma_0+\phi_2\gamma_1$，$\gamma_2=\phi_1\gamma_1+\phi_2\gamma_0$。令 $\rho_k=\gamma_k/\gamma_0$，两式分别除以 $\gamma_0$，得到
+\[
+\rho_1=\phi_1+\phi_2\rho_1,\qquad \rho_2=\phi_1\rho_1+\phi_2.
+\]
+因为 $1-\phi_2>0$，解得
+\[
+\boxed{\rho_1=\frac{\phi_1}{1-\phi_2},\qquad
+\rho_2=\rho_1^2+(1-\rho_1^2)\phi_2.}
+\]
+\Step{第二步：由系数约束导出相关系数约束。}平稳三角形等价于 $-1<\phi_2<1$、$|\phi_1|<1-\phi_2$，所以 $|\rho_1|<1$。固定 $r=\rho_1\in(-1,1)$，有 $1-r^2>0$，因此随 $\phi_2\in(-1,1)$ 变化，
+\[
+2r^2-1=r^2-(1-r^2)<\rho_2<r^2+(1-r^2)=1.
+\]
+\Step{第三步：证明上述约束无遗漏，画出区域。}反过来，任取 $-1<r<1$ 且 $2r^2-1<s<1$，定义
+\[
+\phi_2=\frac{s-r^2}{1-r^2},\qquad \phi_1=r(1-\phi_2).
+\]
+则 $-1<\phi_2<1$，$|\phi_1|=|r|(1-\phi_2)<1-\phi_2$，故参数在平稳三角形内。代回映射得到 $(\rho_1,\rho_2)=(r,s)$。因此所求区域精确为
+\[
+\boxed{\mathcal R_{AR(2)}=\{(\rho_1,\rho_2):\ -1<\rho_1<1,\quad 2\rho_1^2-1<\rho_2<1\}.}
+\]
+这是上界水平直线 $\rho_2=1$、下界抛物线 $\rho_2=2\rho_1^2-1$ 围成的开区域，而非原题示意的近似椭圆。它关于 $\rho_2$ 轴对称，不关于 $\rho_1$ 轴对称。若严格要求模型恰为二阶（$\phi_2\ne0$），还应去掉内部曲线 $\rho_2=\rho_1^2$；通常平稳域包含退化的一阶及白噪声情形。
+
+\Needspace{13\baselineskip}
+\begin{center}
+\begin{minipage}[t]{.31\linewidth}\centering
+\begin{tikzpicture}[x=1.27cm,y=1.27cm,>=stealth,font=\small]
+\fill[gray!18] (-1,-1) rectangle (1,1);
+\draw[dashed,thick] (-1,-1) rectangle (1,1);
+\draw[gray,thick] (-1,-1)--(1,1);
+\draw[->] (-1.35,0)--(1.4,0) node[right]{$\lambda_1$};
+\draw[->] (0,-1.35)--(0,1.4) node[above]{$\lambda_2$};
+\foreach \x in {-1,1}{\draw (\x,.04)--(\x,-.04) node[below]{$\x$};\draw (.04,\x)--(-.04,\x) node[left]{$\x$};}
+\node[below left] at (0,0){$0$};
+\end{tikzpicture}
+\FigCap{(a) 实倒数根方形}
+\end{minipage}\hfill
+\begin{minipage}[t]{.34\linewidth}\centering
+\begin{tikzpicture}[x=.86cm,y=1.27cm,>=stealth,font=\small]
+\fill[gray!15] (-2,-1)--(0,1)--(2,-1)--cycle;
+\fill[gray!42] (-2,-1)--(0,1)--(2,-1)--plot[domain=2:-2,samples=81] (\x,{-\x*\x/4})--cycle;
+\draw[dashed,thick] (-2,-1)--(0,1)--(2,-1)--cycle;
+\draw[thick,gray!75!black] plot[domain=-2:2,samples=81] (\x,{-\x*\x/4});
+\draw[->] (-2.22,0)--(2.28,0) node[right]{$\phi_1$};\draw[->] (0,-1.28)--(0,1.35) node[above]{$\phi_2$};
+\node[above right] at (0,1){$1$};\node[below] at (-2,-1){$(-2,-1)$};\node[below] at (2,-1){$(2,-1)$};
+\node[font=\scriptsize] at (.72,.18){实根};\node[font=\scriptsize] at (.8,-.66){复根};
+\end{tikzpicture}
+\FigCap{(b) 开三角形与实根子域}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}\centering
+\begin{tikzpicture}[x=1.35cm,y=1.27cm,>=stealth,font=\small]
+\fill[gray!25] (-1,1)--(1,1)--plot[domain=1:-1,samples=81] (\x,{2*\x*\x-1})--cycle;
+\draw[dashed,thick] (-1,1)--(1,1)--plot[domain=1:-1,samples=81] (\x,{2*\x*\x-1})--cycle;
+\draw[->] (-1.24,0)--(1.32,0) node[right]{$\rho_1$};\draw[->] (0,-1.28)--(0,1.35) node[above]{$\rho_2$};
+\foreach \x in {-1,1}{\draw (\x,.04)--(\x,-.04) node[below]{$\x$};}
+\node[above right] at (0,1){$1$};\node[below right] at (0,-1){$-1$};
+\end{tikzpicture}
+\FigCap{(c) 自相关系数平面}
+\end{minipage}
+\FigCap{图：AR(2) 三个平面。虚线为排除的边界；中图深色区域为实根方形的像。}
+\end{center}
+
+\Needspace{16\baselineskip}
+\section{MA(2) 可逆域及三种参数平面的映射}
+\Problem{4}
+考虑二阶移动平均模型 $MA(2)$：$X_t=\varepsilon_t+\theta_1\varepsilon_{t-1}+\theta_2\varepsilon_{t-2}$，其中 $\{\varepsilon_t\}$ 为白噪声序列。
+\begin{enumerate}[label=(\arabic*)]
+\item 写出该模型可逆的充要条件（用系数 $\theta_1,\theta_2$ 表示），并说明可逆域在 $(\theta_1,\theta_2)$ 平面上的几何形状。
+\item 设特征方程 $1+\theta_1\lambda+\theta_2\lambda^2=0$ 的根为 $\lambda_1,\lambda_2$。推导从 $(\lambda_1,\lambda_2)$ 平面到 $(\theta_1,\theta_2)$ 平面的映射关系；说明当 $|\lambda_i|<1$ 时，相应区域如何由方形区域映射为三角形区域。
+\item 利用自协方差函数与自相关系数的关系，进一步将上述可逆域映射到 $(\rho_1,\rho_2)$ 平面，写出完整推导并画出区域。
+\end{enumerate}
+\Review{本题使用 MA 的加号约定，必须保留，不能机械套用教材中减号约定的参数公式。与第14题一样，滞后多项式的根须在单位圆外；单位圆内的是倒数根。实根方形只映射到可逆三角形的一部分。}
+\Solution
+\subsection*{（1）推导可逆条件及几何形状}
+\Step{第一步：写出可逆性定义对应的根条件。}模型可写为 $X_t=\Theta(B)\varepsilon_t$，其中 $\Theta(z)=1+\theta_1z+\theta_2z^2$。有限阶 MA 本身总是宽平稳（白噪声方差有限）；可逆性另外要求能够通过稳定的单边线性滤波从现在及过去的 $X_t$ 恢复创新 $\varepsilon_t$，即 $\Theta(z)$ 无单位圆内及圆上零点。
+
+令 $\lambda_1,\lambda_2$ 为滞后多项式倒数根，即
+\[
+Q_M(\lambda)=\lambda^2+\theta_1\lambda+\theta_2=0.
+\]
+可逆性等价于 $|\lambda_i|<1$。若出现零倒数根，则对应降阶情形，仍按此式判断。
+\Step{第二步：从根条件得到充要不等式。}由韦达定理，$\lambda_1+\lambda_2=-\theta_1$，$\lambda_1\lambda_2=\theta_2$。因此根模小于1给出
+\[
+|\theta_2|<1,\quad Q_M(1)=1+\theta_1+\theta_2>0,\quad Q_M(-1)=1-\theta_1+\theta_2>0.
+\]
+反之，若上述三个条件成立，共轭非实根的模平方为 $\theta_2<1$；若为实根，由 $Q_M(1)>0$ 和 $Q_M(-1)>0$ 分别推出两根同在1的一侧及同在 $-1$ 的一侧，乘积模小于1排除两根同时超过1或同时小于 $-1$，从而 $-1<\lambda_i<1$。必要性及充分性均已证明。故
+\[
+\boxed{\begin{cases}-1<\theta_2<1,\\ 1+\theta_1+\theta_2>0,\\ 1-\theta_1+\theta_2>0\end{cases}\quad\Longleftrightarrow\quad -1<\theta_2<1,\ |\theta_1|<1+\theta_2.}
+\]
+边界为 $\theta_2=1$、$\theta_2=\theta_1-1$、$\theta_2=-\theta_1-1$，顶点为 $(-2,1),(2,1),(0,-1)$，是向下的开三角形。边界不满足严格可逆性。
+
+\subsection*{（2）根平面到系数平面}
+\Step{第一步：因式分解并比较系数。}由
+\[
+\Theta(z)=(1-\lambda_1 z)(1-\lambda_2 z)
+=1-(\lambda_1+\lambda_2)z+\lambda_1\lambda_2 z^2,
+\]
+得到
+\[
+\boxed{\theta_1=-(\lambda_1+\lambda_2),\quad \theta_2=\lambda_1\lambda_2.}
+\]
+若直接用有限滞后根 $z_1,z_2$，则 $\theta_1=-(1/z_1+1/z_2)$，$\theta_2=1/(z_1z_2)$，且 $|z_i|>1$。乘积映射不是线性的。
+\Step{第二步：分别考虑实根与共轭复根。}实倒数根位于开方形 $(-1,1)^2$。其像满足三角形约束及判别式 $\Delta=\theta_1^2-4\theta_2=(\lambda_1-\lambda_2)^2\ge0$，即 $\theta_2\le\theta_1^2/4$；反向也由根判据成立。因此实根方形的像为开三角形中抛物线 $\theta_2=\theta_1^2/4$ 下方及曲线本身。对角线对应重根抛物线；边界根 $\pm1$ 对应两条斜边。若 $\lambda_{1,2}=a\pm ib$（$b\ne0$，$a^2+b^2<1$），则 $\theta_1=-2a$，$\theta_2=a^2+b^2$，判别式 $-4b^2<0$。这些点补足抛物线上方的可逆域。两类合起来恰为完整三角形。
+
+\subsection*{（3）推导 $(\rho_1,\rho_2)$ 平面上的准确可逆区域}
+\Step{第一步：先求自协方差，再归一化。}白噪声满足 $\E\varepsilon_t=0$，$\Cov(\varepsilon_t,\varepsilon_s)=\sigma_\varepsilon^2\ind_{\{t=s\}}$。由线性组合，$\E X_t=0$ 且二阶矩有限。逐项相乘时，只保留下标相同的噪声项：
+\begin{align*}
+\gamma_0&=\sigma_\varepsilon^2(1+\theta_1^2+\theta_2^2),\\
+\gamma_1&=\sigma_\varepsilon^2(\theta_1+\theta_1\theta_2),\\
+\gamma_2&=\sigma_\varepsilon^2\theta_2,\\
+\gamma_k&=0,\qquad k\ge3.
+\end{align*}
+故记 $D=1+\theta_1^2+\theta_2^2>0$，
+\[
+\boxed{\rho_1=\frac{\theta_1(1+\theta_2)}{D},\qquad \rho_2=\frac{\theta_2}{D}.}
+\]
+\Step{第二步：引入中间变量，消去参数约束。}记 $r=\rho_1,s=\rho_2$，并令
+\[
+u=\frac{\theta_1}{1+\theta_2},\qquad v=\frac{1-\theta_2}{1+\theta_2}.
+\]
+由于可逆条件为 $-1<\theta_2<1$ 及 $|\theta_1|<1+\theta_2$，它等价于 $|u|<1,v>0$。反变换为 $\theta_2=(1-v)/(1+v)$、$\theta_1=u(1+\theta_2)$。由 $D+2\theta_2=(1+\theta_2)^2+\theta_1^2$ 可知
+\begin{align*}
+1+2s&=\frac{(1+\theta_2)^2+\theta_1^2}{D}>0,\\
+\frac{r}{1+2s}&=\frac{\theta_1(1+\theta_2)}{(1+\theta_2)^2+\theta_1^2}=\frac{u}{1+u^2},\\
+\frac{s}{1+2s}&=\frac{\theta_2}{(1+\theta_2)^2(1+u^2)}
+=\frac{1-v^2}{4(1+u^2)}.
+\end{align*}
+最后一式用到 $1-v^2=4\theta_2/(1+\theta_2)^2$。所以
+\[
+v^2=1-\frac{4s(1+u^2)}{1+2s}>0.
+\]
+函数 $g(u)=u/(1+u^2)$ 在 $(-1,1)$ 上严格递增，因为 $g'(u)=(1-u^2)/(1+u^2)^2>0$，值域为 $(-1/2,1/2)$。因此 $s>-1/2$ 且 $|r|<1/2+s$。还须结合 $v^2>0$，不能止于这条直线边界。
+
+\Step{第三步：按 $s$ 的取值分情况推导上界。}
+\begin{itemize}
+\item 当 $-1/2<s\le0$ 时，$4s(1+u^2)/(1+2s)\le0$，所以 $v^2>0$ 自动成立。只需 $|r|<1/2+s$。
+\item 当 $s>0$ 时，$v^2>0$ 等价于 $u^2<(1-2s)/(4s)$。这先要求 $s<1/2$。若 $0<s\le1/6$，右端大于或等于1，$|u|<1$ 已保证条件成立，仍只需 $|r|<1/2+s$。
+\item 当 $1/6<s<1/2$ 时，令 $c=\sqrt{(1-2s)/(4s)}\in(0,1)$，此时额外要求 $|u|<c$。由 $g$ 的严格单调性，
+\begin{align*}
+|r|&<(1+2s)\frac{c}{1+c^2}\\
+&=(1+2s)\frac{\sqrt{(1-2s)/(4s)}}{(1+2s)/(4s)}
+=2\sqrt{s(1-2s)}.
+\end{align*}
+\end{itemize}
+因此得到精确的分段边界
+\[
+\boxed{\mathcal R_{MA(2)}:\quad
+\begin{cases}
+-\dfrac12<s\le\dfrac16,& |r|<\dfrac12+s,\\[3pt]
+\dfrac16<s<\dfrac12,& |r|<2\sqrt{s(1-2s)}.
+\end{cases}\qquad (r,s)=(\rho_1,\rho_2).}
+\]
+\Step{第四步：证明充分性，说明边界和形状。}给定上述任一点，$1+2s>0$，且 $|r/(1+2s)|<1/2$。严格单调的 $g$ 给出唯一 $u\in(-1,1)$ 使 $g(u)=r/(1+2s)$。在 $s>1/6$ 时曲线约束还保证 $|u|<c$。各情形均有
+$v=\sqrt{1-4s(1+u^2)/(1+2s)}>0$。反变换得到 $-1<\theta_2<1$、$|\theta_1|<1+\theta_2$。由上面的比值恒等式，$r,s$ 与该模型算出的相关系数一致（例如 $s/(1+2s)$ 严格单调可反解），从而所有区域内点确实可达。
+
+几何上，下方是从 $(0,-1/2)$ 向左右延伸到 $(\pm2/3,1/6)$ 的两段直线；上方是 $r^2=4s(1-2s)$ 的椭圆弧，即 $r^2+8(s-1/4)^2=1/2$ 的 $s\ge1/6$ 部分，最高点 $(0,1/2)$。两段直线和椭圆弧接合，所有外边界排除。曲线的最宽处 $s=1/4$ 时 $|r|=1/\sqrt2$（边界）。若严格要求二阶（$\theta_2\ne0$），还需去掉 $s=0$ 的内部线段。原题近似圆形图不应直接作为答案。
+
+\Needspace{13\baselineskip}
+\begin{center}
+\begin{minipage}[t]{.31\linewidth}\centering
+\begin{tikzpicture}[x=1.27cm,y=1.27cm,>=stealth,font=\small]
+\fill[gray!18] (-1,-1) rectangle (1,1);\draw[dashed,thick] (-1,-1) rectangle (1,1);
+\draw[gray,thick] (-1,-1)--(1,1);
+\draw[->] (-1.35,0)--(1.4,0) node[right]{$\lambda_1$};\draw[->] (0,-1.35)--(0,1.4) node[above]{$\lambda_2$};
+\foreach \x in {-1,1}{\draw (\x,.04)--(\x,-.04) node[below]{$\x$};\draw (.04,\x)--(-.04,\x) node[left]{$\x$};}
+\node[below left] at (0,0){$0$};
+\end{tikzpicture}
+\FigCap{(a) 实倒数根方形}
+\end{minipage}\hfill
+\begin{minipage}[t]{.34\linewidth}\centering
+\begin{tikzpicture}[x=.86cm,y=1.27cm,>=stealth,font=\small]
+\fill[gray!15] (-2,1)--(0,-1)--(2,1)--cycle;
+\fill[gray!42] (-2,1)--(0,-1)--(2,1)--plot[domain=2:-2,samples=81] (\x,{\x*\x/4})--cycle;
+\draw[dashed,thick] (-2,1)--(0,-1)--(2,1)--cycle;
+\draw[thick,gray!75!black] plot[domain=-2:2,samples=81] (\x,{\x*\x/4});
+\draw[->] (-2.22,0)--(2.28,0) node[right]{$\theta_1$};\draw[->] (0,-1.28)--(0,1.35) node[above]{$\theta_2$};
+\node[above] at (-2,1){$(-2,1)$};\node[above] at (2,1){$(2,1)$};\node[below right] at (0,-1){$-1$};
+\node[font=\scriptsize] at (.74,-.22){实根};\node[font=\scriptsize] at (.68,.66){复根};
+\end{tikzpicture}
+\FigCap{(b) 开三角形与实根子域}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}\centering
+\begin{tikzpicture}[x=2.15cm,y=2.55cm,>=stealth,font=\small]
+\fill[gray!25] (0,-.5)--(.6666667,.1666667)--plot[domain=.1666667:.5,samples=101] ({2*sqrt(max(0,\x*(1-2*\x)))},{\x})--plot[domain=.5:.1666667,samples=101] ({-2*sqrt(max(0,\x*(1-2*\x)))},{\x})--cycle;
+\draw[dashed,thick] (0,-.5)--(.6666667,.1666667)--plot[domain=.1666667:.5,samples=101] ({2*sqrt(max(0,\x*(1-2*\x)))},{\x})--plot[domain=.5:.1666667,samples=101] ({-2*sqrt(max(0,\x*(1-2*\x)))},{\x})--cycle;
+\draw[->] (-.83,0)--(.87,0) node[right]{$\rho_1$};\draw[->] (0,-.59)--(0,.68) node[above]{$\rho_2$};
+\node[above right] at (0,.5){$\frac12$};\node[below right] at (0,-.5){$-\frac12$};
+\draw[gray] (-.6666667,.1666667)--(.6666667,.1666667);
+\node[left,font=\scriptsize] at (0,.1666667){$\frac16$};
+\node[right,font=\scriptsize] at (.6666667,.1666667){$\frac23$};\node[left,font=\scriptsize] at (-.6666667,.1666667){$-\frac23$};
+\end{tikzpicture}
+\FigCap{(c) 直线段与椭圆弧围成的域}
+\end{minipage}
+\FigCap{图：MA(2) 三个平面。右图横坐标标注 $\pm2/3$ 对应边界接合处，水平灰线是辅助线，不是排除边界。}
+\end{center}
+
+\Needspace{16\baselineskip}
+\section{ARMA(1,1) 平稳可逆域与自相关系数映射}
+\Problem{5}
+考虑一阶自回归移动平均模型 $ARMA(1,1)$：$X_t-\phi X_{t-1}=\varepsilon_t+\theta\varepsilon_{t-1}$，其中 $\{\varepsilon_t\}$ 为白噪声序列，且 $\phi\ne-\theta$。
+\begin{enumerate}[label=(\arabic*)]
+\item 写出该模型同时满足平稳性与可逆性的充要条件（用参数 $\phi,\theta$ 表示）。
+\item 设 AR 部分特征根为 $\lambda_1$，MA 部分特征根为 $\lambda_2$，说明模型同时平稳且可逆时 $(\lambda_1,\lambda_2)$ 平面上对应的区域形状（方形区域）。
+\item 利用自协方差函数与 Yule--Walker 型方程，推导 $\rho_1,\rho_2$ 与参数 $\phi,\theta$（或根 $\lambda_1,\lambda_2$）之间的关系，将上述方形平稳可逆域映射到 $(\rho_1,\rho_2)$ 平面，写出完整推导并画出区域。
+\end{enumerate}
+\Review{原题第5页示意图中的根符号与抵消条件不统一，且ACF图的纵坐标部分超过1，不可能是合法相关系数。以下明确倒数根定义，并据精确不等式重绘。}
+\Solution
+\subsection*{（1）参数的平稳与可逆条件}
+\Step{第一步：写出滞后多项式与根条件。}模型为
+\[
+(1-\phi B)X_t=(1+\theta B)\varepsilon_t.
+\]
+AR多项式 $\Phi(z)=1-\phi z$；MA多项式 $\Theta(z)=1+\theta z$。当相应参数非零时，滞后根分别为 $1/\phi,-1/\theta$。根据因果平稳及可逆的根判据，两个滞后根均须在单位圆外，分别等价于 $|\phi|<1$ 与 $|\theta|<1$。当参数为0时，相应多项式无有限根，也满足判据。
+\Step{第二步：排除公因子抵消。}若 $\phi=-\theta$，则两个多项式相同，最简因果模型约化为 $X_t=\varepsilon_t$，并非真正具有两个独立参数的 ARMA(1,1)。题设明确排除此情形。因此在题目条件下
+\[
+\boxed{-1<\phi<1,\qquad -1<\theta<1,\qquad \theta\ne-\phi.}
+\]
+也就是说在 $(\phi,\theta)$ 参数平面为开方形去掉反对角线。若另要求确切阶数均为1，则还需 $\phi\theta\ne0$；以下先按题设给出的不抵消条件求域。
+
+\subsection*{（2）根平面的方形区域}
+为了与第14、15题的单位圆内根记号一致，定义倒数根
+\[
+\lambda_1=\phi,\qquad \lambda_2=-\theta,
+\]
+则 $\Phi(z)=1-\lambda_1 z$、$\Theta(z)=1-\lambda_2 z$。映射为 $(\phi,\theta)=(\lambda_1,-\lambda_2)$。同时平稳、可逆且不抵消当且仅当
+\[
+\boxed{(\lambda_1,\lambda_2)\in(-1,1)^2,\qquad \lambda_1\ne\lambda_2.}
+\]
+所以倒数根平面是开方形去掉正对角线。若画的是 $(\phi,\theta)$，则去掉的是反对角线；若直接采用有限滞后多项式根，区域为 $|z_1|>1,|z_2|>1$（且根不相等），不是单位圆内方形。这些表述不可混用。
+
+\subsection*{（3）从参数平面到自相关系数平面}
+\Step{第一步：计算 Yule--Walker 型协方差方程。}在因果平稳模型下，创新 $\varepsilon_t$ 与过去 $X_{t-j}$ 正交（$j\ge1$）。取期望得 $\mu=\phi\mu$，由 $|\phi|<1$ 知 $\mu=0$。定义 $\gamma_k=\Cov(X_t,X_{t-k})$，平稳性保证 $\gamma_{-k}=\gamma_k$。
+
+先由模型计算三项交叉协方差：
+\begin{align*}
+\Cov(\varepsilon_t,X_t)&=\sigma_\varepsilon^2,\\
+\Cov(\varepsilon_{t-1},X_{t-1})&=\sigma_\varepsilon^2,\\
+\Cov(\varepsilon_{t-1},X_t)&=\phi\Cov(\varepsilon_{t-1},X_{t-1})+\theta\sigma_\varepsilon^2
+=(\phi+\theta)\sigma_\varepsilon^2.
+\end{align*}
+分别与 $X_t$、$X_{t-1}$、$X_{t-k}$（$k\ge2$）求协方差：
+\begin{align*}
+\gamma_0&=\phi\gamma_1+\sigma_\varepsilon^2+\theta(\phi+\theta)\sigma_\varepsilon^2,\\
+\gamma_1&=\phi\gamma_0+\theta\sigma_\varepsilon^2,\\
+\gamma_k&=\phi\gamma_{k-1},\qquad k\ge2.
+\end{align*}
+将第二式代入第一式，得
+\[
+(1-\phi^2)\gamma_0=(1+2\phi\theta+\theta^2)\sigma_\varepsilon^2.
+\]
+所以
+\[
+\gamma_0=\frac{1+2\phi\theta+\theta^2}{1-\phi^2}\sigma_\varepsilon^2>0,
+\quad\gamma_1=\phi\gamma_0+\theta\sigma_\varepsilon^2,\quad \gamma_2=\phi\gamma_1.
+\]
+注意 $1+2\phi\theta+\theta^2=(\theta+\phi)^2+(1-\phi^2)>0$，故可归一化。令 $r=\rho_1=\gamma_1/\gamma_0$，$s=\rho_2=\gamma_2/\gamma_0$，得
+\[
+\boxed{r=\phi+\frac{\theta(1-\phi^2)}{1+2\phi\theta+\theta^2}
+=\frac{(\phi+\theta)(1+\phi\theta)}{1+2\phi\theta+\theta^2},\qquad s=\phi r.}
+\]
+一般地 $\rho_k=\phi^{k-1}r$（$k\ge1$）。用倒数根表示时，以 $\phi=\lambda_1,\theta=-\lambda_2$ 代入即得
+\[
+r=\frac{(\lambda_1-\lambda_2)(1-\lambda_1\lambda_2)}{1-2\lambda_1\lambda_2+\lambda_2^2},\qquad s=\lambda_1r.
+\]
+\Step{第二步：固定 AR 参数，确定 $\rho_1$ 的完整范围。}令
+\[
+h_\phi(\theta)=\phi+\frac{\theta(1-\phi^2)}{1+2\phi\theta+\theta^2},\qquad -1<\theta<1.
+\]
+在 $|\phi|<1$ 下，对 $\theta$ 求导：
+\[
+h_\phi'(\theta)=\frac{(1-\phi^2)(1-\theta^2)}{(1+2\phi\theta+\theta^2)^2}>0.
+\]
+所以 $h_\phi$ 连续且严格递增。端点极限为
+\[
+\lim_{\theta\downarrow-1}h_\phi(\theta)=\frac{\phi-1}{2},\qquad
+\lim_{\theta\uparrow1}h_\phi(\theta)=\frac{\phi+1}{2}.
+\]
+因 $|\phi\theta|<1$，公式中 $1+\phi\theta>0$，故 $r=0$ 当且仅当 $\phi+\theta=0$，这一情形已被题设排除。于是对固定 $\phi\in(-1,1)$，可达的 $r$ 精确满足
+\[
+\frac{\phi-1}{2}<r<\frac{\phi+1}{2},\qquad r\ne0.
+\]
+\Step{第三步：消去 $\phi$，分正负号推导 $(r,s)$ 区域。}由上式等价得到 $2r-1<\phi<2r+1$，与 $-1<\phi<1$ 联合，推出 $-1<r<1$。再使用 $s=\phi r$：
+\begin{itemize}
+\item 若 $0<r<1$，则 $2r-1>-1$、$2r+1>1$，故 $2r-1<\phi<1$。乘以正数 $r$，得 $2r^2-r<s<r$。
+\item 若 $-1<r<0$，则 $2r-1<-1$、$2r+1<1$，故 $-1<\phi<2r+1$。乘以负数 $r$，不等号反向，得 $2r^2+r<s<-r$。
+\end{itemize}
+两种情况可统一写成
+\[
+\boxed{\mathcal R_{ARMA(1,1)}=\{(\rho_1,\rho_2):\ 0<|\rho_1|<1,\quad
+2\rho_1^2-|\rho_1|<\rho_2<|\rho_1|\}.}
+\]
+\Step{第四步：验证充分性并画图。}反之，任意满足上式的 $(r,s)$，令 $\phi=s/r$。由分正负讨论的逆过程得 $|\phi|<1$ 且 $2r-1<\phi<2r+1$，即 $r$ 位于 $h_\phi$ 的开值域。介值定理与严格单调性保证唯一 $\theta\in(-1,1)$ 使 $h_\phi(\theta)=r$；又 $r\ne0$ 保证不发生抵消。故区域内每个点都可由题设模型实现。
+
+图形为左右两个关于纵轴对称的开曲边区域，上界 $s=|r|$，下界 $s=2r^2-|r|$；右区域从原点延伸到 $(1,1)$，左区域延伸到 $(-1,1)$。原点由于抵消条件被排除，且不能取 $r=0,s\ne0$。下界的最小值为 $-1/8$（$|r|=1/4$）。若还严格要求 $\phi\theta\ne0$，则进一步排除 $s=0$ 的内部点及 $s=r^2$ 的内部曲线：分别来自 $\phi=0$（$r\ne0$）和 $\theta=0$（此时 $r=\phi$）。题面未明确要求这两个额外约束。
+
+\Needspace{15\baselineskip}
+\begin{center}
+\begin{minipage}[t]{.43\linewidth}\centering
+\begin{tikzpicture}[x=1.65cm,y=1.65cm,>=stealth,font=\small]
+\fill[gray!22] (-1,-1) rectangle (1,1);
+\draw[dashed,thick] (-1,-1) rectangle (1,1);
+\draw[densely dashed,very thick,white] (-1,-1)--(1,1);\draw[densely dashed,thin] (-1,-1)--(1,1);
+\draw[->] (-1.26,0)--(1.29,0) node[right]{$\lambda_1$};\draw[->] (0,-1.26)--(0,1.29) node[above]{$\lambda_2$};
+\foreach \x in {-1,1}{\draw (\x,.035)--(\x,-.035) node[below]{$\x$};\draw (.035,\x)--(-.035,\x) node[left]{$\x$};}
+\node[font=\scriptsize,rotate=45,fill=white,inner sep=1pt] at (.55,.55){$\lambda_1=\lambda_2$};
+\end{tikzpicture}
+\FigCap{(a) 倒数根平面：方形去对角线}
+\end{minipage}\hfill
+\begin{minipage}[t]{.53\linewidth}\centering
+\begin{tikzpicture}[x=2.03cm,y=2.55cm,>=stealth,font=\small]
+\fill[gray!25] (0,0)--(1,1)--plot[domain=1:0,samples=81] (\x,{2*\x*\x-\x})--cycle;
+\fill[gray!25] (0,0)--(-1,1)--plot[domain=-1:0,samples=81] (\x,{2*\x*\x+\x})--cycle;
+\draw[dashed,thick] (0,0)--(1,1)--plot[domain=1:0,samples=81] (\x,{2*\x*\x-\x})--cycle;
+\draw[dashed,thick] (0,0)--(-1,1)--plot[domain=-1:0,samples=81] (\x,{2*\x*\x+\x})--cycle;
+\draw[->] (-1.22,0)--(1.25,0) node[right]{$\rho_1$};\draw[->] (0,-.28)--(0,1.18) node[above]{$\rho_2$};
+\foreach \x in {-1,1}{\draw (\x,.025)--(\x,-.025) node[below]{$\x$};}
+\node[above left] at (1,1){$(1,1)$};\node[above right] at (-1,1){$(-1,1)$};
+\node[below right,font=\scriptsize] at (.25,-.125){$-\frac18$};
+\node[font=\scriptsize,rotate=50] at (.53,.62){$s=r$};
+\node[font=\scriptsize,rotate=-50] at (-.53,.62){$s=-r$};
+\draw[fill=white] (0,0) circle (1.5pt);
+\end{tikzpicture}
+\FigCap{(b) 自相关系数域：两个曲边开区域}
+\end{minipage}
+\FigCap{图：ARMA(1,1) 根与相关系数平面。所有外边界为虚线，排除；原点空心表示模型抵消后不属于题设。}
+\end{center}
+
+\section*{最后三题的结果对照（查阅用）}
+\addcontentsline{toc}{section}{最后三题的结果对照}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+模型&参数域（严格根判据）&自相关域（$r=\rho_1,s=\rho_2$）\\\midrule
+AR(2)&$-1<\phi_2<1-|\phi_1|$&$|r|<1,\ 2r^2-1<s<1$\\[3pt]
+MA(2)（加号）&$-1<\theta_2<1$，$|\theta_1|<1+\theta_2$&$-1/2<s\le1/6$：$|r|<1/2+s$；$1/6<s<1/2$：$|r|<2\sqrt{s(1-2s)}$\\[3pt]
+ARMA(1,1)（加号）&$|\phi|<1,\ |\theta|<1,\ \phi\ne-\theta$&$0<|r|<1$，$2r^2-|r|<s<|r|$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent 表中包括题目允许的降阶情形；若题面另要求严格阶数，按各题的说明排除相应内部曲线。根的口径统一为：滞后多项式有限根在单位圆外，递推特征根或倒数根在单位圆内。AR 模型的结论均采用因果创新意义的平稳条件。
+\end{document}

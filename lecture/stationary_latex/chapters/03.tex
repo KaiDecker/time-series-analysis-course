@@ -1,0 +1,149 @@
+\section{相关函数与偏自相关}
+假设 $X(t)$ 和 $Y(t)$ 是平稳相关过程，$R_X(\tau)$、$R_Y(\tau)$ 和 $R_{XY}(\tau)$ 分别是它们的自相关函数和互相关函数。
+
+\BodyHeading{性质1}
+\[
+R_X(0)=E[X^2(t)]=\Psi_X^2\ge0.
+\]
+%% PAGE 026 END
+
+%% PAGE 027 BEGIN
+\SourcePage{27}
+\BodyHeading{性质2}
+\[
+R_X(-\tau)=R_X(\tau),
+\]
+即 $R_X(\tau)$ 是 $\tau$ 的偶函数。
+
+注意：互相关函数既不是奇函数，也不是偶函数，但满足 $R_{XY}(-\tau)=R_{YX}(\tau)$。
+
+实际问题中只需计算或测量 $R_X(\tau)$，$R_Y(\tau)$，$R_{XY}(\tau)$ 和 $R_{YX}(\tau)$ 在 $\tau\ge0$ 的值。
+%% PAGE 027 END
+
+%% PAGE 028 BEGIN
+\SourcePage{28}
+\BodyHeading{性质3}
+关于自相关函数和自协方差函数有不等式
+\[
+|R_X(\tau)|\le R_X(0)\text{ 和 }|C_X(\tau)|\le C_x(0)=\sigma_X^2.
+\]
+此式表明：自相关(自协方差)函数都在 $\tau=0$ 处取到最大值。
+
+类似的，可推得以下有关互相关函数和互协方差函数的不等式：
+\[
+|R_{XY}(\tau)|^2\le R_X(0)R_Y(0),
+\]
+\[
+|C_{XY}(\tau)|^2\le C_X(0)C_Y(0).
+\]
+%% PAGE 028 END
+
+%% PAGE 029 BEGIN
+\SourcePage{29}
+\BodyHeading{性质4}
+$R_X(\tau)$ 是非负定的。
+
+即对于任意数组 $t_1,t_2,\cdots,t_n\in T$ 和任意实值函数 $g(t)$ 都有
+\[
+\sum_{i,j=1}^n R_X(t_i-t_j)g(t_i)g(t_j)\ge0.
+\]
+\BodyHeading{说明}
+由于任一连续函数，只要具有非负定性，那么该函数必是某平稳过程的自相关函数。所以对于平稳过程而言，自相关函数的非负定性是最本质的。
+%% PAGE 029 END
+
+%% PAGE 030 BEGIN
+\SourcePage{30}
+\BodyHeading{证明}
+根据自相关函数的定义和均值运算性质有
+\begin{align*}
+&\sum_{i,j=1}^n R_X(t_i-t_j)g(t_i)g(t_j)\\
+&=\sum_{i,j=1}^n E[X(t_i)X(t_j)]g(t_i)g(t_j)\\
+&=E\left\{\sum_{i,j=1}^n X(t_i)X(t_j)g(t_i)g(t_j)\right\}\\
+&=E\left\{\left[\sum_{i=1}^n X(t_i)g(t_i)\right]^2\right\}\ge0.
+\end{align*}
+%% PAGE 030 END
+
+%% PAGE 031 BEGIN
+\SourcePage{31}
+\BodyHeading{性质5}
+如果平稳过程 $X(t)$ 满足条件
+\[
+P\{X(t+T_0)=X(t)\}=1,
+\]
+则称它为周期是 $T_0$ 的平稳过程。
+
+周期平稳过程的自相关函数必是周期函数，且其周期也是 $T_0$。
+
+\BodyHeading{说明1}
+由平稳性 $E(X(t)-X(t+T_0))=0$ 及方差的性质知：
+\[
+\text{条件 }P\{X(t+T_0)=X(t)\}=1
+\quad\Longleftrightarrow\quad
+E\{[X(t+T_0)-X(t)]^2\}=0.
+\]
+%% PAGE 031 END
+
+%% PAGE 032 BEGIN
+\SourcePage{32}
+由柯西-施瓦兹不等式
+\begin{align*}
+&\{E[X(t)(X(t+\tau+T_0)-X(t+\tau))]\}^2\\
+&\le E[X^2(t)]E\{[X(t+\tau+T_0)-X(t+\tau)]^2\}=0.
+\end{align*}
+得到
+\[
+E\{X(t)[X(t+\tau+T_0)-X(t+\tau)]\}=0.
+\]
+展开得 $R_X(\tau+T_0)=R_X(\tau)$。
+
+\BodyHeading{说明2}
+在实际中，各种具有零均值的非周期性噪声和干扰一般当 $|\tau|$ 的值适当增大时，$X(t+\tau)$ 和 $X(t)$ 即呈现独立或不相关，则有
+\[
+\lim_{|\tau|\to\infty}R_X(\tau)
+=\lim_{|\tau|\to\infty}C_X(\tau)=0.
+\]
+%% PAGE 032 END
+
+%% PAGE 033 BEGIN
+\SourcePage{33}
+\BodyHeading{相关函数性质小结}
+\BodyHeading{相关函数的性质}
+性质1\quad $R_X(0)=E[X^2(t)]=\Psi_X^2\ge0$。
+
+性质2\quad $R_X(-\tau)=R_X(\tau)$。
+
+性质3\quad $|R_X(\tau)|\le R_X(0)$ 和 $|C_X(\tau)|\le C_x(0)=\sigma_X^2$。
+
+性质4\quad $R_X(\tau)$ 是非负定的。
+
+性质5\quad 周期平稳过程的自相关函数必是周期函数，且其周期也是 $T_0$。
+%% PAGE 033 END
+
+%% PAGE 034 BEGIN
+\SourcePage{34}
+\subsection{偏自相关系数}
+\BodyHeading{定义}
+对于平稳序列，所谓滞后 $k$ 偏自相关系数就是指在给定中间 $k-1$ 个随机变量 $x_{t-1},x_{t-2},\cdots,x_{t-k+1}$ 的条件下，或者说，在剔除了中间 $k-1$ 个随机变量的干扰之后，$x_{t-k}$ 对 $x_t$ 影响的相关度量。用数学语言描述就是
+\[
+\rho_{x_t,x_{t-k}\mid x_{t-1},\cdots,x_{t-k+1}}.
+\]
+%% PAGE 034 END
+
+% REVISION S-05: 用线性残差给出可运算的偏自相关系数定义。
+\begin{LectureEdit}{补充定义}{34}
+令 $\mathcal H$ 为中间 $k-1$ 个随机变量（中心化后）张成的线性空间，
+记
+\[
+U=X_t-\operatorname{Proj}_{\mathcal H}X_t,\qquad
+V=X_{t-k}-\operatorname{Proj}_{\mathcal H}X_{t-k}.
+\]
+当两残差的方差都为正时，滞后 $k$ 的\emph{线性偏自相关系数}为
+\[
+\rho_{kk}=\operatorname{Corr}(U,V)
+=\frac{\operatorname{Cov}(U,V)}{\sqrt{D(U)D(V)}}.
+\]
+这说明“剔除中间变量的干扰”是先分别作线性预测并取残差，
+再求两个残差的相关系数。
+\end{LectureEdit}
+
+%% PAGE 035 BEGIN

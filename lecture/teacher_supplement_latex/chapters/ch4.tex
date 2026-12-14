@@ -1,0 +1,796 @@
+\Needspace{7\baselineskip}
+\subsection{时间数列的五种走势类型与四因素分解}
+\SourcePage{7.2.2《趋势外推法》第4--16页}
+\InsertAt{书本第4章“数据分解的形式”之前或之后，作为更细的时间数列分类及四因素分解补充。}
+\Needspace{3\baselineskip}
+\subsubsection{按数值变化特征划分的五种类型}
+\TeacherText
+教师课件按时间数列的走势，将其分为以下五类：
+\begin{enumerate}[label=（\arabic*）]
+  \item \textbf{水平型时间数列：}数值围绕某一相对稳定的水平上下波动，没有持续增加或减少的倾向。
+  \item \textbf{季节型时间数列：}数值按固定日历周期重复起伏，例如一年中的四季、12个月、一月中的周或一周中的天。
+  \item \textbf{循环型时间数列：}数值呈周期性盛衰交替，但周期长度通常不是固定不变的，常以若干年为一个周期。
+  \item \textbf{直线趋势型时间数列：}在较长时期内逐步增加或逐步减少，整体走势近似一条直线。
+  \item \textbf{曲线趋势型时间数列：}数值有持续上升或下降倾向，但变化幅度会逐渐扩大或缩小，整体走势呈曲线形态。
+\end{enumerate}
+
+\Needspace{3\baselineskip}
+\subsubsection{四种变动因素}
+\TeacherText
+教师课件把时间数列的变化分解为四种因素：
+\begin{itemize}
+  \item 长期趋势变动 $T_t$：较长时期内持续上升或下降的发展态势；
+  \item 季节变动 $S_t$：受自然季节或工作日历规律影响而发生的固定周期波动；
+  \item 循环变动 $C_t$：以若干年为周期、近乎规律性的盛衰交替；
+  \item 随机变动 $I_t$：由偶然因素引起、难以测定的不规则波动。
+\end{itemize}
+
+\Needspace{3\baselineskip}
+\subsubsection{四因素分解模型}
+\TeacherText
+根据四种因素相互关系的不同假设，可构造下列模型：
+\begin{align}
+  Y_t&=T_t\times S_t\times C_t\times I_t,
+  &&\text{乘法模型},\label{eq:four-mult}\\
+  Y_t&=T_t+S_t+C_t+I_t,
+  &&\text{加法模型},\label{eq:four-add}\\
+  Y_t&=T_t\times S_t+C_t\times I_t,
+  &&\text{乘加混合模型}.\label{eq:four-mixed}
+\end{align}
+\TeacherText
+课件给出的选择思路是：若四种因素之间存在交错影响关系，宜考虑乘法模型；若各因素相互独立，宜考虑加法模型；其他情况需具体分析。乘法模型中，长期趋势通常以绝对数表示，季节、循环和不规则变动通常以相对数表示。
+
+\CautionNote{教师课件第16页将式\eqref{eq:four-mixed}的标题也写成“加法模型”，但其公式为 $T_tS_t+C_tI_t$，与前一条加法模型不同。这里按公式结构将其标为“乘加混合模型”，避免与纯加法模型混淆。书本第4章主要采用趋势、季节和不规则波动三部分分解；本节补充的是教师课件明确列出的循环因素及四因素模型。}
+\Needspace{7\baselineskip}
+\subsection{X--11季节调整过程}
+\SourcePage{7.2.1《非平稳序列的确定性分析》第77--83页}
+\InsertAt{书本第4章“季节效应分析”或“时间序列分解”部分之后，作为古典分解法之外的季节调整方法。}
+\Needspace{3\baselineskip}
+\subsubsection{基本思想与分解因素}
+\TeacherText
+X--11过程是美国人口普查局编制的时间序列季节调整过程，其基本原理是时间序列的确定性因素分解。教师课件列出的因素包括：
+\begin{itemize}
+  \item 长期趋势起伏；
+  \item 季节波动；
+  \item 不规则波动；
+  \item 交易日影响。
+\end{itemize}
+课件介绍加法模型和乘法模型两种形式。若不考虑交易日影响，例题采用的乘法模型为
+\[
+  x_t=T_tS_tI_t.
+\]
+
+\Needspace{3\baselineskip}
+\subsubsection{方法特色}
+\TeacherText
+课件概括的X--11处理过程以多次移动平均为核心：
+\begin{enumerate}
+  \item 采用多次短期中心移动平均，削弱随机波动；
+  \item 采用周期移动平均，提取或消除季节变动；
+  \item 若需要考虑交易日效应，则进一步使用交易周期移动平均处理交易日影响；
+  \item 最终得到季节指数、季节调整后的序列、趋势拟合结果及不规则波动部分。
+\end{enumerate}
+
+\Needspace{3\baselineskip}
+\subsubsection{教师课件中的实例}
+\TeacherText
+例题使用1993—2000年中国社会消费品零售总额序列，在不考虑交易日影响的条件下，选择乘法模型进行X--11季节调整。教师课件展示了季节指数、季节调整后序列、趋势拟合及随机波动图：
+\Fig{x11_seasonal_index.png}{【教师课件原图（裁切）】X--11过程得到的季节指数图。}{0.78\linewidth}
+\Fig{x11_adjusted_series.png}{【教师课件原图（裁切）】季节调整后的序列图。}{0.78\linewidth}
+\Fig{x11_trend.png}{【教师课件原图（裁切）】X--11过程得到的趋势拟合图。}{0.78\linewidth}
+\Fig{x11_irregular.png}{【教师课件原图（裁切）】X--11过程得到的随机波动序列图。}{0.78\linewidth}
+
+\Needspace{7\baselineskip}
+\subsection{趋势外推的特殊曲线模型}
+\SourcePage{7.2.2《趋势外推法》第19--25页}
+\InsertAt{书本第4章“趋势拟合法”中线性拟合、二次曲线拟合及非线性回归之后。}
+\EditorText
+书本已介绍线性趋势和二次曲线拟合。教师课件进一步列出多种常用趋势曲线，便于根据序列图形和阶差特征选择模型。
+
+\MixedText
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}}
+\toprule
+\textbf{模型类型} & \textbf{趋势模型} & \textbf{主要特征}\\
+\midrule
+\endhead
+直线模型 & $\widehat y_t=a+bt$ & 一阶差分近似为常数\\
+二次曲线模型 & $\widehat y_t=b_0+b_1t+b_2t^2$ & 二阶差分近似为常数\\
+幂函数曲线 & $\widehat y_t=at^b$ & 对数变换后可转为线性关系\\
+三次曲线模型 & $\widehat y_t=b_0+b_1t+b_2t^2+b_3t^3$ & 可刻画更复杂的曲线趋势\\
+对数曲线 & $\widehat y_t=a+b\ln t$ & 随时间增长，变化幅度逐渐减缓\\
+双曲线 & $\widehat y_t=a+\dfrac{b}{t}$ & 趋势逐渐趋近于水平渐近线\\
+指数曲线 & $\widehat y_t=ae^{bt}$ & 一阶比率近似为常数\\
+修正指数曲线 & $\widehat y_t=L+ae^{bt}$，课件取 $a<0,b<0$ & 趋势逐渐趋近于上限 $L$\\
+龚珀兹曲线 & $\widehat y_t=La^{b^t}$，亦写作 $Le^{-ae^{-bt}}$ & 非对称S形增长\\
+皮尔（Logistic）曲线 & $\widehat y_t=\dfrac{L}{1+ae^{-bt}}$ & S形增长并趋近于上限 $L$\\
+\bottomrule
+\end{longtable}
+\normalsize
+\setlength{\tabcolsep}{6pt}
+
+\Needspace{3\baselineskip}
+\subsubsection{模型选择：图形识别法与阶差法}
+\TeacherOriginal{7.2.2 第25页}{时间为横轴，观察值为纵轴作图，根据图形判断选择模型。}
+\TeacherText
+教师课件提出两种基本选择方法：
+\begin{itemize}
+  \item \textbf{图形识别法：}以时间为横轴、观察值为纵轴作图，根据走势判断适合的模型类型。
+  \item \textbf{阶差法：}计算时间数列的阶差，并将其与模型的阶差特征比较。
+\end{itemize}
+\TeacherText
+常用的阶差特征为：
+\begin{center}
+\begin{tabularx}{0.92\linewidth}{lX}
+\toprule
+直线模型 & 一次阶差相等；\\
+二次曲线模型 & 二次阶差相等；\\
+指数曲线模型 & 一次比率相等；\\
+修正指数曲线 & 一次阶差的一次比率相等。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\Needspace{7\baselineskip}
+\subsection{三和值法：修正指数、龚珀兹与皮尔曲线的参数估计}
+\SourcePage{7.2.2《趋势外推法》第30--40页}
+\InsertAt{书本第4章非线性趋势拟合之后，作为三参数趋势曲线的近似参数估计方法。}
+\TeacherText
+教师课件介绍了两类趋势模型参数估计方法：最小二乘法和三和值法。最小二乘法适用于线性模型及可线性化的趋势模型；三和值法将时间序列分为三段，分别求出每段数据之和，再利用三个间距时序值估计参数。课件指出，三和值法只能对参数作粗略估计，常用于具有三个参数的模型。若观测值个数不是3的倍数，课件建议舍弃最早的数据，再分为三组；三和值法对随机干扰较敏感，估计参数前应排除明显干扰，必要时先对原序列进行调整或修匀。
+
+\TeacherText
+设序列共有 $3n$ 个观测值，按时间顺序分为三组，定义
+\[
+  S_1=\sum_{i=0}^{n-1}y_i,\qquad
+  S_2=\sum_{i=n}^{2n-1}y_i,\qquad
+  S_3=\sum_{i=2n}^{3n-1}y_i.
+\]
+
+\Needspace{3\baselineskip}
+\subsubsection{修正指数曲线模型}
+\TeacherText
+修正指数曲线模型为
+\[
+  \widehat y_t=L+ae^{bt},\qquad a<0,\ b<0.
+\]
+\TeacherText
+令 $r=e^{nb}$。将序列分成三组并分别求和，可得
+\[
+\frac{S_3-S_2}{S_2-S_1}=e^{nb}=r.
+\]
+因此参数的三和值近似估计为
+\begin{align}
+  b&=\frac{1}{n}\ln\left(\frac{S_3-S_2}{S_2-S_1}\right),\label{eq:three-mod-b}\\
+  a&=(S_2-S_1)\frac{e^b-1}{(e^{nb}-1)^2},\label{eq:three-mod-a}\\
+  L&=\frac{1}{n}\left[S_1-a\frac{e^{nb}-1}{e^b-1}\right].\label{eq:three-mod-L}
+\end{align}
+
+\Needspace{3\baselineskip}
+\subsubsection{龚珀兹曲线模型}
+\TeacherText
+龚珀兹曲线模型为
+\[
+  \widehat y_t=La^{b^t}.
+\]
+两边取自然对数，得到
+\[
+  \ln\widehat y_t=\ln L+(\ln a)b^t.
+\]
+\TeacherText
+令 $z_t=\ln y_t$，对 $z_t$ 使用三和值法。记
+\[
+  S_1^{(z)}=\sum_{i=0}^{n-1}\ln y_i,\quad
+  S_2^{(z)}=\sum_{i=n}^{2n-1}\ln y_i,\quad
+  S_3^{(z)}=\sum_{i=2n}^{3n-1}\ln y_i,
+\]
+则
+\begin{align}
+  b&=\left(\frac{S_3^{(z)}-S_2^{(z)}}{S_2^{(z)}-S_1^{(z)}}\right)^{1/n},\\
+  \ln a&=(S_2^{(z)}-S_1^{(z)})\frac{b-1}{(b^n-1)^2},\\
+  \ln L&=\frac{1}{n}\left[S_1^{(z)}-\ln a\frac{b^n-1}{b-1}\right].
+\end{align}
+
+\Needspace{3\baselineskip}
+\subsubsection{皮尔（Logistic）曲线模型}
+\TeacherText
+皮尔曲线模型为
+\[
+  \widehat y_t=\frac{L}{1+ae^{-bt}}.
+\]
+取倒数可得
+\[
+  \frac{1}{\widehat y_t}=\frac{1}{L}+\frac{a}{L}e^{-bt}.
+\]
+\ReviewText
+对 $1/y_t$ 使用三和值法。记
+\[
+  U_1=\sum_{i=1}^{n}\frac{1}{y_i},\quad
+  U_2=\sum_{i=n+1}^{2n}\frac{1}{y_i},\quad
+  U_3=\sum_{i=2n+1}^{3n}\frac{1}{y_i},
+\]
+并令
+\[
+  c=\frac{e^{-b}(1-e^{-nb})}{1-e^{-b}},
+\]
+则课件给出的近似参数计算式为
+\begin{align}
+  b&=\frac{1}{n}\left[\ln(U_1-U_2)-\ln(U_2-U_3)\right],\\
+  L&=n\frac{U_1+U_3-2U_2}{U_1U_3-U_2^2},\\
+  a&=\frac{L}{c}\frac{(U_1-U_2)^2}{U_1+U_3-2U_2}.
+\end{align}
+
+\CautionNote{课件第38页明确规定皮尔曲线此处的时间下标从 $t=1$ 开始，因而 $c=e^{-b}(1-e^{-nb})/(1-e^{-b})$。若从 $t=0$ 开始，应去掉 $c$ 中的因子 $e^{-b}$；下节人口例题采用 $t=0$ 的倒数模型。此前版本的 $U_i$ 求和下标与 $c$ 不匹配，现已统一。}
+\TeacherNote{三和值法的共同步骤是：先按时间顺序分成三个等长区间，再计算三组和；根据相邻组和的差得到指数参数，再求幅度参数和渐近参数。由于它使用分组和而非全部观测值逐点拟合，估计通常较粗略，可作为初始估计或与最小二乘法结果进行比较。}
+\Needspace{7\baselineskip}
+\subsection{皮尔（Logistic）曲线的三和值估计实例}
+\SourcePage{7.2.2《趋势外推法》第41--42页}
+\InsertAt{书本第4章非线性趋势拟合及三和值法之后，作为皮尔曲线参数估计的完整计算实例。}
+\TeacherText
+教师课件以某地区人口为例，使用皮尔曲线建立人口预测模型。原始资料为1985--2002年人口数，单位为万人。以1985年为 $t=0$，将皮尔曲线作倒数变换后，按三和值法估计参数。
+
+\begin{center}
+\small
+\begin{tabular}{rrr|rrr|rrr}
+\toprule
+年份 & $t$ & 人口数 $y_t$ & 年份 & $t$ & 人口数 $y_t$ & 年份 & $t$ & 人口数 $y_t$\\
+\midrule
+1985&0&4702&1991&6&5355&1997&12&5884\\
+1986&1&4811&1992&7&5427&1998&13&5987\\
+1987&2&4948&1993&8&5502&1999&14&6075\\
+1988&3&5057&1994&9&5593&2000&15&6166\\
+1989&4&5175&1995&10&5681&2001&16&6253\\
+1990&5&5268&1996&11&5780&2002&17&6346\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\TeacherText
+将人口数取倒数，按每六年一组分成三段，课件给出的三组倒数和为
+\[
+S_1=0.00120344,\qquad S_2=0.00108059,\qquad S_3=0.00098127.
+\]
+由三和值法得到倒数变换后的拟合式
+\[
+\widehat y_t=\frac{1}{A+B c^t},
+\]
+其中
+\[
+A=0.0000937061,\qquad B=0.000116557,\qquad c=0.965171532.
+\]
+因此，人口预测模型为
+\begin{equation}
+\boxed{\widehat y_t=\frac{1}{0.0000937061+0.000116557\times0.965171532^t}.}
+\label{eq:logistic-population-example}
+\end{equation}
+
+\TeacherText
+将 $t=18,19$ 分别代入式\eqref{eq:logistic-population-example}，得到2003年和2004年的人口预测值。下表列出课件中的拟合值及预测值（单位：万人）：
+\begin{center}
+\small
+\begin{tabular}{rrrr|rrrr}
+\toprule
+年份&实际值&拟合值& &年份&实际值&拟合值&\\
+\midrule
+1985&4702&4755.946241&&1995&5681&5698.846581&\\
+1986&4811&4849.575897&&1996&5780&5792.861743&\\
+1987&4948&4943.508483&&1997&5884&5886.591905&\\
+1988&5057&5037.686195&&1998&5987&5979.979764&\\
+1989&5175&5132.050618&&1999&6075&6072.968866&\\
+1990&5268&5226.542869&&2000&6166&6165.503733&\\
+1991&5355&5321.103747&&2001&6253&6257.529997&\\
+1992&5427&5415.673877&&2002&6346&6348.994523&\\
+1993&5502&5510.193861&&2003&--&6439.845520&预测\\
+1994&5593&5604.604428&&2004&--&6530.032658&预测\\
+\bottomrule
+\end{tabular}
+\end{center}
+\TeacherNote{课件在Excel中先计算倒数、分段求和，再根据三个分段和求出参数，最后将参数代入倒数形式的预测方程。这里保留课件给出的参数与拟合/预测结果；模型参数 $A,B,c$ 是倒数变换后表达式中的系数。}
+\Needspace{7\baselineskip}
+\subsection{趋势模型的评价与预测：甘肃省社会消费品零售总额实例}
+\SourcePage{7.2.2《趋势外推法》第43--51页}
+\InsertAt{书本第4章趋势拟合法与曲线模型之后，作为趋势模型拟合评价、未来趋势判断及多模型比较的完整实例。}
+\Needspace{3\baselineskip}
+\subsubsection{模型分析的两个方面}
+\TeacherText
+教师课件将趋势模型分析分为对历史数据拟合程度的分析，以及对未来趋势表现程度的分析。
+\begin{enumerate}[label=（\arabic*）]
+  \item \textbf{历史数据拟合程度。}一是直观判断法，即列表、绘图并作粗略分析；二是误差分析法，通过预测误差指标比较模型拟合程度。
+  \item \textbf{未来趋势表现程度。}采用定性与定量相结合的方法：一方面考察模型对预测对象近期数据的拟合是否与其发展变化趋势一致；另一方面结合预测者对预测对象的了解程度，分析未来趋向是否与模型反映的趋势相符。课件列出三种处理结果：接受模型、淘汰模型、调整模型。
+\end{enumerate}
+
+\Needspace{3\baselineskip}
+\subsubsection{预测方法的选择}
+\TeacherText
+例题研究甘肃省社会消费品零售总额。课件指出，该指标受到城乡居民和社会集团购买力、物价水平、储蓄、商业网点布局及宏观经济形势等多种因素综合影响。虽然可以考虑建立因果回归模型，但部分影响因素的历史数据搜集困难，因素之间还可能存在共线性，而且预测时还需要先预测这些影响因素，因此课件选择趋势外推模型进行预测。
+
+\Needspace{3\baselineskip}
+\subsubsection{原始数据与候选模型}
+\TeacherText
+课件使用1978--2001年数据，单位为万元。令1978年对应 $t=1$，2001年对应 $t=24$，原始数据如下：
+\begin{center}
+\small
+\begin{tabular}{rr|rr}
+\toprule
+年份&零售总额&年份&零售总额\\
+\midrule
+1978&207222&1990&961640\\
+1979&226592&1991&1061667\\
+1980&264779&1992&1282631\\
+1981&291566&1993&1561087\\
+1982&311925&1994&1876878\\
+1983&344704&1995&2299106\\
+1984&402855&1996&2595144\\
+1985&518104&1997&2785205\\
+1986&619019&1998&3037135\\
+1987&721103&1999&3315515\\
+1988&927708&2000&3627022\\
+1989&1006533&2001&3954305\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\TeacherText
+根据原始数据表和时序图，课件初步选择指数曲线、二次曲线和三次曲线三种模型，并使用最小二乘法估计参数：
+\begin{align}
+\text{模型A：}\quad \widehat y_t&=173416.6\,e^{0.136285t},\label{eq:gansu-model-a}\\
+\text{模型B：}\quad \widehat y_t&=327697.2-51132.6t+8505.003t^2,\label{eq:gansu-model-b}\\
+\text{模型C：}\quad \widehat y_t&=269234.1-25635.4t+6006.579t^2+66.62464t^3.\label{eq:gansu-model-c}
+\end{align}
+
+\Fig{gansu_trend_models.png}{【整理者重绘】甘肃省社会消费品零售总额实际值与三种趋势模型拟合值的比较（根据课件数据和模型系数重绘）。}{0.94\linewidth}
+
+\Needspace{3\baselineskip}
+\subsubsection{拟合精度比较}
+\MixedText
+课件选用均方误差和平均绝对百分误差比较三个模型。为便于复核，将两个指标写为
+\[
+\mathrm{MSE}=\frac{1}{n}\sum_{t=1}^{n}(y_t-\widehat y_t)^2,
+\qquad
+\mathrm{MAPE}=\frac{100\%}{n}\sum_{t=1}^{n}\left|\frac{y_t-\widehat y_t}{y_t}\right|.
+\]
+\TeacherText
+课件给出的比较结果为：
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+模型&平均绝对百分误差（\%）&均方误差\\
+\midrule
+模型A：指数曲线&7.0888&32784099801\\
+模型B：二次曲线&8.912377&9135759662\\
+模型C：三次曲线&6.685767&8840122771\\
+\bottomrule
+\end{tabular}
+\end{center}
+\TeacherText
+从课件列出的指标看，模型C的平均绝对百分误差和均方误差均为三个模型中最小；课件同时指出，二次曲线和三次曲线拟合效果都比较好，其中三次曲线更佳。
+
+\Needspace{3\baselineskip}
+\subsubsection{未来趋势判断与预测}
+\TeacherText
+课件进一步结合市场经济深入发展、西部大开发实施以及甘肃经济发展水平提高等定性信息，判断社会消费品零售总额未来仍将不断增加。模型所反映的上升趋势与对预测对象未来发展的判断一致，因此认为可以用来预测。
+
+\TeacherText
+课件列出的2002--2005年预测结果如下（单位：万元）：
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+年份&时期 $t$&二次曲线模型B&三次曲线模型C\\
+\midrule
+2002&25&4365009&4423470.975\\
+2003&26&4747632&4834155.777\\
+2004&27&5147264&5267247.180\\
+2005&28&5563907&5723144.933\\
+\bottomrule
+\end{tabular}
+\end{center}
+\TeacherNote{课件第51页的预测结果表仅列出二次曲线和三次曲线模型的预测值，因此本讲义不额外补造指数曲线模型A的预测表。}
+\Needspace{7\baselineskip}
+\subsection{简单平均法与加权移动平均法预测}
+\SourcePage{7.2.3《指数平滑法》第3--11页}
+\InsertAt{书本第4章移动平均方法之后，作为预测方法补充；书本已有的简单移动平均平滑公式不在此重复。}
+\Needspace{3\baselineskip}
+\subsubsection{简单平均法}
+\TeacherText
+简单平均法利用一段时期历史数据的平均值直接预测下一期。设已有 $t$ 期观测值 $y_1,y_2,\ldots,y_t$，则
+\begin{equation}
+  F_{t+1}=\bar y_t=\frac{1}{t}\sum_{i=1}^{t}y_i.
+  \label{eq:simple-average-forecast}
+\end{equation}
+若进一步预测 $t+2$ 期，并在新的实际观测值 $y_{t+1}$ 到来后更新，则
+\[
+  F_{t+2}=\bar y_{t+1}=\frac{y_1+y_2+\cdots+y_t+y_{t+1}}{t+1}.
+\]
+课件指出，简单平均法需要保存全部历史数据；随着预测期数增加，参与平均的数据期数也随之增加。它可理解为利用前一期观测值对平均值进行修正的一种预测方法。
+
+\Needspace{3\baselineskip}
+\subsubsection{加权移动平均法}
+加权移动平均法对不同历史时期赋予不同权数，课件给出的计算式为
+\begin{equation}
+  F_{t+1}=\frac{\sum_{i=1}^{t}\alpha_i y_i}{\sum_{i=1}^{t}\alpha_i}
+  =\sum_{i=1}^{t}w_i y_i,
+  \qquad \sum_{i=1}^{t}w_i=1.
+  \label{eq:weighted-moving-average}
+\end{equation}
+其中 $\alpha_i$ 为未标准化权数，$w_i$ 为标准化权数。课件采用的权数安排为
+\[
+  w_1\leq w_2\leq\cdots\leq w_t,
+  \qquad \sum_{i=1}^{t}w_i=1,
+\]
+即对较近时期的观测值赋予较大的权重。权数可根据经验确定，也可通过试算比较预测误差来选择。教师课件还指出，近期数据通常更能预示未来，因此近期权重一般较大；若数据具有季节性，则权重也应体现季节性。
+
+\TeacherText
+移动平均预测的使用还存在以下问题：
+\begin{enumerate}[label=（\arabic*）]
+  \item 增大移动平均期数会使平滑效果更好，但预测值对数据实际变动会更不敏感；
+  \item 移动平均值不一定能很好地反映趋势，预测值容易停留在过去水平上，难以预见未来更高或更低的变化；
+  \item 移动平均法需要保存较多过去数据。
+\end{enumerate}
+
+\Needspace{7\baselineskip}
+\input{chapters/additions/moving_average.tex}
+
+\subsection{一次指数平滑系数的影响、权数递减与选择}
+\SourcePage{7.2.3《指数平滑法》第13--20页}
+\InsertAt{书本第4章简单指数平滑法公式及基本例题之后，作为平滑系数影响、历史权数分布和参数选择原则的补充。}
+\TeacherText
+一次指数平滑递推式为
+\[
+S_t=\alpha y_t+(1-\alpha)S_{t-1},\qquad 0<\alpha<1.
+\]
+教师课件强调，平滑系数 $\alpha$ 的取值会明显影响平滑效果。例题以某产品月度销售量为例，初始值取数列第一个值 $S_1=371.5$，分别取 $\alpha=0.2,0.5,0.7$ 进行计算。以 $\alpha=0.2$ 为例：
+\begin{align*}
+S_1&=0.2\times371.5+0.8\times371.5=371.5,\\
+S_2&=0.2\times267.4+0.8\times371.5=350.68.
+\end{align*}
+其余各期依次类推。课件中的计算结果如下：
+\TeacherText
+\begin{center}
+\small
+\begin{tabular}{r|r|rrr}
+\toprule
+月份&实际销售量&$\alpha=0.2$&$\alpha=0.5$&$\alpha=0.7$\\
+\midrule
+1月&371.5&371.50&371.50&371.50\\
+2月&267.4&350.68&319.45&298.63\\
+3月&372.4&355.02&345.93&350.27\\
+4月&368.2&357.66&357.06&362.82\\
+5月&349.4&356.01&353.23&353.43\\
+6月&362.8&357.37&358.02&359.99\\
+7月&420.9&370.07&389.46&402.63\\
+8月&380.4&372.14&384.93&387.07\\
+9月&385.6&374.83&385.26&386.04\\
+10月&335.0&366.86&360.13&350.31\\
+11月&338.5&361.19&349.32&342.04\\
+12月&306.6&350.27&327.96&317.23\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Fig{simple_smoothing_alpha.png}{【整理者重绘】不同平滑系数下的一次指数平滑结果比较。}{0.92\linewidth}
+\TeacherText 课件根据图形比较 $\alpha=0.2$ 和 $\alpha=0.7$ 的波动幅度。
+\TeacherOriginal{7.2.3 第18页}{因此，$\alpha$ 的取值对平滑效果影响较大，$\alpha$ 越小平滑效果越显著。}
+
+\Needspace{3\baselineskip}
+\subsubsection{一次指数平滑的历史权数}
+\TeacherText
+将递推式逐次展开，可得
+\[
+S_t=\alpha y_t+\alpha(1-\alpha)y_{t-1}+\alpha(1-\alpha)^2y_{t-2}+\cdots,
+\]
+可见历史观察值的权数呈指数递减，离当前时点越远的观察值权数越小。课件列出的不同 $\alpha$ 值下最近十期观察值权数如下（由较早期到最近一期排列）：
+\TeacherText
+\begin{center}
+\small
+\begin{tabular}{r|rrr}
+\toprule
+期数&$\alpha=0.3$&$\alpha=0.2$&$\alpha=0.1$\\
+\midrule
+1&0.012106&0.026844&0.038742\\
+2&0.01729&0.033554&0.043047\\
+3&0.02471&0.041943&0.047830\\
+4&0.03529&0.052429&0.053144\\
+5&0.05042&0.065536&0.059049\\
+6&0.07203&0.08192&0.06561\\
+7&0.1029&0.1024&0.0729\\
+8&0.147&0.128&0.081\\
+9&0.21&0.16&0.09\\
+10&0.3&0.2&0.1\\
+\bottomrule
+\end{tabular}
+\end{center}
+课件指出，$\alpha$ 决定了在平滑值中起作用的观察值项数：当 $\alpha$ 较大时，权数递减速度较快，起作用的观察值项数较少；当 $\alpha$ 较小时，权数递减速度较慢，起作用的观察值项数较多。
+
+\Needspace{3\baselineskip}
+\subsubsection{平滑系数的选择}
+课件指出，$\alpha$ 的大小应结合预测对象特点及预测期长短确定。课件介绍的早期经验范围为 $0.10$--$0.30$；同时又说明，后续理论研究和经验数据表明，应考虑比这一范围更宽的系数范围。因此，不能把 $0.10$--$0.30$ 当作固定限制。实际应用中可对多个 $\alpha$ 值进行试算比较，按预测误差平方和（SSE）、均方误差（MSE）或平均绝对误差（MAE）最小的原则选择参数。
+
+\Needspace{7\baselineskip}
+\subsection{Brown单参数线性指数平滑预测法}
+\SourcePage{7.2.3《指数平滑法》第27--44页}
+\InsertAt{书本第4章简单指数平滑及Holt线性指数平滑之后，作为Brown单参数双重平滑方法及其与Holt方法的比较。}
+\TeacherText
+Brown单参数线性指数平滑法先计算一次和二次指数平滑值，再利用二者的差估计线性趋势。其特点是只使用一个平滑参数，适用于具有线性变化趋势的时间序列短期预测。
+
+\Needspace{3\baselineskip}
+\subsubsection{两次平滑与预测模型}
+\TeacherText
+一次指数平滑值为
+\[
+  S_t^{(1)}=\alpha y_t+(1-\alpha)S_{t-1}^{(1)},
+\]
+二次指数平滑值为
+\[
+  S_t^{(2)}=\alpha S_t^{(1)}+(1-\alpha)S_{t-1}^{(2)},
+\]
+其中 $0<\alpha<1$。Brown线性预测模型为
+\begin{equation}
+  F_{t+m}=a_t+b_tm,
+  \label{eq:brown-linear-forecast}
+\end{equation}
+其中
+\begin{align}
+  a_t&=2S_t^{(1)}-S_t^{(2)},\\
+  b_t&=\frac{\alpha}{1-\alpha}\left(S_t^{(1)}-S_t^{(2)}\right).
+\end{align}
+$a_t$ 表示第 $t$ 期序列水平的平滑估计，$b_t$ 表示趋势的平滑估计，$m$ 为预测超前期数。
+
+\Needspace{3\baselineskip}
+\subsubsection{银行储蓄存款余额实例}
+\TeacherText
+教师课件以某银行月度居民储蓄存款余额为例，给出24期观测值（单位：万元）：
+\[
+\begin{split}
+&(143,152,161,139,137,174,142,141,162,180,164,171,\\
+&206,193,207,218,229,225,204,227,223,242,239,266).
+\end{split}
+\]
+课件取 $\alpha=0.2$，并令初始值 $S_0^{(1)}=S_0^{(2)}=143$。按两次平滑递推后，课件给出的末期水平和趋势估计为
+\[
+  a_{24}=252.246,\qquad b_{24}=5.514.
+\]
+于是：
+\begin{align*}
+  F_{26}&=a_{24}+2b_{24}=252.246+2(5.514)=263.274\approx263.27,\\
+  F_{27}&=a_{24}+3b_{24}=252.246+3(5.514)=268.788\approx268.79.
+\end{align*}
+
+\Needspace{7\baselineskip}
+\subsection{Brown三次指数平滑预测法}
+\SourcePage{7.2.3《指数平滑法》第45--53页}
+\InsertAt{书本第4章Holt--Winters方法之后，作为针对非线性曲线趋势的Brown三次平滑方法补充。}
+\TeacherText
+Brown三次指数平滑法先计算三次指数平滑值，再建立含二次项的预测模型，用于具有曲线变化趋势的时间序列预测。
+
+\Needspace{3\baselineskip}
+\subsubsection{三次平滑递推}
+\TeacherText
+\begin{align}
+  S_t^{(1)}&=\alpha y_t+(1-\alpha)S_{t-1}^{(1)},\\
+  S_t^{(2)}&=\alpha S_t^{(1)}+(1-\alpha)S_{t-1}^{(2)},\\
+  S_t^{(3)}&=\alpha S_t^{(2)}+(1-\alpha)S_{t-1}^{(3)}.
+\end{align}
+预测模型为
+\begin{equation}
+  F_{t+m}=a_t+b_tm+\frac{1}{2}c_tm^2,
+  \label{eq:brown-quadratic-forecast}
+\end{equation}
+其中
+\begin{align}
+  a_t&=3S_t^{(1)}-3S_t^{(2)}+S_t^{(3)},\\
+  b_t&=\frac{\alpha}{2(1-\alpha)}
+  \left[(6-5\alpha)S_t^{(1)}-(10-8\alpha)S_t^{(2)}+(4-3\alpha)S_t^{(3)}\right],\\
+  c_t&=\frac{\alpha^2}{(1-\alpha)^2}
+  \left[S_t^{(1)}-2S_t^{(2)}+S_t^{(3)}\right].
+\end{align}
+
+\CautionNote{以上 $b_t$ 的分母 $2(1-\alpha)$ 是教师课件第48页的实际写法。按标准 Brown 三次平滑且采用 $F_{t+m}=a_t+b_tm+\tfrac12c_tm^2$ 的约定，斜率系数的分母应为 $2(1-\alpha)^2$；此处保留课件公式供对照，不将其当作已核准的公式。后例也保留课件列出的参数与数值，另作复算。}
+\Needspace{3\baselineskip}
+\subsubsection{电视机销售量实例}
+\TeacherText
+教师课件以某电视机销售量序列为例，24期观测值（单位：万台）为
+\[
+\begin{aligned}
+&(3.4,3.0,3.4,3.7,3.3,4.6,3.2,3.8,4.2,4.1,6.1,7.3,\\
+&5.7,4.5,6.1,7.0,7.6,9.3,11.8,19.9,15.5,20.1,16.1,18.4).
+\end{aligned}
+\]
+取 $\alpha=0.25$，并令三个初始平滑值相等：
+\[
+  S_0^{(1)}=S_0^{(2)}=S_0^{(3)}=3.4.
+\]
+\TeacherText
+课件按三次平滑递推计算参数，末期给出的估计为
+\[
+  a_{24}=19.2130,\qquad b_{24}=1.3360,\qquad c_{24}=0.01844.
+\]
+\ReviewText
+按课件给出的预测模型，向前预测两期时
+\begin{align*}
+  F_{26}&=a_{24}+2b_{24}+\frac12c_{24}(2)^2\\
+  &=19.2130+1.3360\times2+\frac12\times0.01844\times4\\
+  &\approx21.92188.
+\end{align*}
+\CautionNote{教师课件第51页将上述代入结果印为 $21.95876$，但该数值相当于漏乘公式中的 $1/2$；按课件同页所列公式及参数复算应为 $21.92188$。此外，第52页表格中的末期 $c_{24}$ 看起来为 $0.018584$，与第51页写出的 $0.01844$ 不一致。本讲义保留第51页给出的参数，并明确标注这一处课件内部差异。}
+\Needspace{7\baselineskip}
+\subsection{Holt双参数指数平滑的完整计算实例}
+\SourcePage{7.2.3《指数平滑法》第35--41页}
+\InsertAt{书本第4章Holt线性指数平滑方法及公式之后，作为同一组银行储蓄存款数据的完整递推计算实例。}
+\TeacherText
+教师课件以某银行月度居民储蓄存款余额为例，分别对序列水平和趋势进行平滑。两类平滑值及预测公式为
+\begin{align}
+S_t&=\alpha y_t+(1-\alpha)(S_{t-1}+b_{t-1}),\label{eq:holt-level-example}\\
+b_t&=\gamma(S_t-S_{t-1})+(1-\gamma)b_{t-1},\label{eq:holt-trend-example}\\
+F_{t+m}&=S_t+b_tm.\label{eq:holt-forecast-example}
+\end{align}
+其中，$S_t$ 为第 $t$ 期数据水平的平滑值，$b_t$ 为趋势值的平滑值，$m$ 为预测超前期数。
+
+\Needspace{3\baselineskip}
+\subsubsection{初始值与平滑系数}
+\TeacherText
+课件取初始值 $S_0=143$。趋势初始值按前三项平均变化量确定：
+\[
+b_0=\frac{(152-143)+(161-152)+(139-161)}{3}=-1.33.
+\]
+\MixedText
+取 $\alpha=0.2$、$\gamma=0.3$。例如第一期计算为
+\begin{align*}
+S_1&=0.2\times143+0.8\times(143-1.33)=141.936,\\
+b_1&=0.3\times(141.936-143)+0.7\times(-1.33)=-1.2502,\\
+F_1&=S_0+b_0=143-1.33=141.67.
+\end{align*}
+
+\Needspace{3\baselineskip}
+\subsubsection{24期递推结果}
+\TeacherText
+下表按课件第40页逐期列出实际余额、数据水平平滑值、趋势平滑值和该期的一步预测值。余额单位为万元。
+\begin{center}
+\scriptsize
+\begin{tabular}{r|r|r|r|r}
+\toprule
+期数 $t$&实际余额 $y_t$&水平平滑值 $S_t$&趋势平滑值 $b_t$&本期预测值 $F_t$\\
+\midrule
+1&143&141.936&-1.2502&141.67\\
+2&152&142.9486&-0.57135&140.6858\\
+3&161&146.1018&0.546014&142.3773\\
+4&139&145.1183&0.087144&146.6478\\
+5&137&143.5643&-0.40518&145.2054\\
+6&174&149.3273&1.445269&143.1592\\
+7&142&149.0181&0.918913&150.7726\\
+8&141&148.1496&0.382694&149.9370\\
+9&162&151.2258&1.190757&148.5323\\
+10&180&157.9333&2.845762&152.4166\\
+11&164&161.4232&3.039020&160.7790\\
+12&171&165.7698&3.431285&164.4622\\
+13&206&176.5609&5.639221&169.2011\\
+14&193&184.3601&6.287216&182.2001\\
+15&207&193.9178&7.268379&190.6473\\
+16&218&204.5490&8.277206&201.1862\\
+17&229&216.0609&9.247636&212.8262\\
+18&225&225.2469&9.229122&225.3086\\
+19&204&228.3808&7.400563&234.4760\\
+20&227&234.0251&6.873682&235.7813\\
+21&223&237.3190&5.799757&240.8988\\
+22&242&242.8950&5.732631&243.1188\\
+23&239&246.7021&5.154972&248.6276\\
+24&266&254.6857&6.003547&251.8571\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\MixedText
+由表可得 $S_{24}=254.6857$、$b_{24}=6.003547$。第25期的一步预测为
+\[
+F_{25}=S_{24}+b_{24}=260.6892.
+\]
+当预测超前期数为2和3时：
+\begin{align*}
+F_{26}&=S_{24}+2b_{24}=254.6857+2\times6.003547=266.693,\\
+F_{27}&=S_{24}+3b_{24}=254.6857+3\times6.003547=272.696.
+\end{align*}
+
+\Needspace{3\baselineskip}
+\subsubsection{Holt方法与Brown方法的联系}
+\TeacherText
+教师课件指出，Holt方法比Brown方法多使用一个平滑参数，因此预测时更灵活。对于不包含长期趋势的大量时间数列，可以通过参数 $\gamma$ 的选择使 $b_t$ 接近0，从而使模型接近简单指数平滑；Brown方法不能进行类似调节。课件认为，实际应用中Holt方法的预测精度一般高于Brown方法，但选择平滑系数的工作量也更大。
+
+\TeacherText
+课件还指出，Brown方法实际上是Holt方法的一个特例。若以 $\alpha_H$ 表示Holt方法的参数，以 $\alpha_B$ 表示Brown方法的参数，当
+\[
+\alpha_H=1-(1-\alpha_B)^2,
+\qquad
+\gamma=1-\frac{2(1-\alpha_B)}{2-\alpha_B},
+\]
+两种方法的结果相同。
+
+\EditorText
+本例中，Brown方法取 $\alpha_B=0.2$，课件给出的 $F_{26}=263.274$、$F_{27}=268.788$；Holt方法取 $\alpha=0.2,\gamma=0.3$，得到 $F_{26}=266.693$、$F_{27}=272.696$。两种方法的预测结果可对照如下：
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+方法&参数&第26期预测&第27期预测\\
+\midrule
+Brown单参数法&$\alpha_B=0.2$&263.274&268.788\\
+Holt双参数法&$\alpha=0.2,\gamma=0.3$&266.693&272.696\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{7\baselineskip}
+\subsection{Brown方法、Holt方法及季节模型选择的补充说明}
+\SourcePage{7.2.3《指数平滑法》第42--44、54--69页}
+\InsertAt{书本第4章Holt线性指数平滑及Holt--Winters加法/乘法模型之后，只补充方法比较和模型选择标准，不重复书本已有递推公式。}
+\Needspace{3\baselineskip}
+\subsubsection{Brown与Holt方法的比较}
+\MixedText
+前一小节已经利用同一组银行储蓄存款数据列出了Brown与Holt方法的预测值。教师课件还给出了两种方法的预测曲线和预测误差图，用于直观比较：
+
+\Fig{brown_holt_forecast.png}{【教师课件原图（裁切）】同一实例中实际值、Brown预测值与Holt预测值的比较。}{0.86\linewidth}
+\Fig{brown_holt_errors.png}{【教师课件原图（裁切）】Brown预测误差与Holt预测误差的比较。}{0.86\linewidth}
+
+\Needspace{3\baselineskip}
+\subsubsection{Holt--Winters加法模型与乘法模型的选择}
+\ReviewText
+书本已给出Holt--Winters加法模型和乘法模型的结构。教师课件进一步强调，模型选择应结合季节波动幅度与序列水平之间的关系：
+\begin{itemize}
+  \item 若季节波动的绝对幅度大体保持不变，适合考虑加法季节模型；
+  \item 若季节波动幅度随着序列水平或长期趋势的增长而增加，适合考虑乘法季节模型。
+\end{itemize}
+\TeacherText
+教师课件以同一数据比较乘法模型与加法模型的预测值及预测误差：
+\Fig{hw_add_mult_forecast.png}{【教师课件原图（裁切）】乘法模型与加法模型的预测结果比较。}{0.90\linewidth}
+\Fig{hw_add_mult_errors.png}{【教师课件原图（裁切）】乘法模型与加法模型的预测误差比较。}{0.90\linewidth}
+
+\CautionNote{教师课件第62页关于加法模型适用场景的文字与乘法模型的描述相似，容易造成混淆。本讲义按两类模型的定义区分：加法模型对应季节波动绝对幅度大体固定；乘法模型对应季节波动随序列水平变化。书本已有模型公式不在此重复。}
+\Needspace{7\baselineskip}
+\subsection{平滑预测与回归趋势预测的比较}
+\SourcePage{7.2.2《趋势外推法》第52--53页}
+\InsertAt{书本第4章趋势拟合与移动平均/指数平滑预测方法之后，作为预测思路、参数估计和适用范围的对照。}
+\TeacherText
+教师课件指出，对于具有趋势变动的时间序列，可以建立趋势外推模型并用最小二乘法估计参数，也可以使用指数平滑预测法建立线性或非线性预测模型；有时同一序列可同时采用两种方法进行预测分析。课件从以下方面比较两类方法：
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.14\linewidth}p{0.38\linewidth}p{0.38\linewidth}}
+\toprule
+\textbf{比较方面}&\textbf{平滑预测}&\textbf{回归预测}\\
+\midrule
+\endhead
+线性预测模型&$F_{t+m}=a_t+b_tm$。模型由斜率不同的线段组成，斜率随 $t$ 改变；固定 $t$ 后，随超前预测期数 $m$ 变化的是一条斜率固定的直线。&$\widehat y_t=a+bt$。模型是一条具有固定斜率的直线。\\
+非线性预测模型&$F_{t+m}=a_t+b_tm+\frac12c_tm^2$。模型由曲率不同的线段组成，曲率随 $t$ 改变；固定 $t$ 后，随 $m$ 变化的是一条曲率固定的曲线。&$\widehat y_t=b_0+b_1t+b_2t^2$。模型是一条具有固定曲率的曲线。\\
+模型参数&参数由序列近期的平滑值依据经验公式得到。&参数由全部样本数据依据最小二乘法原则得到。\\
+自变量&以时间为背景，但使用超前预测的期数 $m$ 表示预测位置。&时间变量 $t$，以全部历史数据的时间顺序形成。\\
+应用范围&中、短期预测。&中期预测及规律变化不大的长期预测。\\
+精确度&近期预测精度较高，但课件指出不能进行区间估计。&课件认为一般精度较高，近期预测精度不如平滑法，但可以进行区间估计。\\
+优点&适应性强，可以对变化较大的时间序列进行预测。&有一定的统计理论依据，计算较为简捷。\\
+缺点&平滑系数、平滑初始值的选择具有一定主观性。&不能反映时间序列近期的新变化。\\
+\bottomrule
+\end{longtable}
+\normalsize
+\setlength{\tabcolsep}{6pt}
+
+\Needspace{7\baselineskip}
+\subsection{移动平均法与指数平滑法的比较要点}
+\SourcePage{7.2.3《指数平滑法》第3--11、13--20、70页}
+\InsertAt{书本第4章移动平均法与指数平滑法两节之后，作为两类平滑预测方法的综合归纳。}
+\TeacherText
+教师课件第70页将“移动平均法”和“指数平滑法”列为两类预测方法，并提出从指数平滑法的种类、公式、适用场合和特点等方面进行比较。该页为章节提纲，没有展开完整比较表。结合课件前文对两类方法的具体说明，可归纳为：
+\EditorText
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{0.96\linewidth}{p{0.18\linewidth}XX}
+\toprule
+\textbf{比较方面}&\textbf{移动平均法}&\textbf{指数平滑法}\\
+\midrule
+基本思想&利用历史数据的平均值进行预测，包括简单平均、简单移动平均和加权移动平均。&利用指数递减权数对历史观察值加权平滑，并以平滑值或由平滑值建立的模型进行预测。\\
+历史权数&简单移动平均对窗口内观察值赋予相等权数；加权移动平均可对近期数据赋予较大权数。&历史观察值权数按几何方式递减，平滑系数 $\alpha$ 决定权数递减速度。\\
+主要调节量&移动平均期数以及加权移动平均的权数。&平滑系数 $\alpha$；更复杂的模型还需相应的趋势或季节平滑参数。\\
+平滑效果&增加移动平均期数会使波动更平滑，但预测值对实际变动更不敏感。&$\alpha$ 越小，权数递减越慢，平滑效果越明显；$\alpha$ 越大，对近期变化的反应越快。\\
+课件指出的局限&移动平均值不一定能很好地反映趋势，预测值可能停留在过去水平；需要保存较多历史数据。&平滑系数及初始值需要选择；参数应结合具体数据试算。\\
+\bottomrule
+\end{tabularx}
+\setlength{\tabcolsep}{6pt}
+\end{center}
+\TeacherNote{本表是依据课件前文的移动平均法和指数平滑法内容整理出的比较提要；教师课件第70页本身只列出“方法比较”的章节安排，并没有给出上述完整表格。}

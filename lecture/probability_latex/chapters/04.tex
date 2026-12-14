@@ -1,0 +1,176 @@
+\section{条件期望}
+\SourcePage{65}
+\subsection{条件期望的定义}
+离散型
+\[
+E(X\mid Y=y_j)=\sum_{i=1}^{\infty}x_iP(X=x_i\mid Y=y_j)
+\]
+其中
+\[
+P(X=x_i\mid Y=y_j)=\frac{P(X=x_i,Y=y_j)}{P(Y=y_j)}
+\]
+连续型
+\[
+E(X\mid Y=y)=\int_{-\infty}^{+\infty}xf(x\mid y)\,dx
+\]
+其中\quad $f(x\mid y)$\quad 条件概率密度
+%% PAGE 065 END
+
+%% PAGE 066 BEGIN
+\SourcePage{66}
+\subsection{全数学期望公式}
+$E(X\mid Y)$是随机变量$Y$的函数，当$Y=y$时取值$E(X\mid Y=y)$
+
+因而它也是随机变量。
+
+\textbf{定理1}\quad 对一切随机变量$X$和$Y$，有
+\[
+E(X)=E[E(X\mid Y)]
+\]
+离散型
+\[
+E(X)=\sum_{j=1}^{\infty}E(X\mid Y=y_j)P(Y=y_j)
+\]
+连续型
+\[
+E(X)=\int_{-\infty}^{+\infty}E(X\mid Y=y)f_Y(y)\,dy
+\]
+%% PAGE 066 END
+
+%% PAGE 067 BEGIN
+\SourcePage{67}
+证\quad 只证（$X$，$Y$）是离散型随机向量时的情况
+\[
+\begin{aligned}
+&\sum_{j=1}^{\infty}E(X\mid Y=y_j)P(Y=y_j)\\
+&=\sum_{j=1}^{\infty}\sum_{i=1}^{\infty}x_iP(X=x_i\mid Y=y_j)P(Y=y_j)\\
+&=\sum_{j=1}^{\infty}\sum_{i=1}^{\infty}x_iP(X=x_i,Y=y_j)\\
+&=\sum_{i=1}^{\infty}x_i\left[\sum_{j=1}^{\infty}P(X=x_i,Y=y_j)\right]\\
+&=\sum_{i=1}^{\infty}x_iP(X=x_i)=E(X)
+\end{aligned}
+\]
+%% PAGE 067 END
+
+%% PAGE 068 BEGIN
+\SourcePage{68}
+\LectureExample[例1]{}
+一矿工困在矿井中，要到达安全地带，有三个通道可选择，他从第一个通道出去要走3个小时可到达安全地带，从第二个通道出去要走5个小时又返回原处，从第三个通道出去要走7个小时也返回原处。设任一时刻都等可能地选中其中一个通道，试问他到达安全地点平均要花多长时间。
+
+解\quad 设$X$表示矿工到达安全地点所需时间，$Y$表示他选定的通道，则由定理1可知
+\[
+\begin{aligned}
+E(X)&=E[E(X\mid Y)]\\
+&=E(X\mid Y=1)P(Y=1)+E(X\mid Y=2)P(Y=2)\\
+&\quad+E(X\mid Y=3)P(Y=3)\\
+&=\frac13[3+(5+EX)+(7+EX)]
+\end{aligned}
+\]
+所以\quad $E(X)=15$
+%% PAGE 068 END
+
+%% PAGE 069 BEGIN
+\SourcePage{69}
+\LectureExample[例2]{}
+设在某一天内走进一个商店的人数是数学期望等于100的随机变量，又设这些顾客所花的钱都为数学期望是10元的相互独立的随机变量，再设一个顾客化钱时和进入该商店的总人数独立，试问在给定的一天内，顾客们在该店所化钱的期望值为多少？
+
+解\quad 设$N$表示进入该店的顾客人数，$X_i$表示第$i$个顾客所花的钱数，则$N$个顾客所花钱的总数为$\displaystyle\sum_{i=1}^{N}X_i$
+
+则一天内顾客们在该店所化钱的期望值是
+\[
+E\left[\sum_{i=1}^{N}X_i\right]=E\left[E\left(\sum_{i=1}^{N}X_i\mid N\right)\right]
+\]
+%% PAGE 069 END
+
+%% PAGE 070 BEGIN
+\SourcePage{70}
+而
+\[
+\begin{aligned}
+E\left(\sum_{i=1}^{N}X_i\mid N=n\right)&=E\left(\sum_{i=1}^{n}X_i\mid N=n\right)\\
+&=E\left(\sum_{i=1}^{n}X_i\right)=nE(X)
+\end{aligned}
+\]
+从而
+\[
+E\left(\sum_{i=1}^{N}X_i\mid N\right)=NE(X)
+\]
+所以
+\[
+E\left[\sum_{i=1}^{N}X_i\right]=E[NE(X)]=E(N)E(X)
+\]
+由假设\quad $E(N)=100$\quad $E(X)=E(X_i)=10$
+
+于是
+\[
+E\left[\sum_{i=1}^{N}X_i\right]=100\times10=1000
+\]
+它说明顾客们花费在该店钱数的期望值为1000元。
+%% PAGE 070 END
+
+%% PAGE 071 BEGIN
+\SourcePage{71}
+\subsection{条件期望的应用}
+下面的命题说明在均方意义下，在已知随机变量$X$的条件下，$E(Y\mid X)$是$Y$的最佳预测。
+
+\textbf{定理2}\quad 设$X$、$Y$是随机变量，$g(x)$是Borel函数，
+
+则
+\[
+E[(Y-g(X))^2]\geq E[(Y-E(Y\mid X))^2]
+\]
+证
+\[
+\begin{aligned}
+&E[(Y-g(X))^2\mid X]\\
+&=E[(Y-E(Y\mid X)+E(Y\mid X)-g(X))^2\mid X]
+\end{aligned}
+\]
+%% PAGE 071 END
+
+%% PAGE 072 BEGIN
+\SourcePage{72}
+\[
+\begin{aligned}
+&=E[(Y-E(Y\mid X))^2\mid X]\\
+&\quad+E[(E(Y\mid X)-g(X))^2\mid X]\\
+&\quad+2E[(Y-E(Y\mid X))(E(Y\mid X)-g(X))\mid X]
+\end{aligned}
+\]
+由于 $E(Y\mid X)-g(X)$ 当$X$取定值时是常数，
+
+所以
+\[
+(E(Y\mid X)-g(X))\cdot E[(Y-E(Y\mid X))\mid X]=0
+\]
+故得
+\[
+E[(Y-g(X))^2\mid X]\geq E[(Y-E(Y\mid X))^2\mid X]
+\]
+由定理1，两边取数学期望，即得证。
+%% PAGE 072 END
+
+%% PAGE 073 BEGIN
+\SourcePage{73}
+通常当我们观察到$X=x$时，$E(Y\mid X=x)$是一切对$Y$的估值中均方误差最小的一个，我们称之为$Y$关于$X$的回归。
+
+\LectureExample[例3]{}
+设身高为$x$（cm）的男子，其成年儿子的身高服从均值为$x+3$，方差为10的正态分布，问身高为175cm的男子，其成年儿子的身高的最佳预测值是多少？
+
+解\quad 令$X$表示父亲身高，$Y$表示儿子身高，则
+\[
+Y=X+3+\xi\qquad \xi\sim N\text{（0，10）}
+\]
+\begin{flushright}
+与$X$独立
+\end{flushright}
+$Y$的最佳预测是
+\[
+\begin{aligned}
+E(Y\mid X=175)&=E(X+3+\xi\mid X=175)\\
+&=175+3+E(\xi\mid X=175)=178+E(\xi)=178
+\end{aligned}
+\]
+即其成年儿子的身高的最佳预测值是178cm。
+%% PAGE 073 END
+
+%% PAGE 074 BEGIN

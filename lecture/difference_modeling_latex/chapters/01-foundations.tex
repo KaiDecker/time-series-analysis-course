@@ -1,0 +1,102 @@
+\section{差分方程的基本理论}
+\SourcePage{1}
+\subsection{差分及差分方程}
+以 $t$ 表示时间，规定 $t$ 只取非负整数。$t=0$ 表示第一周期初，$t=1$ 表示第二周期初等。记 $y_t$ 为变量 $y$ 在时刻 $t$ 时的取值，则称
+\[
+\Delta y_t=y_{t+1}-y_t
+\]
+为 $y_t$ 的一阶差分，称
+\[
+\Delta^2y_t=\Delta(\Delta y_t)=\Delta y_{t+1}-\Delta y_t=y_{t+2}-2y_{t+1}+y_t
+\]
+为 $y_t$ 的二阶差分。类似地，可以定义 $y_t$ 的 $n$ 阶差分。
+
+由 $t$、$y_t$ 及 $y_t$ 的差分给出的方程称为 $y_t$ 的差分方程，其中含的最高阶差分的阶数称为该差分方程的阶。差分方程也可以写成不显含差分的形式。例如，二阶差分方程
+\[
+\Delta^2y_t+\Delta y_t+y_t=0
+\]
+也可改写成 $y_{t+2}-y_{t+1}+y_t=0$。
+\SourcePage{2}
+\subsection{解、通解与线性差分方程}
+满足一个差分方程的序列 $y_t$ 称为此差分方程的解。类似于微分方程情况，若解中含有的独立常数的个数等于差分方程的阶数时，称此解为该差分方程的通解。若解中不含任意常数，则称此解为满足某些初值条件的特解。例如，考察二阶差分方程
+\[
+y_{t+2}+y_t=0.
+\]
+易见 $y_t=\sin(\pi t/2)$ 与 $y_t=\cos(\pi t/2)$ 均是它的特解，而
+\[
+y_t=C_1\sin\frac{\pi t}{2}+C_2\cos\frac{\pi t}{2}
+\]
+则为它的通解，其中 $C_1,C_2$ 为两个任意常数。
+\begin{LectureEdit}{公式修正}{2}
+原课件的通解将两个三角函数均写为正弦，第二项应为余弦，才能得到两个线性无关解。
+\end{LectureEdit}
+类似于微分方程，称差分方程
+\[
+a_0(t)y_{t+n}+a_1(t)y_{t+n-1}+\cdots+a_n(t)y_t=b(t)
+\]
+为 $n$ 阶线性差分方程。当 $b(t)\not\equiv0$ 时称其为 $n$ 阶非齐次线性差分方程。
+\SourcePage{3}
+对应的齐次方程为
+\[
+a_0(t)y_{t+n}+a_1(t)y_{t+n-1}+\cdots+a_n(t)y_t=0.
+\]
+若所有的 $a_i(t)$ 均为与 $t$ 无关的常数，则称其为常系数差分方程，即 $n$ 阶常系数线性差分方程可写成
+\begin{equation}\tag{4.15}\label{eq:nonhom}
+a_0y_{t+n}+a_1y_{t+n-1}+\cdots+a_ny_t=b(t).
+\end{equation}
+其对应的齐次方程为
+\begin{equation}\tag{4.16}\label{eq:hom}
+a_0y_{t+n}+a_1y_{t+n-1}+\cdots+a_ny_t=0.
+\end{equation}
+容易证明，若序列 $y_t^{(1)}$ 与 $y_t^{(2)}$ 均为方程\eqref{eq:hom}的解，则
+\[
+y_t=C_1y_t^{(1)}+C_2y_t^{(2)}
+\]
+也是方程\eqref{eq:hom}的解，其中 $C_1,C_2$ 为任意常数。这说明齐次方程的解构成一个线性空间（解空间）。
+\begin{LectureEdit}{条件补充}{3}
+原课件称“此规律对于（4.15）也成立”。非齐次方程的解集通常不是线性空间：若 $L(y^{(i)})=b$，则 $L(C_1y^{(1)}+C_2y^{(2)})=(C_1+C_2)b$，故当 $C_1+C_2=1$ 时才仍为同一非齐次方程的解。
+\end{LectureEdit}
+\SourcePage{4}
+\subsection{常系数线性差分方程的解法}
+方程\eqref{eq:nonhom}可用如下的代数方法求其通解。
+\BodyHeading{第一步：求特征方程的根}
+\begin{equation}\tag{4.17}\label{eq:characteristic}
+a_0\lambda^n+a_1\lambda^{n-1}+\cdots+a_n=0.
+\end{equation}
+\begin{LectureEdit}{公式修正}{4}
+原课件特征方程的最后一项误写为 $a_ny_t$，代入 $y_t=\lambda^t$ 后应为常数 $a_n$。
+\end{LectureEdit}
+\BodyHeading{第二步：根据特征根求齐次方程通解}
+\begin{enumerate}[label=情况\arabic*：,leftmargin=4em]
+\item 若特征方程有 $n$ 个互不相同的实根 $\lambda_1,\ldots,\lambda_n$，则齐次方程的通解为
+\[y_t=C_1\lambda_1^t+\cdots+C_n\lambda_n^t.\]
+\item 若 $\lambda$ 是特征方程的 $k$ 重实根，则通解中对应于 $\lambda$ 的项为
+\[(C_1+C_2t+\cdots+C_kt^{k-1})\lambda^t.\]
+\item 若特征方程有一对单重复根 $\lambda=\alpha\pm\beta i$，通解中对应它们的项为
+\[C_1\rho^t\cos(\varphi t)+C_2\rho^t\sin(\varphi t),\]
+其中 $\rho=\sqrt{\alpha^2+\beta^2}$ 为 $\lambda$ 的模，$\varphi$ 为 $\lambda$ 的幅角（课件写作 $\arctan(\beta/\alpha)$，计算时须注意象限）。
+\SourcePage{5}
+\item 若 $\lambda=\alpha\pm\beta i$ 为特征方程的 $k$ 重复根，则通解中对应它们的项为
+\begin{align*}
+&(C_1+\cdots+C_kt^{k-1})\rho^t\cos(\varphi t)\\
+&\quad +(C_{k+1}+\cdots+C_{2k}t^{k-1})\rho^t\sin(\varphi t),
+\end{align*}
+其中 $C_i$ 为任意常数，$i=1,\ldots,2k$。
+\end{enumerate}
+\BodyHeading{第三步：求非齐次方程的一个特解}
+若 $\bar y_t$ 为非齐次方程的一个特解，$y_t^{(h)}$ 为对应齐次方程的通解，则非齐次方程的通解为 $y_t^{(h)}+\bar y_t$。求非齐次方程的特解一般要用到常数变易法，计算较繁；对特殊形式的 $b(t)$ 也可使用待定系数法。
+\SourcePage{6}
+\LectureExample[例4.13]{求解二阶差分方程}
+求 $y_{t+2}+y_t=t$ 的通解。
+
+\textbf{解：}对应齐次方程的特征方程为 $\lambda^2+1=0$，特征根为 $\lambda_{1,2}=\pm i$，故齐次方程的通解为
+\[y_t^{(h)}=C_1\cos\frac{\pi t}{2}+C_2\sin\frac{\pi t}{2}.\]
+原方程有形如 $at+b$ 的特解，代入原方程求得 $a=1/2,b=-1/2$。故
+\[
+y_t=C_1\cos\frac{\pi t}{2}+C_2\sin\frac{\pi t}{2}+\frac12t-\frac12.
+\]
+\begin{LectureEdit}{补充计算}{6}
+代入有 $a(t+2)+b+at+b=t$，比较系数得 $2a=1,2a+2b=0$。
+\end{LectureEdit}
+\subsection{差分方程的稳定性}
+在应用差分方程研究问题时，一般不需要求出方程的通解，在给定初值后，通常可用计算机迭代求解，但我们常常需要讨论解的稳定性。对方程\eqref{eq:nonhom}，若不论其对应齐次方程的通解中任意常数如何取值，在 $t\to+\infty$ 时总有 $y_t^{(h)}\to0$，则称方程的解是稳定的，否则称其解为不稳定的。根据通解的结构不难看出，稳定的充要条件为其所有特征根的模均小于1。

@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering\zihao{-5}\linespread{1}\selectfont
+\tablecaption{同阶自回归与跨市场模型比较}{Matched-order comparison of AR(2) and VAR(2)}{tab:cross-market}
+\begin{tabular}{lrrrr}
+\toprule
+时期 & 模型 & RMSE & MAE & $R^2_{OS}$ \\
+\midrule
+验证期 & AR(2) & 1.9557 & 1.5041 & -0.0018 \\
+验证期 & VAR(2) & 1.9218 & 1.4940 & 0.0327 \\
+最终检验期 & AR(2) & 4.4301 & 3.2809 & -0.0050 \\
+最终检验期 & VAR(2) & 4.4300 & 3.3094 & -0.0050 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.97\linewidth}\zihao{-5} 注：$R^2_{OS}=1-\sum(r_t-\hat r_t)^2/\sum r_t^2$，相对于零收益率基准计算；正值表示平方误差低于基准。AR(2)与VAR(2)均使用两期滞后并预测相同日期。\end{minipage}
+\end{table}

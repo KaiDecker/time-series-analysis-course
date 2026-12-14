@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+% 第二版：沿用原课件节序；只有“修正 / 补证”标记内容不同于源课件。
+% 使用标准 ctex/Fandol 中文字体及 DejaVu 西文字体，不含 PDF 提取字体。
+% 在完整 TeX Live 或 Overleaf 中用 XeLaTeX 连续编译两次。
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[margin=22mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{graphicx,array,booktabs,longtable,tabularx,multirow}
+\usepackage{enumitem,xcolor,setspace,needspace,fancyhdr,tikz}
+\usepackage{caption,float,placeins}
+\usepackage[unicode,hidelinks]{hyperref}
+\setmainfont{DejaVu Serif}
+\xeCJKsetup{CJKmath=true}
+\ctexset{section={format=\Large\bfseries\color{headink},beforeskip=17pt,afterskip=9pt},subsection={format=\large\bfseries\color{headink},beforeskip=11pt,afterskip=5pt},subsubsection={format=\normalsize\bfseries,beforeskip=7pt,afterskip=4pt}}
+\definecolor{sourcegray}{HTML}{626A75}
+\hypersetup{pdftitle={随机过程},pdfsubject={按知识主题编排的LaTeX笔记},
+  bookmarksopen=true,bookmarksopenlevel=1,bookmarksdepth=3}
+\setstretch{1.065}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=2em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 随机过程}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\SourcePage}[1]{%
+  \par\addvspace{5pt}\Needspace{4\baselineskip}%
+  \phantomsection\label{source:#1}%
+  \noindent{\color{sourcegray}\scriptsize 原课件 #1页}\par\nobreak\vspace{1pt}%
+}
+\newcommand{\BodyHeading}[1]{%
+  \par\addvspace{5pt}\Needspace{3\baselineskip}%
+  \noindent\textbf{#1}\par\nobreak%
+}
+\newenvironment{LectureEdit}[2]{%
+  \par\addvspace{6pt}\Needspace{4\baselineskip}%
+  \noindent{\color{blue!55!black}\small 【#1｜原课件 #2页】}\par\noindent\ignorespaces%
+}{\par\smallskip}
+\newcommand{\TopicItem}[1]{%
+  \par\addvspace{7pt}\Needspace{3\baselineskip}%
+  \noindent\textbf{#1}\par\nobreak\vspace{1pt}%
+}
+\newcommand{\TermLabel}[1]{%
+  \par\addvspace{3pt}\noindent #1\par\nobreak%
+}
+\newenvironment{KeepBlock}{%
+  \par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{2em}%
+}{\end{minipage}\par}
+\newcommand{\fai}{\phi}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\definecolor{headink}{HTML}{18354F}
+\captionsetup{font=small,labelfont=bf,justification=centering,skip=4pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcounter{lectureexample}[section]
+\renewcommand{\thelectureexample}{\thesection.\arabic{lectureexample}}
+% The optional original label is source metadata, not the running example number.
+\newcommand{\LectureExample}[2][]{\par\Needspace{3\baselineskip}\smallskip\refstepcounter{lectureexample}\noindent\textbf{例\thelectureexample\quad #2}\if\relax\detokenize{#1}\relax\else\ {\color{sourcegray}\footnotesize（原课件 #1）}\fi\par\nobreak}
+\newcommand{\LectureFigure}[3]{\begin{figure}[H]\centering\includegraphics[width=#3]{#1}\caption{#2}\end{figure}}
+% Source anchors remain in the source and auxiliary map, not in the printed text.
+\renewcommand{\SourcePage}[1]{\par\phantomsection\label{source:#1}\ignorespaces}
+\renewcommand{\BodyHeading}[1]{\par\addvspace{3pt}\Needspace{2\baselineskip}\noindent\textbf{#1}\par\nobreak}

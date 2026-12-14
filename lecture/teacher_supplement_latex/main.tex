@@ -1,0 +1,75 @@
+% !TeX program = xelatex
+\input{preamble}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 时间序列分析：教师课件补充讲义}\par\smallskip
+{\small 按书本章节组织 · 开卷考试增补版（来源标注）}
+\end{center}
+\noindent\textbf{来源标签说明}\par
+{\small
+\textbf{【老师原话】}：已对照课件的逐字引语（仅调整换行、数学排版、空格及句末标点）。\quad
+\textbf{【课件整理】}：知识、公式或数据来自对应课件，叙述、表格或记号经过整理，不是逐字引语。\par
+\textbf{【整理者补充】}：自行添加的解释、推导、总结、重绘图或编排提示。\quad
+\textbf{【公式核对／复算】}：课件疑点的核对或自行复算；\textbf{【课件材料＋整理说明】}：两者结合的段落。\par
+“老师原话”仅限该条引文；其余标签适用于其后段落、公式、图表，直到下一标签或新小节；各小节标题、插入建议与图表标题均为整理者编排。未标为“老师原话”的文字不得作为老师逐字引文。\par}
+\pdfbookmark[1]{目录}{contents}
+{\small\tableofcontents}
+\section*{补充范围与插入位置}
+\addcontentsline{toc}{section}{补充范围与插入位置}
+本文件是独立的补充讲义，不是书本重排版。下表只列出需要加入书本的材料；书本已有的AR、MA、ARMA、ARIMA、SARIMA、Holt及Holt--Winters基础内容不在此重复。
+
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}}
+\toprule
+\textbf{书本章节} & \textbf{建议插入的补充主题} & \textbf{教师课件来源} & \textbf{性质}\\
+\midrule
+\endhead
+第1章 & 动态性、系统记忆性与记忆函数；非参数游程检验及SPSS实例 & 6.1第21--26页；7.2.1第12--27页 & 新增/细化\\
+第1章 & 参数检验与非参数检验的优缺点 & 7.2.1第12--15页 & 细化\\
+第2章 & AR(2)平稳域参数不等式与图形；MA(2)可逆参数区域 & 6.2第11--17、81--88页 & 细化\\
+第2章 & AR(2)的ACF衰减分类、ARMA的ACF递推 & 6.2第44--50、135--137页 & 详细推导\\
+第3章 & Bartlett型样本ACF截尾判别；Pandit--Wu建模；适时修正预测 & 6.3第8--22、87--90页；6.4第68--79页 & 新增/细化\\
+第3章 & EACF法的阶数识别思路与示意表 & 6.3第19、87页；方法细节另据标准文献补充 & 课件仅点名/整理者展开\\
+第3章 & 一般F检验定阶、MA(3)多步预测；平稳模型建模案例 & 6.3第20--31、57--86页；6.4第59--63页 & 公式/实例\\
+第3章 & ARMA(2,1)两步预测、Green函数与95\%预测区间手算 & 6.4第46--51页 & 教师例题及数值复核\\
+第4章 & 五种走势类型与四因素分解；X--11季节调整 & 7.2.2第4--16页；7.2.1第77--83页 & 新增/细化\\
+第4章 & 特殊趋势曲线、三和值法及Logistic人口预测实例 & 7.2.2第19--42页 & 新增/细化\\
+第4章 & 趋势模型评价、甘肃省社会消费品零售总额多模型预测 & 7.2.2第43--51页 & 完整应用实例\\
+第4章 & 简单平均与加权移动平均；平滑系数影响及历史权数表 & 7.2.3第3--20页 & 新增/细化\\
+第4章 & Brown单参数、Brown三次指数平滑；Holt完整递推实例 & 7.2.3第27--53页 & 新增/细化\\
+第4章 & Brown/Holt比较、Holt--Winters加法/乘法比较；平滑与回归预测比较 & 7.2.2第52--53页；7.2.3第42--44、54--69页 & 教师讲解更完整\\
+第4章 & 移动平均法与指数平滑法的比较提要 & 7.2.3第3--20、70页 & 归纳补充\\
+第4章 & 移动平均的多步递推与权数 & 7.2.1第45--48页 & 完整例题\\
+第5章 & 滞后回归残差方差判别；一次指数平滑与ARIMA(0,1,1)联系 & 7.2.1第8页；7.1第34--37页 & 细化\\
+第5章 & ARIMA多步预测、疏系数模型及残差自回归实例 & 7.1第22--33、40--44、68--86页 & 完整实例\\
+第6章 & 简单季节与乘积季节模型应用实例 & 7.1第47--63页 & 完整实例\\
+第7--8章 & 本批教师课件未提供对应新增专题 & -- & 不增补\\
+\bottomrule
+\end{longtable}
+\normalsize
+\setlength{\tabcolsep}{6pt}
+
+\EditorText 页码均指本次上传的教师课件PDF页码。补充材料以教师课件实际呈现为基础；对于截图中明显的笔误或公式疑点，在正文中作显式核对说明，不把未经核对的错误当作定论。
+
+
+\section{补充至第1章：基本概念与平稳性初步识别}
+\input{chapters/ch1.tex}
+
+\section{补充至第2章：平稳模型的参数判别与相关函数}
+\input{chapters/ch2.tex}
+
+\section{补充至第3章：模型识别与预测的进阶方法}
+\input{chapters/ch3.tex}
+
+\section{补充至第4章：分解、趋势外推与指数平滑预测}
+\input{chapters/ch4.tex}
+
+\section{补充至第5章：非平稳模型、趋势判别与应用实例}
+\input{chapters/ch5.tex}
+
+\section{补充至第6章：季节模型的建模实例}
+\input{chapters/additions/seasonal_cases.tex}
+
+\end{document}

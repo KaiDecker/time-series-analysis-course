@@ -1,0 +1,20 @@
+{
+  "sample": "training only, through 2024-12-31",
+  "arima_aic_order": [
+    2,
+    0
+  ],
+  "arima_bic_order": [
+    0,
+    1
+  ],
+  "var_aic_order": 5,
+  "var_bic_order": 5,
+  "var2_stable": true,
+  "var2_whiteness_stat": 661.0075655521355,
+  "var2_whiteness_df": 72,
+  "var2_whiteness_p": 4.671045618005048e-96,
+  "garch_convergence_flag": 0,
+  "garch_alpha_plus_beta": 0.9995165252177357,
+  "garch_normal_fourth_moment_factor": 1.012373424650893
+}

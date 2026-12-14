@@ -1,0 +1,59 @@
+# Python and Jupyter local files
+**/.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Keep only notebooks and original CSV data in homework directories.
+/homework*/**
+!/homework*/*.ipynb
+!/homework*/*.csv
+!/homework*/data/
+!/homework*/data/*.csv
+/homework*.zip
+
+# Keep locally available note PDFs and LaTeX build output out of Git.
+/notes/*.pdf
+/notes/*.aux
+/notes/*.bbl
+/notes/*.bcf
+/notes/*.blg
+/notes/*.fdb_latexmk
+/notes/*.fls
+/notes/*.log
+/notes/*.out
+/notes/*.run.xml
+/notes/*.synctex.gz
+/notes/*.toc
+/notes/*.xdv
+
+# Keep paper research captures and temporary visual checks local.
+/course_paper/sources/
+/course_paper/tmp/
+/course_paper/__pycache__/
+/course_paper/analysis.py
+/course_paper/build_paper_assets.py
+/course_paper/execute_notebook.py
+/course_paper/model_audit.py
+/course_paper/output/pdf/*.aux
+/course_paper/output/pdf/*.log
+/course_paper/output/pdf/*.out
+/course_paper/output/pdf/*.toc
+/course_paper/output/pdf/*.synctex.gz
+/course_paper/output/pdf/paper_check.txt
+/course_paper/results/figures/*.png
+/course_paper/data/*.xls
+/course_paper/data/Europe Brent Spot Price FOB (Dollars per Barrel)
+/course_paper/data/Cushing, OK WTI Spot Price FOB (Dollars per Barrel)
+/course_paper/results/software_summary.txt
+
+# Keep generated LaTeX logs out of lecture source folders.
+/lecture/**/*.aux
+/lecture/**/*.log
+/lecture/**/*.out
+/lecture/**/*.toc
+/lecture/**/*.synctex.gz
+/lecture/**/*.xdv

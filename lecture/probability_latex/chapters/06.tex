@@ -1,0 +1,179 @@
+\section{收敛性和极限定理}
+\SourcePage{81}
+\subsection{收敛性}
+\subsubsection{概率1收敛（或几乎处处收敛）}
+
+如果
+\[
+P\{\lim_{n\to\infty}X_n=X\}=1
+\]
+则称\quad 随机变量序列$X_n$以概率1收敛于$X$，或称$X_n$几乎处处收敛于$X$，记作
+\[
+X_n\xrightarrow{a.s}X
+\]
+%% PAGE 081 END
+
+%% PAGE 082 BEGIN
+\SourcePage{82}
+\subsubsection{均方收敛}
+如果\quad 对于所有的$X_n$有
+\[
+E[|X_n|^2]<\infty
+\]
+\[
+E[|X|^2]<\infty
+\]
+且
+\[
+\lim_{n\to\infty}E[|X_n-X|^2]=0
+\]
+则称\quad 随机变量序列$X_n$以均方收敛于$X$，记作
+\[
+\mathop{\mathrm{l.i.m}}_{n\to\infty}X_n=X
+\]
+%% PAGE 082 END
+
+%% PAGE 083 BEGIN
+\SourcePage{83}
+\subsubsection{依概率收敛}
+如果\quad 对于任意给定的正数$\varepsilon>0$，有
+\[
+\lim_{n\to\infty}P\{|X_n-X|\geq\varepsilon\}=0
+\]
+则称\quad 随机变量序列$X_n$依概率收敛于$X$，记作
+\[
+X_n\xrightarrow{P}X
+\]
+%% PAGE 083 END
+
+%% PAGE 084 BEGIN
+\begin{KeepBlock}
+\SourcePage{84}
+\subsubsection{依分布收敛}
+设$F_n(x)$，$F(x)$分别为随机变量$X_n$及$X$的分布函数
+
+如果\quad $F(x)$对于的每一个连续点$x$，有
+\[
+\lim_{n\to\infty}F_n(x)=F(x)
+\]
+则称\quad 随机变量序列$X_n$以分布收敛于$X$，记作
+\[
+X_n\xrightarrow{d}X
+\]
+\end{KeepBlock}
+%% PAGE 084 END
+
+%% PAGE 085 BEGIN
+\SourcePage{85}
+\subsubsection{收敛性之间的关系}
+（1）若$X_n$均方收敛，则$X_n$必为依概率收敛；
+
+（2）若$X_n$以概率1收敛，则$X_n$必为依概率收敛；
+
+（3）若$X_n$依概率收敛，则$X_n$必为依分布收敛。
+
+注\quad 均方收敛与以概率1收敛不存在确定的关系。
+
+\subsection{极限定理}
+\subsubsection{强大数定理}\quad 如果$X_1$，$X_2$，$\cdots$独立同分布，具有均值$\mu$，则
+\[
+P\{\lim_{n\to\infty}(X_1+X_2+\cdots+X_n)/n=\mu\}=1
+\]
+%% PAGE 085 END
+
+% REVISION P-08: 给出三种收敛蕴含的可验证证明。
+\begin{LectureEdit}{补证}{85}
+（1）由切比雪夫不等式，对任意 $\varepsilon>0$，
+\[
+P(|X_n-X|\ge\varepsilon)
+\le\frac{E|X_n-X|^2}{\varepsilon^2}\longrightarrow0.
+\]
+（2）若 $X_n\to X$ 几乎处处，则指示函数
+$\boldsymbol1_{\{|X_n-X|\ge\varepsilon\}}\to0$ 几乎处处；
+它又被常数 $1$ 控制，由控制收敛定理得到依概率收敛。
+
+（3）若 $X_n\to X$ 依概率，则对任意 $\varepsilon>0$，
+\[
+F(x-\varepsilon)-P(|X_n-X|>\varepsilon)
+\le F_n(x)\le
+F(x+\varepsilon)+P(|X_n-X|>\varepsilon).
+\]
+先令 $n\to\infty$，再于 $F$ 的连续点令 $\varepsilon\downarrow0$，
+得 $F_n(x)\to F(x)$，即依分布收敛。
+\end{LectureEdit}
+
+%% PAGE 086 BEGIN
+\SourcePage{86}
+\subsubsection{中心极限定理}
+如果$X_1$，$X_2$，$\cdots$独立同分布，具有均值$\mu$与方差$\sigma^2$，则
+\[
+\lim_{n\to\infty}P\left\{\frac{X_1+\cdots+X_n-n\mu}{\sigma\sqrt n}\leq a\right\}
+=\int_{-\infty}^{a}\frac1{\sqrt{2\pi}}e^{-\frac{x^2}{2}}\,dx
+\]
+注\quad 若令$\displaystyle S_n=\sum_{i=1}^{n}X_i$，其中$X_1$，$X_2$，$\cdots$独立同分布
+
+则\quad 强大数定理表明$S_n/n$以概率1收敛于$E[X_i]$；
+
+中心极限定理表明当$n\to\infty$时，$S_n$有渐进正态分布。
+%% PAGE 086 END
+
+% REVISION P-09: 中心极限定理正方差条件及标准化含义。
+\begin{LectureEdit}{修正与补充条件}{86}
+这里必须假设 $0<\sigma^2<\infty$，才能使用标准化分母
+$\sigma\sqrt n$。中心极限定理严格地说明
+\[
+\frac{S_n-n\mu}{\sigma\sqrt n}
+\xrightarrow{d}N(0,1),\qquad S_n=\sum_{i=1}^nX_i.
+\]
+因此是\emph{标准化后的和}渐近服从标准正态分布；
+原课件最后一句直接说“$S_n$ 有渐进正态分布”不够精确。
+\end{LectureEdit}
+
+%% PAGE 087 BEGIN
+\begin{KeepBlock}
+\SourcePage{87}
+\subsection{从Buffon 投针问题}
+Buffon 投针问题:平面上画很多平行线，间距为$a$．向此平面投掷长为$l$ ($l<a$) 的针, 求此针与任一平行线相交的概率$p$。
+
+\LectureFigure{figures/p087_diagram.pdf}{原课件第87页图示}{.40\linewidth}
+\end{KeepBlock}
+随机投针可以理解成针的中心点与最近的平行线的距离$X$是均匀地分布在区间$[0,a/2]$上的r.v.，针与平行线的夹角$\Phi$是均匀地分布在区间$[0,\pi]$上的r.v.，且$X$与$\Phi$相互独立，于是针与平行线相交的充要条件为$X\leq\dfrac l2\sin\Phi$, 即相交$A=\{\omega:X\leq\dfrac l2\sin\Phi\}$.
+%% PAGE 087 END
+
+%% PAGE 088 BEGIN
+\SourcePage{88}
+于是有：
+\[
+p=P\left(X\leq\frac l2\sin\Phi\right)
+=\int_0^{\pi}\int_0^{\frac l2\sin\varphi}\frac2{\pi a}\,dx\,d\varphi
+=\frac{2l}{a\pi}
+\quad\Longrightarrow\quad
+\pi=\frac{2l}{ap}
+\]
+若我们独立重复地作$n$次投针试验，记$\mu_n(A)$为$A$发生的次数。$f_n(A)$为$A$在$n$次中出现的频率。假如我们取$f_n(A)$作为$p=P(A)$的估计，即$\hat p=f_n(A)$。
+
+然后取$\hat\pi=\dfrac{2l}{af_n(A)}$作为$\pi$的估计。根据大数定律，当$n\to\infty$时，$\hat p=f_n(A)\xrightarrow{a.s.}p$.
+
+从而有$\hat\pi=\dfrac{2l}{af_n(A)}\xrightarrow{P}\pi$。这样可以用随机试验的方法求得$\pi$的估计。历史上有如下的试验结果。
+%% PAGE 088 END
+
+%% PAGE 089 BEGIN
+\SourcePage{89}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+试验者 & 时间(年) & 针长 & 投针次数 & 相交次数 & $\pi$的估计值\\
+\hline
+Wolf & 1850 & 0.80 & 5000 & 2532 & 3.15956\\
+\hline
+Smith & 1855 & 0.60 & 3204 & 1218 & 3.15665\\
+\hline
+Fox & 1884 & 0.75 & 1030 & 489 & 3.15951\\
+\hline
+Lazzarini & 1925 & 0.83 & 3408 & 1808 & 3.14159292\\
+\hline
+\end{tabular}
+\end{center}
+%% PAGE 089 END
+
+%% PAGE 029 BEGIN

@@ -1,0 +1,46 @@
+% !TeX program = xelatex
+% 《5.1.1-差分方程.pdf》逐页转写：微分方程预备知识与差分方程内容均为可编辑 LaTeX。
+% 中文字体采用 ctex/Fandol；西文字体使用系统安装的 DejaVu Serif。
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[margin=22mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{graphicx,array,booktabs,longtable,tabularx,multirow}
+\usepackage{enumitem,xcolor,setspace,needspace,fancyhdr}
+\usepackage{caption,float,placeins}
+\usepackage[unicode,hidelinks]{hyperref}
+\setmainfont{DejaVu Serif}
+\xeCJKsetup{CJKmath=true}
+\definecolor{sourcegray}{HTML}{626A75}
+\hypersetup{pdftitle={差分方程建模},pdfsubject={原课件逐页内容转写的LaTeX笔记},bookmarksopen=true,bookmarksopenlevel=1,bookmarksdepth=3}
+\setstretch{1.065}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=2em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\ctexset{section={format=\Large\bfseries\color{headink},beforeskip=17pt,afterskip=9pt},subsection={format=\large\bfseries\color{headink},beforeskip=11pt,afterskip=5pt},subsubsection={format=\normalsize\bfseries,beforeskip=7pt,afterskip=4pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 差分方程建模}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\SourcePage}[1]{\par\addvspace{5pt}\Needspace{4\baselineskip}\phantomsection\label{source:#1}\noindent{\color{sourcegray}\scriptsize 原课件 #1页}\par\nobreak\vspace{1pt}}
+\newcommand{\BodyHeading}[1]{\par\addvspace{5pt}\Needspace{3\baselineskip}\noindent\textbf{#1}\par\nobreak}
+\newenvironment{LectureEdit}[2]{\par\addvspace{6pt}\Needspace{4\baselineskip}\noindent{\color{blue!55!black}\small 【#1｜原课件 #2页】}\par\noindent\ignorespaces}{\par\smallskip}
+\newcommand{\fai}{\phi}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\definecolor{headink}{HTML}{18354F}
+\captionsetup{font=small,labelfont=bf,justification=centering,skip=4pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcounter{lectureexample}[section]
+\renewcommand{\thelectureexample}{\thesection.\arabic{lectureexample}}
+% The optional original label is source metadata, not the running example number.
+\newcommand{\LectureExample}[2][]{\par\Needspace{3\baselineskip}\smallskip\refstepcounter{lectureexample}\noindent\textbf{例\thelectureexample\quad #2}\if\relax\detokenize{#1}\relax\else\ {\color{sourcegray}\footnotesize（原课件 #1）}\fi\par\nobreak}
+\newcommand{\LectureFigure}[3]{\begin{figure}[H]\centering\includegraphics[width=#3]{#1}\caption{#2}\end{figure}}
+% Source anchors remain in the source and auxiliary map, not in the printed text.
+\renewcommand{\SourcePage}[1]{\par\phantomsection\label{source:#1}\ignorespaces}
+\renewcommand{\BodyHeading}[1]{\par\addvspace{3pt}\Needspace{2\baselineskip}\noindent\textbf{#1}\par\nobreak}

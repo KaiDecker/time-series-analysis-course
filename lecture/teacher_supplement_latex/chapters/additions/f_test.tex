@@ -1,0 +1,23 @@
+\subsection{一般形式的F检验定阶}
+\SourcePage{6.3《平稳时序建模》第79--80页}
+\InsertAt{书本第3章第83--84页的F检验定阶之后；书本重点以ARMA$(p-1,q-1)$为例。}
+\TeacherText 先拟合无常数项的较高阶ARMA$(p,q)$模型，残差平方和为 $Q_0$；再拟合较低阶的ARMA$(p-m,q-s)$模型，残差平方和为 $Q_1$。检验的原假设为
+\[
+H_0:\quad\begin{cases}
+\phi_{p-m+1}=\cdots=\phi_p=0,\\
+\theta_{q-s+1}=\cdots=\theta_q=0.
+\end{cases}
+\]
+在课件给出的自由度口径下，令 $\nu=(n-p)-p-q$，构造
+\begin{equation}
+\boxed{F=\frac{(Q_1-Q_0)/(m+s)}{Q_0/\nu}},\qquad F\ \dot\sim\ F(m+s,\nu).
+\label{eq:general-f-order}
+\end{equation}
+\TeacherText 给定显著性水平 $\alpha$，若 $F>F_\alpha$（上侧临界值），则拒绝原假设，说明两模型差异显著，模型阶数存在升高的可能性；若 $F<F_\alpha$，则不能拒绝原假设，说明差异不显著，模型阶数存在降低的可能性。
+\TeacherOriginal{6.3 第80页}{注：F检验定阶法的应用条件：两模型中有一个为合适模型。}
+\ReviewText 第79页MA系数约束中间项的 $\phi_{q-s+2}$ 应为 $\theta_{q-s+2}$。实际要求 $m,s\ge0$，$m\le p,s\le q$，$m+s>0$ 且 $\nu>0$；两个候选模型应采用可比样本与相同残差平方和口径。一般ARMA的条件最小二乘残差平方和之比并不严格服从F分布，课件口径是近似判别；有截距时应相应调整分母自由度。$F=F_\alpha$ 时通常归入不拒绝域。
+\EditorText \textbf{补充手算例（非老师原题）。} 设 $n=100$，比较ARMA(3,2)和ARMA(1,1)，高阶模型 $Q_0=90$，低阶模型 $Q_1=105$。此时 $m=2,s=1,\nu=100-2\times3-2=92$，所以
+\[
+F=\frac{(105-90)/3}{90/92}\approx5.111.
+\]
+5\%显著性水平的上侧临界值 $F_{0.05}(3,92)\approx2.70$，故拒绝低阶模型对应的原假设。在候选模型满足适性条件下，应倾向高阶模型。

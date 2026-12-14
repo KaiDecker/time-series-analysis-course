@@ -1,0 +1,137 @@
+\section{基本概念}
+\subsection{平稳随机过程的概念}
+\SourcePage{2}
+在实际中，有相当多的随机过程，不仅它现在的状态，而且它过去的状态，都对未来状态的发生有着很强的影响。
+
+如果过程的统计特性不随时间的推移而变化，则称之为平稳随机过程。
+%% PAGE 002 END
+
+%% PAGE 003 BEGIN
+\SourcePage{3}
+\BodyHeading{1. 定义}
+如果对于任意的 $n(=1,2,\cdots)$，$t_1,t_2,\cdots,t_n\in T$ 和任意实数 $h$，当 $t_1+h,t_2+h,\cdots,t_n+h\in T$ 时，$n$ 维随机变量
+\[
+(X(t_1),X(t_2),\cdots,X(t_n))
+\]
+和
+\[
+(X(t_1+h),X(t_2+h),\cdots,X(t_n+h))
+\]
+具有相同的分布函数，则称随机过程 $\{X(t),t\in T\}$ 具有平稳性，并同时称此过程为平稳随机过程，或简称严平稳过程（或狭义平稳过程）。
+%% PAGE 003 END
+
+%% PAGE 004 BEGIN
+\SourcePage{4}
+\BodyHeading{定义}
+设随机过程 $\{X(t),t\in T\}$，若对任意 $n$，任意 $\tau$，
+\[
+t_1,\quad t_2,\cdots,t_n\in T,\qquad t_1<t_2<\cdots<t_n
+\]
+当 $t_1+\tau,\ t_2+\tau,\ \cdots,\ t_n+\tau\in T$ 时，有
+\begin{align*}
+F(t_1,t_2,\cdots,t_n;\ x_1,x_2,\cdots,x_n)
+&=P\{X(t_1)\le x_1,X(t_2)\le x_2,\cdots,X(t_n)\le x_n\}\\
+&=P\{X(t_1+\tau)\le x_1,X(t_2+\tau)\le x_2,\cdots,X(t_n+\tau)\le x_n\}\\
+&=F(t_1+\tau,t_2+\tau,\cdots,t_n+\tau;\ x_1,x_2,\cdots,x_n).
+\end{align*}
+则 $X(t)$ 称为严平稳过程。
+%% PAGE 004 END
+
+%% PAGE 005 BEGIN
+\SourcePage{5}
+平稳过程的参数集 $T$，一般为：
+\[
+(-\infty,+\infty),\quad[0,+\infty),\quad\{0,\pm1,\pm2,\cdots\}\text{ 或 }\{0,1,2,\cdots\}.
+\]
+当 $T$ 为离散情况，称平稳过程 $\{X_n\}$ 为平稳随机序列，或平稳时间序列。
+
+\BodyHeading{说明}
+(1) 将随机过程划分为平稳过程和非平稳过程有重要的实际意义。过程若是平稳的可使问题的分析尤为简化。
+
+(2) 平稳过程的数字特征有很好的性质。
+%% PAGE 005 END
+
+%% PAGE 006 BEGIN
+\SourcePage{6}
+\BodyHeading{严平稳过程的特点}
+\BodyHeading{1}
+严平稳过程 $X(t)$ 的一维概率密度 $f(t;\ x)$ 与 $t$ 无关，二维概率密度 $f(t_1,t_2;\ x_1,x_2)$ 仅与时间差 $\tau=t_1-t_2$ 有关，而与时间起点无关。
+
+\BodyHeading{证\quad 一维}
+对任意的 $\tau$，必有
+\[
+f(t;\ x)=f(t+\tau;\ x).
+\]
+若令 $\tau=-t$，得
+\[
+f(t;\ x)=f(0;\ x)=f(x).
+\]
+即一维概率密度 $f(t;\ x)$ 与 $t$ 无关。
+
+同理有一维分布函数也与 $t$ 无关，即
+\[
+F(t;\ x)=F(0;\ x).
+\]
+%% PAGE 006 END
+
+%% PAGE 007 BEGIN
+\SourcePage{7}
+\BodyHeading{证\quad 二维}
+对于二维概率密度，有
+\[
+f(t_1,t_2;\ x_1,x_2)=f(t_1+\tau,t_2+\tau;\ x_1,x_2).
+\]
+若令 $\tau=-t_2$，得
+\begin{align*}
+f(t_1,t_2;\ x_1,x_2)&=f(t_1-t_2,0;\ x_1,x_2)\\
+&=f(\tau;\ x_1,x_2),\qquad\text{其中 }\tau=t_1-t_2.
+\end{align*}
+\BodyHeading{同理}
+二维分布函数也仅与时间差 $\tau=t_1-t_2$ 有关，而与时间起点无关，即
+\[
+F(t_1,t_2;\ x_1,x_2)=F(\tau;\ x_1,x_2).
+\]
+%% PAGE 007 END
+
+%% PAGE 008 BEGIN
+\SourcePage{8}
+\BodyHeading{2}
+若严平稳过程存在二阶矩，则
+
+(1) 均值函数为常数：
+\[
+m(t)=E[X(t)]=m.
+\]
+(2) 相关函数仅是参数差 $\tau=t_1-t_2$ 的函数：
+%% PAGE 008 END
+
+%% PAGE 009 BEGIN
+\SourcePage{9}
+（设平稳过程 $X(t)$ 的均值函数 $E[X(t)]$ 存在）
+
+(1) 平稳过程的所有样本曲线都在水平直线 $x(t)=\mu_X$ 上下波动，平均偏离度为 $\sigma_X$。
+
+(2) 设平稳过程 $X(t)$ 的自相关函数
+\[
+R_X(t_1,t_2)=E[X(t_1)\cdot X(t_2)]
+\]
+存在。那么平稳过程的自相关函数仅是 $t_2-t_1=\tau$ 的单变函数。（即不随时间的推移而变化）。
+%% PAGE 009 END
+
+%% PAGE 010 BEGIN
+\SourcePage{10}
+协方差函数可以表示为
+\begin{align*}
+C_X(\tau)&=E\{[X(t)-\mu_X][X(t+\tau)-\mu_X]\}\\
+&=R_X(\tau)-\mu_X^2.
+\end{align*}
+若令 $\tau=0$，则
+\[
+\sigma_X^2=C_X(0)=R_X(0)-\mu_X^2.
+\]
+\BodyHeading{说明}
+要确定一个随机过程的分布函数，并进而判定其平稳性在实际中不易办到。
+%% PAGE 010 END
+
+%% PAGE 011 BEGIN
+\SourcePage{11}

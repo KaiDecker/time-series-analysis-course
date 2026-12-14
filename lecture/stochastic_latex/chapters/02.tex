@@ -1,0 +1,296 @@
+\section{随机过程的分布及其数字特征}
+\subsection{随机过程的分布函数}
+
+%% PAGE 024 BEGIN
+\SourcePage{24}
+
+\noindent \textbf{一维分布函数}\par
+设$\{X(t),\ t\in T\}$是一个随机过程，
+对于固定的 $t_1\in T$，$X(t_1)$ 是一个随机变量，
+其分布函数为
+\[
+F(t_1;x_1)=P\{X(t_1)\le x_1\};
+\]
+称 $F(t_1;x_1)$ 为随机过程 $X(t)$ 的一维分布函数。\par
+\noindent \textbf{一维概率密度}\par
+若存在二元非负函数 $f(t_1;x_1)$，使
+\[
+F(t_1;x_1)=\int_{-\infty}^{x_1} f(t_1;y_1)\,dy_1,
+\]
+则称 $f(t_1;x_1)$ 为随机过程 $X(t)$ 的一维概率密度。
+
+%% PAGE 024 END
+
+
+%% PAGE 025 BEGIN
+\SourcePage{25}
+
+\noindent \textbf{二维分布函数}\qquad 联合分布函数\par
+二维随机向量（$X(t_1)$，$X(t_2)$），$t_1,t_2\in T$，
+\[
+F(t_1,t_2;x_1,x_2)=P\{X(t_1)\le x_1,\ X(t_2)\le x_2\};
+\]
+称为随机过程 $X(t)$ 的二维分布函数。\par
+\noindent \textbf{二维概率密度}\par
+若存在非负函数 $f(t_1,t_2;x_1,x_2)$，
+\[
+F(t_1,t_2;x_1,x_2)
+=\int_{-\infty}^{x_1}\int_{-\infty}^{x_2}
+f(t_1,t_2;y_1,y_2)\,dy_2\,dy_1,
+\]
+则称 $f(t_1,t_2;x_1,x_2)$ 为 $X(t)$ 的二维概率密度。
+
+%% PAGE 025 END
+
+
+%% PAGE 026 BEGIN
+\SourcePage{26}
+
+\noindent \textbf{n 维分布函数}\qquad 联合分布函数\par
+n 维随机向量（$X(t_1)$，$X(t_2)$，…，$X(t_n)$）
+\[
+\begin{aligned}
+&F(t_1,t_2,\ldots,t_n;x_1,x_2,\ldots,x_n)\\
+&\quad=P\{X(t_1)\le x_1, X(t_2)\le x_2,\ldots,X(t_n)\le x_n\}.
+\end{aligned}
+\]
+\noindent \textbf{n维概率密度}\par
+若存在非负函数 $f(t_1,t_2,\ldots,t_n;x_1,x_2,\ldots,x_n)$，
+\[
+\begin{aligned}
+&F(t_1,t_2,\ldots,t_n;x_1,x_2,\ldots,x_n)\\
+&=\int_{-\infty}^{x_1}\int_{-\infty}^{x_2}\cdots\int_{-\infty}^{x_n}
+f(t_1,t_2,\ldots,t_n;y_1,y_2,\ldots,y_n)
+\,dy_n\cdots dy_2dy_1.
+\end{aligned}
+\]
+
+%% PAGE 026 END
+
+
+%% PAGE 027 BEGIN
+\SourcePage{27}
+\BodyHeading{有限维分布族}
+一维，二维，…，$n$维分布函数的全体：
+\[
+\{F(t_1,t_2,\ldots,t_n;x_1,x_2,\ldots,x_n),
+t_1,t_2,\ldots,t_n\in T,n\ge1\}.
+\]
+\noindent 易知，它不仅刻划了每一时刻 $t_1\in T$ 随机过程 $X(t)$ 的状态
+$X(t_1)$ 的分布规律，而且也刻划了任意时刻
+$t_1,t_2,\ldots,t_n\in T$ 随机过程 $X(t)$ 的状态
+$X(t_1)$，$X(t_2)$，…，$X(t_n)$之间的关系。
+因此，一个随机过程的统计特性可由其有限维分布函数族表达出来。
+%% PAGE 027 END
+
+
+%% PAGE 028 BEGIN
+\SourcePage{28}
+\noindent 联合\quad{}设\(X(t)\)和\(Y(t)\)，\(t_{1},t_{2},\cdots{},t_{n}\)，\(t_{1}^{\prime}{},t_{2}^{\prime}{},\cdots{},t_{m}^{\prime}{}\in{}T\)%
+分布\par
+\noindent \(n+m\)维随机向量\par
+\noindent 函数\par
+\noindent \(\{X(t_{1}),X(t_{2}),\)…\(,X(t_{n})\)，\(Y(t_{1}^{\prime}{}),Y(t_{2}^{\prime}{}),\)…\(,Y(t_{m}^{\prime}{})\}\)\par
+\noindent 分布函数\par
+\noindent \(F_{XY}(t_{1},\cdots{},t_{n}\)；\(t_{1}^{\prime}{},\cdots{},t_{m}^{\prime}{}\)；\(x_{1},\cdots{},x_{n}\)；\(y_{1},\cdots{},y_{m}\)）\par
+\noindent \(=P\{X(t_{1})\leq{}x_{1},\cdots{},X(t_{n})\leq{}x_{n}\)；\qquad \(Y\)（\(t_{1}^{\prime}{}\)）\(\leq{}y_{1},\cdots{},Y\)（\(t_{m}^{\prime}{}\)）\(\leq{}y_{m}\}\)\par
+\noindent 称为随机过程和的\(n+m\)维联合分布函数\par
+%% PAGE 028 END
+
+
+%% PAGE 029 BEGIN
+\SourcePage{29}
+\noindent 相互\quad{}设\(X(t)\)和\(Y(t)\)，\(t_{1},t_{2},\cdots{},t_{n}\)，\(t_{1}^{\prime}{},t_{2}^{\prime}{},\cdots{},t_{m}^{\prime}{}\in{}T\)%
+独立\par
+\noindent \(n+m\)维随机向量分布函数\par
+\noindent \(F_{XY}(t_{1},\cdots{},t_{n}\)；\(t_{1}^{\prime}{},\cdots{},t_{m}^{\prime}{}\)；\(x_{1},\cdots{},x_{n}\)；\(y_{1},\cdots{},y_{m}\)）\par
+\noindent \(=F_{X}(t_{1},\cdots{},t_{n}\)；\(x_{1},\cdots{},x_{n}\)）\(F_{Y}(t_{1}^{\prime}{},\cdots{},t_{m}^{\prime}{}\)；\(y_{1},\cdots{},y_{m}\)）\par
+\noindent 则称随机过程\(X(t)\)和\(Y(t)\,\)相互独立\par
+%% PAGE 029 END
+
+
+%% PAGE 030 BEGIN
+\SourcePage{30}
+
+\noindent \textbf{例1}\quad 袋中放有一个白球，两个红球，每隔单位时
+间从袋中任取一球，取后放回，对每一个确定的t
+对应随机变量
+\[
+X(t)=\begin{cases}
+\frac{t}{3},&\text{如果时取得红球},\\
+e^t,&\text{如果时取得白球}.
+\end{cases}
+\]
+试求这个随机过程的一维分布函数族。\par
+\noindent \textbf{分析}\quad 先求概率密度。
+
+%% PAGE 030 END
+
+
+%% PAGE 031 BEGIN
+\SourcePage{31}
+
+\noindent 解\quad 对每一个确定的时刻t，$X(t)$ 的概率密度为
+\[
+P\left(X(t)=\frac{t}{3}\right)=\frac23,\qquad
+P(X(t)=e^t)=\frac13.
+\]
+所以
+\[
+F(t_1;x_1)=P(X(t_1)\le x_1)
+=\begin{cases}
+0,&x_1<\dfrac{t}{3},\\[3pt]
+\dfrac23,&\dfrac{t}{3}\le x_1<e^t,\\[3pt]
+1,&x_1\ge e^t.
+\end{cases}
+\]
+
+%% PAGE 031 END
+
+% REVISION R-01: 分布律与概率密度术语、时间变量统一。
+\begin{LectureEdit}{修正}{31}
+此例在固定时刻的 $X(t_1)$ 只有两个可能取值，
+因此先求的是\emph{离散分布律}而不是概率密度。分布函数中的时间
+应统一为 $t_1$：
+\[
+F(t_1;x)=\begin{cases}
+0,&x<t_1/3,\\
+2/3,&t_1/3\le x<e^{t_1},\\
+1,&x\ge e^{t_1}.
+\end{cases}
+\]
+这里 $t_1/3<e^{t_1}$ 对一切实数 $t_1$ 成立，
+所以分段顺序不需要另作分类。
+\end{LectureEdit}
+
+\subsection{随机过程的数字特征}
+
+%% PAGE 032 BEGIN
+\SourcePage{32}
+\TopicItem{1．均值函数}
+\noindent 设随机过程\(\{X(t),\ t\in T\}\)，\par
+\noindent 则\quad{}\(m(t)=E[X(t)]\)，\(t\in{}T\)，%
+称为随机过程\(X(t)\)的均值函数%
+或称为数学期望\par
+\noindent 说明\quad{}\(m(t)\)是\(X(t)\)的所有样本函数在时刻\(t\) 的函数值的平均\par
+\noindent 它表示随机过程\(X(t)\)在时刻\(t\) 的摆动中心\par
+%% PAGE 032 END
+
+
+%% PAGE 033 BEGIN
+\SourcePage{33}
+\TopicItem{2．方差函数}
+\noindent 随机过程\(\{X(t)\)，\(t\in{}T\}\)的二阶中心矩\par
+\[\displaystyle D(t)=D[X(t)]=E[(X(t)-{}m(t))^{2}]\]
+\noindent 称为随机过程\(X(t)\)的方差函数\par
+\noindent 说明\quad{}均方差函数\par
+\noindent \(D(t)\)的平方根\(\sigma(t)=\sqrt{D(t)}\)\par
+\noindent 它表示\(X(t)\)在各个时刻\(t\) 对于\(m(t)\)的偏离程度\par
+%% PAGE 033 END
+
+
+%% PAGE 034 BEGIN
+\SourcePage{34}
+\TopicItem{3．协方差函数}
+\noindent 随机过程\(X(t)\)在\(t_{1},t_{2}\in T\)的状态\(X(t_{1})\)和\(X(t_{2})\)\par
+\noindent 二阶中心混合矩\par
+\[\displaystyle K(t_{1},t_{2})=E[(X(t_{1})-{}m(t_{1}))(X(t_{2})-{}m(t_{2}))]\]
+\noindent 称为随机过程\(X(t)\)的自协方差函数%
+简称协方差函数\par
+\noindent 注\qquad 当\(t_{1}=t_{2}=t\in{}T\)，有\par
+\[\displaystyle D(t)=K(t,t)=E[(X(t)-{}m(t))^{2}]\]
+%% PAGE 034 END
+
+
+%% PAGE 035 BEGIN
+\SourcePage{35}
+\TopicItem{4．互协方差函数}
+\noindent 设\(X(t)\)和\(Y(t)\)是两个随机过程\par
+\noindent 对任意\(t_{1},t_{2}\in{}T\)，则\par
+\[K_{XY}(t_{1},t_{2})=E\big[(X(t_{1})-m_{X}(t_{1}))(Y(t_{2})-m_{Y}(t_{2}))\big]\]
+\noindent 称为随机过程\(X(t)\)与\(Y(t)\)的互协方差函数%
+其中\qquad \(m_{X}(t_{1})=E[X(t_{1})]\)\par
+\[\displaystyle m_{Y}(t_{2})=E[Y(t_{2})]\]
+%% PAGE 035 END
+
+
+%% PAGE 036 BEGIN
+\SourcePage{36}
+\TopicItem{5．相关函数}
+\noindent 对任意\(t_{1},t_{2}\in T\)\par
+\noindent \(X(t_{1})\)和\(X(t_{2})\)的二阶原点混合矩\par
+\[\displaystyle R(t_{1},t_{2})=E[X(t_{1})X(t_{2})]\]
+\noindent 称为随机过程\(X(t)\)的自相关函数，%
+简称相关函数\par
+\noindent 注\par
+\noindent 当\(m(t)=0\)时，有\par
+\[\displaystyle R(t_{1},t_{2})=K(t_{1},t_{2})\]
+%% PAGE 036 END
+
+
+%% PAGE 037 BEGIN
+\SourcePage{37}
+\TopicItem{6．互相关函数}
+\noindent 设\(X(t)\)和\(Y(t)\)是两个随机过程\par
+\noindent 对任意\(t_{1},t_{2}\in{}T\,\)则\par
+\[\displaystyle R_{XY}(t_{1},t_{2})=E[X(t_{1})Y(t_{2})]\]
+\noindent 称为随机过程\(X(t)\)与\(Y(t)\)的互相关函数\par
+\noindent 注\par
+\[\displaystyle K_{XY}(t_{1},t_{2})=R_{XY}(t_{1},t_{2})-{}m_{X}(t_{1})m_{Y}(t_{2})\]
+%% PAGE 037 END
+
+
+%% PAGE 038 BEGIN
+\SourcePage{38}
+\TopicItem{7．互不相关}
+\noindent 设\(X(t)\)和\(Y(t)\)是两个随机过程\par
+\noindent 对任意\(t_{1},t_{2}\in{}T\,\)有\par
+\[\displaystyle K_{XY}(t_{1},t_{2})=0\]
+\noindent 则称随机过程\(X(t)\)与\(Y(t)\)互不相关\par
+\noindent 注\quad{}若若随机过程\(X(t)\)与\(Y(t)\)互不相关\par
+\noindent 则\quad{}\(R_{XY}(t_{1},t_{2})=m_{X}(t_{1})m_{Y}(t_{2})\)\par
+\noindent 即\quad{}\(E[X(t_{1})Y(t_{2})]=E[X(t_{1})]E[Y(t_{2})]\)\par
+%% PAGE 038 END
+
+
+%% PAGE 039 BEGIN
+\SourcePage{39}
+\LectureExample[例2]{}
+设随机过程\(X(t)=U\cos 2t\)，其中\(U\) 是随机变量%
+且\(E(U)=5\)，\(D(U)=6\)\par
+\noindent 求：（\(1\)）均值函数；（\(2\)）协方差函数；（\(3\)）方差函数。\par
+\noindent 解\quad{}（\(1\)）\quad{}\(m(t)=E[X(t)]=E[U\cos 2t]\)\par
+\[=\cos 2t E[U]=5\cos 2t\]
+\noindent （\(2\)）\par
+\begin{align*}
+K(t_1,t_2)
+ &=E[(X(t_1)-m(t_1))(X(t_2)-m(t_2))]\\
+ &=E[(U-5)\cos 2t_1\cdot(U-5)\cos 2t_2]\\
+ &=\cos 2t_1\cos 2t_2 E[(U-5)^2]\\
+ &=\cos 2t_1\cos 2t_2 D[U]=6\cos 2t_1\cos 2t_2
+\end{align*}
+\noindent （\(3\)）\par
+\noindent 令\(t_{1}=t_{2}=t\)\par
+\noindent 得\(D[X(t)]=6\cos^{2}2t\)\par
+%% PAGE 039 END
+
+
+%% PAGE 040 BEGIN
+\SourcePage{40}
+\LectureExample[例3]{}
+设两个随机过程\(X(t)=Ut^{2}\)，\(Y(t)=Ut^{3}\)\par
+\noindent 其中\(U\) 是随机变量且\(D(U)=5\)%
+试求它们的互协方差函数。\par
+\noindent 解\par
+\noindent \(X(t)\)和\(Y(t)\)的均值函数\par
+\noindent \(m_{X}(t)=E[Ut^{2}]=t^{2}E[U]\)%
+\(m_{Y}(t)=E[Ut^{3}]\,=t^{3}E[U]\)\par
+\noindent 所以\quad{}\(X(t)\)和\(Y(t)\)的互协方差函数\par
+\begin{align*}
+K_{XY}(t_{1},t_{2})
+ &= E\big\{[X(t_{1})-t_{1}^{2}E(U)]
+             [Y(t_{2})-t_{2}^{3}E(U)]\big\}\\
+ &= t_{1}^{2}t_{2}^{3}E[(U-E(U))^{2}]\\
+ &= t_{1}^{2}t_{2}^{3}D(U)=5t_{1}^{2}t_{2}^{3}
+\end{align*}
+%% PAGE 040 END

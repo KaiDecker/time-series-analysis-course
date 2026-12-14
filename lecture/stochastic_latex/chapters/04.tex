@@ -1,0 +1,390 @@
+\section{马尔可夫过程}
+\subsection{马尔可夫链的定义}
+
+%% PAGE 071 BEGIN
+\SourcePage{71}
+\TopicItem{1．马尔可夫链}
+\noindent 设随机过程\(\{X(t),t\in{}T\}\)，\par
+\noindent 其中时间\(T=\{0,1,\)…\(\}\)，状态空间\(I=\{0,1,2,\)…\(\}\)，\par
+\noindent 若对任一时刻\(n\)，以及任意状态\(i_{0},i_{1},\cdots{},i_{n-{}1},i,j\)，有\par
+\noindent \(P\{X(n+1)=j\mid X(n)=i,X(n-1)=i_{n-1},\cdots,X(1)=i_1,X(0)=i_0\}\)%
+\(=P\{X(n+1)=j|X(n)=i\}\)\par
+\noindent 则称\(\{X(t),t\in{}T\}\)为一个马尔可夫链（或马氏链）%
+简记为\(\{X_{n},n\geq{}0\}\)\par
+%% PAGE 071 END
+
+
+%% PAGE 072 BEGIN
+\SourcePage{72}
+\noindent 注\(:\)\par
+\noindent 表明\(X(t)\)在时刻\(n+1\) 的状态\(X(n+1)=j\)的概率分布%
+只与时刻\(n\)的状态\(X(n)=i\)有关，\qquad 而与以前的状态%
+\(X(n-{}1)=i_{n-{}1}\)，…，\(X(0)=i_{0}\)无关。\par
+\noindent 有限马氏链\quad{}状态空间是有限集\(I=\{0,1,2,\cdots{}\)，\(k\}\)\par
+\TopicItem{2．一步转移概率}
+\noindent 马氏链在时刻\(n\)处于状态\(i\) 的条件下，\par
+\noindent 到时刻\(n+1\)转移到状态\(j\) 的条件概率，\par
+\noindent 即\quad{}\(P\{X_{n+1}=j|X_{n}=i\}\)%
+称为在时刻\(n\)的一步转移概率，记作\(p_{ij}(n)\)\par
+%% PAGE 072 END
+
+
+%% PAGE 073 BEGIN
+\SourcePage{73}
+
+\noindent 注:\quad 由于概率是非负的，且过程从一状态出发，经过一步
+转移后，必到达状态空间中的某个状态，
+一步转移概率满足
+\begin{align*}
+\text{（1）}\quad&p_{ij}(n)\ge 0,\quad i,j\in I,\\
+\text{（2）}\quad&\sum_{j\in I}p_{ij}(n)=1,\quad i\in I.
+\end{align*}
+\TopicItem{3．一步转移矩阵}
+如果固定时刻 $n\in T$，则由一步转移概率为元素构成的矩阵
+$P_1$：称为在时刻n的一步转移矩阵。
+
+%% PAGE 073 END
+
+
+%% PAGE 074 BEGIN
+\SourcePage{74}
+
+\noindent 即
+\[
+P_1=\begin{bmatrix}
+p_{00}(n)&p_{01}(n)&\cdots&p_{0n}(n)&\cdots\\
+p_{10}(n)&p_{11}(n)&\cdots&p_{1n}(n)&\cdots\\
+\vdots&\vdots&\ddots&\vdots&\\
+p_{n0}(n)&p_{n1}(n)&\cdots&p_{nn}(n)&\cdots\\
+\vdots&\vdots&&\vdots&\ddots
+\end{bmatrix}
+\]
+有限马氏链状态空间 $I=\{0,1,2,\ldots,k\}$ 有
+\[
+P_1=\begin{bmatrix}
+p_{00}(n)&p_{01}(n)&\cdots&p_{0k}(n)\\
+p_{10}(n)&p_{11}(n)&\cdots&p_{1k}(n)\\
+\vdots&\vdots&\ddots&\vdots\\
+p_{k0}(n)&p_{k1}(n)&\cdots&p_{kk}(n)
+\end{bmatrix}.
+\]
+
+%% PAGE 074 END
+
+
+%% PAGE 075 BEGIN
+\SourcePage{75}
+
+\TopicItem{4．齐次马氏链}
+如果马氏链的一步转移概率 $p_{ij}(n)$ 与n 无关，
+即
+\[
+P\{X_{n+1}=j\mid X_n=i\}=p_{ij},
+\]
+则称此马氏链为齐次马氏链（即关于时间为齐次）。\par
+\TopicItem{5．初始分布}
+设 $p_0(i)=P\{X_0=i\}$，$i\in I$，
+如果对一切 $i\in I$ 都有
+\[
+p_0(i)\ge0,\qquad\sum_{i\in I}p_0(i)=1,
+\]
+称 $p_0(i)$ 为马氏链的初始分布。
+
+%% PAGE 075 END
+
+
+%% PAGE 076 BEGIN
+\SourcePage{76}
+\noindent 注\par
+\noindent 马氏链在初始时刻有可能处于\(I\)中任意状态，初始分布%
+就是马氏链在初始时刻的概率分布。\par
+\TopicItem{6．绝对分布}
+\noindent 概率分布\par
+\noindent \(p_{n}(i)=P\{X_{n}=i\}\)，\(i\in{}I\)，\(n\geq{}0\)\par
+\noindent 称为马氏链的绝对分布或称绝对概率\par
+\BodyHeading{定态分布}
+\noindent 若绝对分布\(p_{n}(i)\)与\(n\)无关，\par
+\noindent 即\quad{}\(p(i)=P\{X_{n}=i\}\)，\(i\in{}I\)，\(n\geq{}0\)\par
+\noindent 则称\(\{p_{n}(i)\)，\(i\in{}I\}\)为马氏链\(\{X_{n},n\geq{}0\}\)的定态分布\par
+%% PAGE 076 END
+
+
+%% PAGE 077 BEGIN
+\SourcePage{77}
+\LectureExample[例1]{}
+不可越壁的随机游动\par
+\noindent 设一质点在线段\([1\)，\(5]\)上随机游动，状态空间\(I=\{1\)，\(2\)，%
+\(3\)，\(4\)，\(5\}\)，每秒钟发生一次随机游动，移动的规则是：\par
+\noindent （\(1\)）若移动前在\(2\)，\(3\)，\(4\)处，则均以概率\(\frac13\)向左%
+或向右移动一单位，或停留在原处；\par
+\noindent （\(2\)）若移动前在\(1\)处，则以概率\(1\)移到\(2\)处；\par
+\noindent （\(3\)）若移动前在\(5\)处，则以概率\(1\)移到\(4\)处。\par
+\noindent 用\(X_{n}\) 表示在时刻\(n\) 质点的位置，%
+则\(\{X_{n}\) ，\(n\geq{}0\}\)是一个有限齐次马氏链，%
+试写出一步转移矩阵\(.\)\par
+%% PAGE 077 END
+
+
+%% PAGE 078 BEGIN
+\SourcePage{78}
+
+\noindent 分析
+\[
+P_1=\begin{bmatrix}
+p_{11}&p_{12}&p_{13}&p_{14}&p_{15}\\
+p_{21}&p_{22}&p_{23}&p_{24}&p_{25}\\
+p_{31}&p_{32}&p_{33}&p_{34}&p_{35}\\
+p_{41}&p_{42}&p_{43}&p_{44}&p_{45}\\
+p_{51}&p_{52}&p_{53}&p_{54}&p_{55}
+\end{bmatrix}
+\]
+故
+\[
+P_1=\begin{bmatrix}
+0&1&0&0&0\\
+\frac13&\frac13&\frac13&0&0\\
+0&\frac13&\frac13&\frac13&0\\
+0&0&\frac13&\frac13&\frac13\\
+0&0&0&1&0
+\end{bmatrix}.
+\]
+\noindent $1\qquad2\qquad3\qquad4\qquad5$
+
+%% PAGE 078 END
+
+
+%% PAGE 079 BEGIN
+\SourcePage{79}
+
+\noindent 若将移动规则改为\par
+（1）若移动前在2，3，4处，则均以概率 $\frac12$ 向左或向右移动一单位；\par
+（2）若移动前在1，5处，则以概率1停留在原处。\par
+其一步转移矩阵为
+\[
+P_1=\begin{bmatrix}
+1&0&0&0&0\\
+\frac12&0&\frac12&0&0\\
+0&\frac12&0&\frac12&0\\
+0&0&\frac12&0&\frac12\\
+0&0&0&0&1
+\end{bmatrix}.
+\]
+因为质点在1，5两点被“吸收”，
+故称有两个吸收壁的随机游动。
+
+%% PAGE 079 END
+
+
+%% PAGE 080 BEGIN
+\SourcePage{80}
+\LectureExample[例2]{}
+赌徒输光问题\par
+\noindent 赌徒甲有资本\(a\)元，赌徒乙有资本\(b\)元，两人进行%
+赌博，每赌一局输者给赢者\(1\)元，没有和局，直%
+赌至两人中有一人输光为止。设在每一局中，甲%
+获胜的概率为\(p\)，乙获胜的概率为\(q=1-{}p\)，%
+求甲输光的概率。\par
+\noindent 分析\quad{}这个问题实质上是带有两个吸收壁的随机游动。从%
+甲的角度看，他初始时刻处于\(a\)，每次移动一格，向%
+右移（即赢\(1\)元）的概率为\(p\)，向左移（即输\(1\)元）的%
+概率为\(q\)。如果一旦到达\(0\)（即甲输光）或\(a+b\)（即%
+乙输光）这个游动就停止。这时的状态空间为\(\{0\)，\(1\)，%
+\(2\)，\(\cdots{}\)，\(c\}\)，\(c=a+b\)，。现在的问题是求质点从\(a\)出%
+发到达\(0\)状态先于到达\(c\)状态的概率。\par
+%% PAGE 080 END
+
+% REVISION R-09: 赌徒破产问题遗漏的边界概率条件。
+\begin{LectureEdit}{补充条件}{80}
+课件后面的比值 $r=q/p$ 仅在 $0<p<1$ 时有意义。
+若初始资本 $a,b$ 均为正，另外两个边界情况可直接判断：
+\[
+P(\text{甲先输光})=\begin{cases}
+1,&p=0,\\0,&p=1.
+\end{cases}
+\]
+当 $0<p<1$ 时才使用第81--85页的差分方程推导。
+\end{LectureEdit}
+
+
+%% PAGE 081 BEGIN
+\SourcePage{81}
+\noindent 解\quad{}设\(0\leq{}j\leq{}c\)%
+设\(u_{j}\) 为质点从\(j\) 出发到达\(0\) 状态先于到达\(c\) 状态的概率。%
+考虑质点从\(j\)出发移动一步后的情况%
+在以概率\(p\) 移到\(j+1\)的假设下，%
+到达\(0\) 状态先于到达\(c\) 状态的概率为\(u_{j+1}\)\par
+\noindent 同理\quad{}以概率\quad{}\(q\) 移到\quad{}\(j-{}1\)的前提下，\par
+\noindent 到达\(0\) 状态先于到达\(c\) 状态的概率为\(u_{j-{}1}\)%
+根据全概率公式有\par
+\[\displaystyle u_{j}=u_{j+1}p+u_{j-{}1}q\]
+\noindent 这一方程实质上是一差分方程，它的边界条件是\par
+\[\displaystyle u_{0}=1,u_{c}=0\]
+%% PAGE 081 END
+
+
+%% PAGE 082 BEGIN
+\SourcePage{82}
+
+\noindent 于是
+\[
+(p+q)u_j=pu_{j+1}+qu_{j-1},
+\]
+\[
+u_j-u_{j+1}=\frac qp(u_{j-1}-u_j).
+\]
+设 $r=\frac qp$，$d_j=u_j-u_{j+1}$，
+则可得到两个相邻差分间的递推关系
+\[
+d_j=rd_{j-1}.
+\]
+于是
+\[
+d_j=rd_{j-1}=r^2d_{j-2}=\cdots=r^jd_0.
+\]
+欲求 $u_a$，先求 $u_j$，需讨论r。
+
+%% PAGE 082 END
+
+
+%% PAGE 083 BEGIN
+\SourcePage{83}
+
+\noindent 当 $r\ne1$，而
+\begin{align*}
+1&=u_0-u_c=\sum_{j=0}^{c-1}(u_j-u_{j+1})
+=\sum_{j=0}^{c-1}d_j\\
+&=\sum_{j=0}^{c-1}r^jd_0=\frac{1-r^c}{1-r}d_0,\\[5pt]
+u_j&=u_j-u_c=\sum_{i=j}^{c-1}(u_i-u_{i+1})\\
+&=\sum_{i=j}^{c-1}d_i=\sum_{i=j}^{c-1}r^id_0\\
+&=(r^j+r^{j+1}+\cdots+r^{c-1})d_0\\
+&=\frac{r^j-r^c}{1-r}d_0.
+\end{align*}
+两式相比
+\[
+u_j=\frac{r^j-r^c}{1-r^c}.
+\]
+
+%% PAGE 083 END
+
+
+%% PAGE 084 BEGIN
+\SourcePage{84}
+
+\noindent 故
+\[
+u_a=\frac{r^a-r^c}{1-r^c}
+=\frac{(q/p)^a-(q/p)^c}{1-(q/p)^c}.
+\]
+当 $r=1$，而
+\[
+1=u_0-u_c=cd_0,
+\]
+因此
+\[
+u_j=(c-j)d_0=\frac{c-j}{c}.
+\]
+故
+\[
+u_a=\frac{c-a}{c}=\frac bc.
+\]
+
+%% PAGE 084 END
+
+
+%% PAGE 085 BEGIN
+\SourcePage{85}
+
+\noindent 由以上计算结果可知\par
+当 $r\ne1$ 即 $p\ne q$ 时，甲先输光的概率为
+\[
+\frac{(q/p)^a-(q/p)^c}{1-(q/p)^c}.
+\]
+当 $r=1$ 即 $p=q$ 时，甲先输光的概率为 $\frac bc$。\par
+用同样的方法可以求得乙先输光的概率：\par
+当 $p\ne q$ 时，乙输光的概率为
+\[
+\frac{1-(q/p)^a}{1-(q/p)^c}.
+\]
+当 $p=q$ 时，乙先输光的概率为 $\frac ac$。
+
+%% PAGE 085 END
+
+
+%% PAGE 086 BEGIN
+\SourcePage{86}
+
+\LectureExample[例3]{排队问题}
+顾客到服务台排队等候服务，在每一个服务周期中
+只要服务台前有顾客在等待，就要对排在前面的一
+位提供服务，若服务台前无顾客时就不能实施服务。\par
+设在第 n 个服务周期中到达的顾客数为一随机变量 $Y_n$，
+且诸 $Y_n$ 独立同分布：
+\[
+P(Y_n=k)=p_k\quad (k=0,1,2,\ldots),\qquad\sum_kp_k=1.
+\]
+记 $X_n$ 为服务周期n 开始时服务台前顾客数，则有
+\[
+X_{n+1}=\begin{cases}
+X_n-1+Y_n,&\text{若 }X_n\ge1,\\
+Y_n,&\text{若 }X_n=0.
+\end{cases}
+\]
+此时 $\{X_n,n\ge1\}$ 为一马氏链，求其转移矩阵。\par
+在第n周期已有一个顾客在服务，到第n+1周期已服务完毕。
+
+%% PAGE 086 END
+
+% REVISION R-10: 给出排队链转移矩阵通式并说明状态性质。
+\begin{LectureEdit}{补证}{86}
+在到达数 $Y_n$ 与过去到达数独立的前提下，
+记 $p_k=P(Y_n=k)$，并约定 $k<0$ 时 $p_k=0$。
+因为每周期至多服务一人，
+\[
+X_{n+1}=\max(X_n-1,0)+Y_n,
+\]
+所以对任意 $i,j\ge0$，一步转移概率可统一写成
+\[
+\boxed{p_{ij}=P(X_{n+1}=j\mid X_n=i)
+=p_{\,j-\max(i-1,0)}}.
+\]
+该式直接生成第88页矩阵，并说明下一状态仅依赖当前排队人数
+及与过去独立的本周期到达数，故过程具有马尔可夫性。
+\end{LectureEdit}
+
+
+%% PAGE 087 BEGIN
+\SourcePage{87}
+
+\noindent 解\quad 先求出转移概率
+\begin{align*}
+p_{00}&=P(X_1=0\mid X_0=0)=P(Y_0=0)=p_0,\\
+p_{01}&=P(X_1=1\mid X_0=0)=P(Y_0=1)=p_1,\\
+p_{10}&=P(X_{n+1}=0\mid X_n=1)\\
+&=P(X_n-1+Y_n=0\mid X_n=1)=P(Y_n=0)=p_0,\\
+p_{11}&=P(X_{n+1}=1\mid X_n=1)\\
+&=P(X_n-1+Y_n=1\mid X_n=1)=P(Y_n=1)=p_1,\\
+p_{20}&=P(X_{n+1}=0\mid X_n=2)\\
+&=P(X_n-1+Y_n=0\mid X_n=2)=P(Y_n=-1)=0,\\
+p_{21}&=P(X_{n+1}=1\mid X_n=2)\\
+&=P(X_n-1+Y_n=1\mid X_n=2)=P(Y_n=0)=p_0,\\
+p_{22}&=P(X_{n+1}=2\mid X_n=2)=P(Y_n=1)=p_1.
+\end{align*}
+
+%% PAGE 087 END
+
+
+%% PAGE 088 BEGIN
+\SourcePage{88}
+
+\noindent 所以转移矩阵为
+\[
+P_1=\left\{\begin{array}{cccccc}
+p_0&p_1&p_2&p_3&p_4&\cdots\\
+p_0&p_1&p_2&p_3&p_4&\cdots\\
+0&p_0&p_1&p_2&p_3&\cdots\\
+0&0&p_0&p_1&p_2&\cdots\\
+\vdots&\vdots&\vdots&\vdots&\vdots&\ddots
+\end{array}\right.
+\]
+
+%% PAGE 088 END

@@ -1,0 +1,54 @@
+\begin{titlepage}
+\centering
+\vspace*{10mm}
+\begin{minipage}[c]{32mm}
+\includegraphics[width=32mm]{assets/bfu_emblem.jpg}
+\end{minipage}\hspace{6mm}%
+\begin{minipage}[c]{90mm}
+\includegraphics[width=90mm]{assets/bfu_wordmark.jpg}
+\end{minipage}\par
+\vspace{20mm}
+{\songti\zihao{2}《时间序列分析》课程论文\par}
+\vspace{26mm}
+{\songti\bfseries\zihao{3}\linespread{1}\selectfont
+布伦特原油价格与收益率的多模型预测比较\par
+\vspace{5mm}——基于时间序列模型的实证分析\par}
+\vfill
+{\songti\zihao{4}\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{rl}
+姓\quad 名：&\underline{\makebox[62mm]{咸蛋超人迪卡}}\\
+学\quad 号：&\underline{\makebox[62mm]{114514}}\\
+班\quad 级：&\underline{\makebox[62mm]{统计}}\\
+课程名称：&\underline{\makebox[62mm]{时间序列分析}}
+\end{tabular}\par}
+\vspace{20mm}
+{\songti\zihao{4}2026年11月\par}
+\vspace{8mm}
+\end{titlepage}
+\pagenumbering{Roman}
+% 课程论文紧凑版：双语摘要同页，保持小四字号，仅局部调整行距。
+\begingroup
+\linespread{1.15}\selectfont
+\ctexset{section={beforeskip=4pt,afterskip=5pt}}
+\section*{摘\quad 要}
+{\kaishu\zihao{-4}
+能源市场价格同时具有均值变化、跨市场联动和波动聚集等特征。本文选取美国能源信息署公布的布伦特和WTI日度现货报价，先按共同报价日期对齐价格，再构造百分比对数收益率，比较ARIMA、指数平滑、TAR、VAR、频域谐波回归、MLP和GARCH七类模型。样本按时间分为1987—2024年训练期、2025年验证期和2026年1—10月最终检验期。验证期RMSE最低的预设模型为\SelectedPoint，最终检验期为\TestBestModel；零收益率和估计样本均值作为简约基准，同阶AR(2)与VAR(2)用于单独比较WTI滞后信息的增量价值。GARCH(1,1)在验证期和最终检验期的区间评分均最低。基于全样本重估，本文进一步给出未来十个有效报价间隔的价格情景及95\%区间。
+样本外评价统一采用固定参数的逐期一步预测，当期观测仅在预测完成后更新下一期状态，避免提前使用未来信息。最终检验中，动态方差区间比固定残差尺度区间具有更好的覆盖表现，但仍存在漏覆盖；十步价格情景区间尚需进一步的多步回测。
+\par}
+\vspace{4pt}
+\noindent\textbf{关键词：}布伦特原油，样本外预测，GARCH模型，波动持续性，区间预测
+
+\section*{Abstract}
+Energy prices exhibit changes in mean levels, cross-market dependence, and volatility clustering. This study uses daily Brent and West Texas Intermediate (WTI) spot quotations published by the U.S. Energy Information Administration. Prices are first aligned on common quotation dates before percentage log returns are calculated. Seven time-series approaches are compared using a 1987--2024 training period, a 2025 validation period, and a final test period from January to October 2026. The pre-specified model with the lowest validation RMSE is \SelectedPoint, and the lowest-RMSE model in the final test period is \TestBestModel. Zero-return and estimation-sample-mean forecasts provide simple benchmarks. A matched-order comparison between AR(2) and VAR(2) separately assesses the incremental predictive contribution of WTI lags. GARCH(1,1) attains the lowest interval score in both evaluation periods. After full-sample re-estimation, ten-step price scenarios and 95\% intervals are constructed. All out-of-sample evaluations use fixed-parameter rolling one-step forecasts, with each observation updating the next forecast state only after its prediction has been produced.
+\par
+\vspace{4pt}
+\noindent\textbf{Keywords:} Brent crude oil, out-of-sample forecasting, GARCH model, volatility persistence, prediction intervals
+\par
+\endgroup
+\clearpage
+\begingroup
+\zihao{5}
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}

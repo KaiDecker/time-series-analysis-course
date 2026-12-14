@@ -1,0 +1,207 @@
+\section{随机变量及其分布}
+\SourcePage{43}
+\subsection{一维随机变量的分布}
+
+\subsubsection{随机变量}
+
+设随机试验的样本空间为 $\Omega$，如果对于每一个 $\omega\in\Omega$ 都有唯一的一个实数 $X(\omega)$ 与之对应，这种对应关系称为一个随机变量，记作 $X(\omega)$ 或 $X$。
+
+\subsubsection{分布函数}
+
+随机变量 $X$ 取值不超过 $x$ 的概率 $P(X\le x)$，称为 $X$ 的分布函数（其中 $x$ 为任意实数），记为 $F(x)$ 即
+\[
+F(x)=P(X\le x)\qquad -\infty<x<+\infty
+\]
+%% PAGE 043 END
+
+%% PAGE 044 BEGIN
+\SourcePage{44}
+分布函数 $F（x）$ 具有下列性质：
+
+1
+\[
+0\le F(x)\le1\qquad-\infty<x<+\infty
+\]
+2\quad $F(x)$ 是非降函数，即当 $x_1<x_2$ 时，有
+\[
+F(x_1)\le F(x_2)
+\]
+3
+\[
+\lim_{x\to-\infty}F(x)=0\qquad \lim_{x\to+\infty}F(x)=1
+\]
+4\quad $F（x）$ 是右连续的，即 $F(x+0)=F(x)$
+%% PAGE 044 END
+
+%% PAGE 045 BEGIN
+\SourcePage{45}
+\subsubsection{分布密度}
+最常见的随机变量是离散型和连续型两种。
+
+\textbf{离散型随机变量}\quad 随机变量 $X$ 的可能取值仅有有限个或可列无穷多个。
+
+设 $x_k$（$k=1,2,\cdots$）是离散型随机变量 $X$ 的所有可能的取值，$p_k$ 是 $x_k$ 的概率：
+\[
+P(X=x_k)=p_k\qquad(k=1,2,\cdots)
+\]
+则称上式为 $X$ 的概率分布或分布率。且满足
+\[
+p_k\ge0\qquad\sum_{k=1}^{+\infty}p_k=1
+\]
+%% PAGE 045 END
+
+%% PAGE 046 BEGIN
+\SourcePage{46}
+\textbf{连续型随机变量}\quad 如果对于随机变量 $X$ 的分布函数为 $F（x）$，存在非负的函数 $f（x）$,使对任意的实数 $x$ 有
+\[
+F(x)=\int_{-\infty}^{x}f(t)\,dt
+\]
+则称 $X$ 为连续型随机变量，$f（x）$ 称为 $X$ 的概率密度，且满足
+\[
+f(x)\ge0\qquad\int_{-\infty}^{+\infty}f(x)\,dx=1
+\]
+%% PAGE 046 END
+
+%% PAGE 047 BEGIN
+\SourcePage{47}
+\subsection{随机变量的联合分布}
+\subsubsection{联合分布函数}
+
+设 $X_1，X_2，\cdots，X_n$ 是样本空间 $\Omega$ 的 $n$ 个随机变量，$x_1，x_2，\cdots，x_n$ 为任意实数，则称
+\[
+F(x_1，x_2,\cdots,x_n)=P(X_1\le x_1,X_2\le x_2,\cdots,X_n\le x_n)
+\]
+为随机变量的 $n$ 维联合分布函数
+
+\textbf{特别地}
+\[
+F(x，y)=P(X\le x,Y\le y)
+\]
+即是 $X，Y$ 的二维联合分布函数
+%% PAGE 047 END
+
+%% PAGE 048 BEGIN
+\SourcePage{48}
+\subsubsection{二维分布密度}
+\textbf{离散型}
+
+设（$X，Y$）所有可能的取值为（$x_i,y_j$），而 $p_{ij}$ 是（$X，Y$）取值为（$x_i,y_j$）的概率，即
+\[
+P(X=x_i,Y=y_j)=p_{ij}\qquad(i=1,2,\cdots\quad j=1,2,\cdots)
+\]
+则称上式为二维离散型随机向量（$X，Y$）的联合分布律。它满足
+\[
+p_{ij}\ge0\qquad\sum_{i=1}^{+\infty}\sum_{j=1}^{+\infty}p_{ij}=1
+\]
+%% PAGE 048 END
+
+%% PAGE 049 BEGIN
+\SourcePage{49}
+\textbf{连续型}
+
+如果存在一个非负的二元函数 $f（x，y）$,使对任意的实数 $x，y$ 有
+\[
+F(x，y)=\int_{-\infty}^{x}\int_{-\infty}^{y}f(u,v)\,du\,dv
+\]
+则称（$X，Y$）为二维连续型随机变量，$f（x，y）$ 称为（$X，Y$）的概率密度，满足：
+\[
+f(x,y)\ge0\qquad\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}f(x,y)\,dx\,dy=1
+\]
+%% PAGE 049 END
+
+%% PAGE 050 BEGIN
+\SourcePage{50}
+\subsubsection{边缘分布及独立性}
+\textbf{边缘分布}
+
+设（$X，Y$）的分布函数为 $F(x，y)$，则 $X，Y$ 的分布函数 $F_X(x)$、$F_Y(y)$，依次称为关于 $X$ 和关于 $Y$ 的边缘分布函数，且有
+\[
+F_X(x)=F(x,+\infty)\qquad F_Y(y)=F(+\infty,y)
+\]
+\textbf{独立性}
+\[
+F(x，y)=F_X(x)\cdot F_Y(y)
+\]
+则称随机变量 $X$ 和 $Y$ 是相互独立的。
+%% PAGE 050 END
+
+%% PAGE 051 BEGIN
+\SourcePage{51}
+\textbf{离散型}\quad 若随机变量（$X，Y$）的联合分布律
+\[
+P(X=x_i,Y=y_j)=p_{ij}
+\]
+则
+\[
+\begin{aligned}
+p_{i\bullet}&=P(X=x_i)=\sum_{j=1}^{\infty}p_{ij}\qquad(i=1,2,\cdots\\
+p_{\bullet j}&=P(Y=y_j)=\sum_{i=1}^{\infty}p_{ij}\qquad\phantom{(}j=1,2,\cdots)
+\end{aligned}
+\]
+分别称为（$X，Y$）关于 $X$ 和 $Y$ 的边缘分布律。
+
+$X$ 和 $Y$ 相互独立的充要条件是 $p_{ij}=p_{i\bullet}\cdot p_{\bullet j}$
+%% PAGE 051 END
+
+%% PAGE 052 BEGIN
+\SourcePage{52}
+\textbf{连续型}\quad 若随机变量（$X，Y$）的概率密度为 $f(x,y)$
+
+则
+\[
+f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy
+\]
+\[
+f_Y(y)=\int_{-\infty}^{+\infty}f(x,y)\,dx
+\]
+分别称为（$X，Y$）关于 $X$ 和 $Y$ 边缘概率密度。
+
+$X$ 和 $Y$ 相互独立的充要条件是 $f(x,y)=f_X(x)f_Y(y)$
+%% PAGE 052 END
+
+%% PAGE 053 BEGIN
+\SourcePage{53}
+\subsubsection{条件分布函数}
+\textbf{离散型}\quad 若 $P（Y=y_j)>0$，则称
+\[
+P（X=x_i\mid Y=y_j)=\frac{P（X=x_i,Y=y_j)}{P（Y=y_j)}=\frac{p_{ij}}{p_{\bullet j}}
+\]
+为在条件 $Y=y_j$ 下，随机变量 $X$ 的条件分布律。
+
+同样
+\[
+P（Y=y_j\mid X=x_i)=\frac{P（X=x_i,Y=y_j)}{P（X=x_i)}=\frac{p_{ij}}{p_{i\bullet}}
+\]
+为在条件 $X=x_i$ 下，随机变量 $Y$ 的条件分布律。
+%% PAGE 053 END
+
+%% PAGE 054 BEGIN
+\SourcePage{54}
+\textbf{连续型}
+\[
+f(x\mid y)=\frac{f(x,y)}{f_Y(y)}
+\]
+称为在条件 $Y=y$ 下，随机变量 $X$ 的条件分布律。
+
+同样
+\[
+f(y\mid x)=\frac{f(x,y)}{f_X(x)}
+\]
+称为在条件 $X=x$ 下，随机变量 $Y$ 的条件分布律。
+
+注意：分母不等于0
+%% PAGE 054 END
+
+% REVISION P-02: 术语与分母的合法性条件。
+\begin{LectureEdit}{修正}{54}
+这里的 $f(x\mid y)$ 和 $f(y\mid x)$ 是\emph{条件概率密度}，
+并非离散分布的“条件分布律”。它们分别要求
+$f_Y(y)>0$、$f_X(x)>0$（在相应的几乎处处意义下）。
+例如
+\[
+\int_{-\infty}^{\infty}f(x\mid y)\,dx
+=\frac{\int f(x,y)\,dx}{f_Y(y)}=1.
+\]
+\end{LectureEdit}
+
+%% PAGE 055 BEGIN

@@ -1,0 +1,193 @@
+\section{鞅}
+\subsection{离散鞅的定义及性质}
+
+%% PAGE 089 BEGIN
+\SourcePage{89}
+
+\noindent 定义1\par
+若随机序列 $\{X_n\}$，$n=0,1,2,\ldots$，对任意 $n\ge0$，有
+\begin{align*}
+\text{（1）}\quad&E|X_n|<\infty\\
+\text{（2）}\quad&E(X_{n+1}\mid X_0,\ldots,X_n)=X_n
+\end{align*}
+则称 $\{X_n\}$ 为离散鞅序列，简称为鞅。
+
+%% PAGE 089 END
+
+
+%% PAGE 090 BEGIN
+\SourcePage{90}
+
+\noindent 注\quad 如果 $\{X_n\}$ 为鞅，则它有某种无后效性，
+即当已知时刻n 以及它以前的值 $X_0,\ldots,X_n$，
+那么n+1 时刻的值 $X_{n+1}$ 对 $X_0,\ldots,X_n$ 的条件期望
+与时刻n 以前的值 $X_0,\ldots,X_{n-1}$ 无关，并且等于 $X_n$。
+\[
+E(X_{n+1}\mid X_0,\ldots,X_n)=X_n
+\]
+\medskip
+\TopicItem{鞅的直观背景解释}
+设想赌徒在从事赌博过程中，他在第n年的赌本为 $X_n$，
+$E(X_{n+1}\mid X_0,\ldots,X_n)$ 表示在已知前n年的赌本
+$X_0,\ldots,X_n$ 的条件下，第n+1年的平均赌本。
+而鞅 $E(X_{n+1}\mid X_0,\ldots,X_n)=X_n$ 则表示这种赌博使第n+1年的
+平均赌本仍为第n年的赌本，这种赌博称为公平赌博。
+
+%% PAGE 090 END
+
+
+%% PAGE 091 BEGIN
+\SourcePage{91}
+
+\noindent 定义2\par
+设 $\{X_n\}$ 及 $\{Y_n\}$，$n=0,1,2,\ldots$，为两个随机序列，
+对任意 $n\ge0$，有
+\begin{align*}
+\text{（1）}\quad &E|X_n|<\infty\\
+\text{（2）}\quad &X_n\text{ 是 }Y_0,\ldots,Y_n\text{ 的函数；}\\
+\text{（3）}\quad &E(X_{n+1}\mid Y_0,\ldots,Y_n)=X_n
+\end{align*}
+则称 $\{X_n\}$ 关于 $\{Y_n\}$ 为鞅，简称 $\{X_n\}$ 为鞅。
+
+%% PAGE 091 END
+
+
+%% PAGE 092 BEGIN
+\SourcePage{92}
+
+\noindent 定理1\par
+$\{X_n\}$ 关于 $\{Y_n\}$ 是鞅的充要条件为，
+对任意非负整数m ，n（$m>n$）有
+\begin{equation}\tag{1}
+E(X_m\mid Y_0,\ldots,Y_n)=X_n
+\end{equation}
+\noindent 证\quad 充分性显然。必要性用归纳法来证。\par
+由假设知，当 $m=n+1$ 时（1）成立。
+设当 $m=n+k$（$k>1$）时（1）成立，则有
+\begin{align*}
+&E(X_{n+k+1}\mid Y_0,\ldots,Y_n)\\
+&=E[E(X_{n+k+1}\mid Y_0,\ldots,Y_{n+k})\mid Y_0,\ldots,Y_n]\\
+&=E(X_{n+k}\mid Y_0,\ldots,Y_n)\\
+&=X_n.
+\end{align*}
+即当 $m=n+k+1$ 时（1）成立。
+
+%% PAGE 092 END
+
+% REVISION R-11: 鞅多步条件期望的塔式性质及适应性。
+\begin{LectureEdit}{补证}{92}
+令 $\mathcal F_n=\sigma(Y_0,\ldots,Y_n)$。
+鞅的适应性保证 $X_n$ 是 $\mathcal F_n$ 可测的，
+可积性保证下列条件期望存在。对 $m>n$，反复使用塔式性质：
+\begin{align*}
+E(X_m\mid\mathcal F_n)
+&=E\bigl(E(X_m\mid\mathcal F_{m-1})\mid\mathcal F_n\bigr)\\
+&=E(X_{m-1}\mid\mathcal F_n)=\cdots
+=E(X_{n+1}\mid\mathcal F_n)=X_n.
+\end{align*}
+反方向令 $m=n+1$ 就恢复鞅的一步定义。
+\end{LectureEdit}
+
+
+%% PAGE 093 BEGIN
+\SourcePage{93}
+
+\noindent 性质1\quad 常数序列 $\{c_n\}$，其中 $c_n=c$，为鞅。\par
+\noindent 证
+\[
+E(c_{n+1}\mid Y_0,\ldots,Y_n)
+=E(c\mid Y_0,\ldots,Y_n)=c=c_n.
+\]
+\noindent 性质2\quad 若 $\{X_n\}$ 为鞅，则对任意 $n\ge0$，有
+\[EX_n=EX_0\]
+即 $X_n$ 的数学期望 $EX_n$ 是一常数 $EX_0$。\par
+\noindent 证
+\begin{align*}
+EX_{n+1}&=E[E(X_{n+1}\mid Y_0,\ldots,Y_n)]\\
+&=EX_n.
+\end{align*}
+依次递推，可得 $EX_n=EX_{n-1}=\cdots=EX_1=EX_0$。
+
+%% PAGE 093 END
+
+
+%% PAGE 094 BEGIN
+\SourcePage{94}
+
+\LectureExample[例1]{}
+设 $\{Y_n\}$（$n=0,1,2,\ldots$）为独立随机序列，
+且对任意 $n\ge0$ 有 $EY_n=0$，令
+\[ X_n=\sum_{k=0}^{n}Y_k \]
+则 $\{X_n\}$ 关于 $\{Y_n\}$ 是鞅。\par
+\noindent 证\quad 由条件期望的性质可得
+\begin{align*}
+E(X_{n+1}\mid Y_0,\ldots,Y_n)
+&=E[(X_n+Y_{n+1})\mid Y_0,\ldots,Y_n]\\
+&=E(X_n\mid Y_0,\ldots,Y_n)
++E(Y_{n+1}\mid Y_0,\ldots,Y_n)\\
+&=X_n+EY_{n+1}=X_n.
+\end{align*}
+且 $E|X_n|\le\sum_{k=0}^{n}E|Y_k|<\infty$，
+所以 $\{X_n\}$ 关于 $\{Y_n\}$ 是鞅。
+
+%% PAGE 094 END
+
+
+%% PAGE 095 BEGIN
+\SourcePage{95}
+
+\LectureExample[例2]{}
+设 $\{Y_n\}$ 是任一随机序列，X 为满足 $E|X|<\infty$ 的任一随机变量，
+令 $X_n=E(X\mid Y_0,\ldots,Y_n)$，$n\ge0$，
+则 $\{X_n\}$ 关于 $\{Y_n\}$ 是鞅。\par
+\noindent 证\par
+\noindent （1）
+\begin{align*}
+E|X_n|&=E|E(X\mid Y_0,\ldots,Y_n)|\\
+&\le E[E(|X|\mid Y_0,\ldots,Y_n)]=E|X|<\infty.
+\end{align*}
+\noindent （2）
+\begin{align*}
+E(X_{n+1}\mid Y_0,\ldots,Y_n)
+&=E[E(X\mid Y_0,\ldots,Y_{n+1})\mid Y_0,\ldots,Y_n]\\
+&=E(X\mid Y_0,\ldots,Y_n)=X_n.
+\end{align*}
+所以 $\{X_n\}$ 关于 $\{Y_n\}$ 是鞅。
+
+%% PAGE 095 END
+
+\subsection{上、下鞅的定义及性质}
+
+%% PAGE 096 BEGIN
+\SourcePage{96}
+
+\noindent 定义3\par
+设 $\{X_n\}$ 及 $\{Y_n\}$，$n=0,1,2,\ldots$，为两个随机序列，
+对任意 $n\ge0$，有
+\begin{align*}
+\text{（1）}\quad&E|X_n|<\infty\\
+\text{（2）}\quad&X_n\text{ 是 }Y_0,\ldots,Y_n\text{ 的函数；}\\
+\text{（3）}\quad&E(X_{n+1}\mid Y_0,\ldots,Y_n)\le X_n
+\end{align*}
+则称 $\{X_n\}$ 关于 $\{Y_n\}$ 为上鞅，简称 $\{X_n\}$ 为上鞅。\par
+类似，下鞅：
+\[E(X_{n+1}\mid Y_0,\ldots,Y_n)\ge X_n.\]
+
+%% PAGE 096 END
+
+
+%% PAGE 097 BEGIN
+\SourcePage{97}
+
+\TopicItem{关于上、下鞅的的直观解释：}
+上鞅表示第n+1年的平均赌本不多于第n年的赌本，
+即具有上鞅这种性质的赌博是亏本赌博；\par
+下鞅表示第n+1年的平均赌本不少于第n年的赌本，
+即具有下鞅这种性质的赌博是盈利赌博。\par
+\medskip
+\noindent 性质3\quad $\{X_n\}$ 为鞅的充分必要条件是，
+既为上鞅，也为下鞅。\par
+\noindent 性质4\quad $\{X_n\}$ 上鞅，$\{-X_n\}$ 下鞅；
+$\{X_n\}$ 下鞅，$\{-X_n\}$ 上鞅。
+
+%% PAGE 097 END
