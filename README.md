@@ -4,7 +4,7 @@
 
 Student-prepared materials for the **Time Series Analysis** course at Beijing Forestry University. This repository brings together nine Python/Jupyter assignments, course-slide transcriptions, revision materials, and an empirical course paper. The notebooks explain the formulas, modeling choices, diagnostics, forecasts, and intervals alongside executable code.
 
-Repository: [github.com/KaiDecker/time-series-analysis-course](https://github.com/KaiDecker/time-series-analysis-course)
+Repository: [github.com/KaiDecker/time-series-analysis](https://github.com/KaiDecker/time-series-analysis)
 
 These are personal study materials, not an official university or instructor publication. Course slides, textbooks, and third-party datasets remain subject to their original rights. The repository includes only materials selected for study and reproducibility.
 
@@ -74,4 +74,4 @@ Use English [Conventional Commits](https://www.conventionalcommits.org/) with a 
 
 ## License and attribution
 
-Original explanatory writing, notebook code, and LaTeX organization are licensed under [CC BY 4.0](LICENSE), except where a file states otherwise. Credit **KaiDecker**, link to [this repository](https://github.com/KaiDecker/time-series-analysis-course) and the license, and indicate changes. Third-party data, course questions, lecture-slide content, and quoted material are not relicensed by this notice and remain subject to their respective rights.
+Original explanatory writing, notebook code, and LaTeX organization are licensed under [CC BY 4.0](LICENSE), except where a file states otherwise. Credit **KaiDecker**, link to [this repository](https://github.com/KaiDecker/time-series-analysis) and the license, and indicate changes. Third-party data, course questions, lecture-slide content, and quoted material are not relicensed by this notice and remain subject to their respective rights.

@@ -4,7 +4,7 @@
 
 本仓库整理了北京林业大学《时间序列分析》课程的个人学习资料，包括九次 Python/Jupyter 作业、部分课件电子版、复习材料和一篇实证分析课程论文。Notebook 将公式、建模选择、诊断、预测和区间估计说明与可运行代码放在一起。
 
-仓库地址：[github.com/KaiDecker/time-series-analysis-course](https://github.com/KaiDecker/time-series-analysis-course)
+仓库地址：[github.com/KaiDecker/time-series-analysis](https://github.com/KaiDecker/time-series-analysis)
 
 这些内容是个人学习整理，不代表学校或教师的官方出版物。课程课件、教材和第三方数据仍受其原有权利约束。本仓库仅收录学习与复现所需的选定材料。
 
@@ -74,4 +74,4 @@ xelatex -interaction=nonstopmode -halt-on-error '-output-directory=../output/pdf
 
 ## 许可证与署名
 
-原创说明文字、Notebook 代码和 LaTeX 组织方式采用 [CC BY 4.0](LICENSE)，文件另有说明的除外。转载或改编时请署名 **KaiDecker**，链接[本仓库](https://github.com/KaiDecker/time-series-analysis-course)和许可证，并注明修改。第三方数据、课程题目、课件内容和引用材料不因本声明而重新授权，仍遵循各自权利人的许可与要求。
+原创说明文字、Notebook 代码和 LaTeX 组织方式采用 [CC BY 4.0](LICENSE)，文件另有说明的除外。转载或改编时请署名 **KaiDecker**，链接[本仓库](https://github.com/KaiDecker/time-series-analysis)和许可证，并注明修改。第三方数据、课程题目、课件内容和引用材料不因本声明而重新授权，仍遵循各自权利人的许可与要求。
